@@ -506,6 +506,10 @@ h2 {
   padding: 28px;
 }
 
+.surface-panel .card-link + .card-link {
+  margin-right: 16px;
+}
+
 .dark-panel {
   background: var(--ink);
   color: var(--white);
@@ -932,4 +936,23 @@ h2 {
   *::after {
     transition: none !important;
   }
+}
+
+/* Gallery */
+.gallery-card {
+  padding: 14px;
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.gallery-card figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-2);
 }
