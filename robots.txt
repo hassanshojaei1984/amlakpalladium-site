@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /assets/audio/
 
 Sitemap: https://www.amlakpalladium.ir/sitemap.xml
