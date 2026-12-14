@@ -1,1 +1,503 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجموعه ماشین‌حساب‌های هوشمند املاک پالادیوم | منطقه ۱۰ شیراز</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.75;
+    }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    header.topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 0;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-title { margin: 0; font-size: 1.25rem; }
+    .brand-sub { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+    .tab-btn {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .result-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px;
+      margin-top: 10px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--navy);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); }
+    .print-header {
+      display: none;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .canvas-preview {
+      margin-top: 16px;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: none;
+    }
+    @media print {
+      .no-print, .tabs, .actions { display: none !important; }
+      .print-header { display: block !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div>
+        <h1 class="brand-title">مجموعه ماشین‌حساب‌های هوشمند املاک پالادیوم</h1>
+        <div class="brand-sub">منطقه ۱۰ شیراز • شهرک شهید بهشتی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲ • تلفن: 09999959369</div>
+      </div>
+      <div>
+        <a href="/" style="color:#fff;margin-left:12px;">صفحه اصلی</a>
+        <a href="/services/" style="color:#fff;">خدمات و چک‌لیست</a>
+      </div>
+    </div>
+  </header>
 
+  <main class="container" style="padding:24px 0 48px;">
+    <span class="badge">محاسبه آنلاین • چاپ با برند پالادیوم • خروجی تصویر PNG</span>
+    <p style="margin:0 0 12px;color:var(--slate);font-size:0.92rem;">
+      مبالغ را به <strong>تومان</strong> وارد کنید. پیش از تصمیم‌گیری قطعی یا تنظیم قرارداد، مفاد دقیق توافق و استعلام‌های رسمی را بررسی نمایید.
+    </p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-calc="commission">۱. تعرفه قانونی و عرفی</button>
+      <button class="tab-btn" data-calc="builder">۲. سازندگان و مهندسان</button>
+      <button class="tab-btn" data-calc="seller">۳. تسویه خالص فروشنده</button>
+      <button class="tab-btn" data-calc="rawflip">۴. خرید واحد خام و تکمیل/فروش</button>
+      <button class="tab-btn" data-calc="installment">۵. زمان‌بندی اقساط و تعهدات</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- پنل ورودی‌ها -->
+      <div class="card no-print" id="input-panel"></div>
+
+      <!-- پنل خروجی قابل چاپ و تبدیل به عکس -->
+      <div class="card" id="output-card">
+        <div class="print-header">
+          <strong>املاک پالادیوم — منطقه ۱۰ شیراز</strong>
+          <div style="font-size:0.82rem;">شهرک شهید بهشتی، خ شهید خسرو آزادی، ساختمان هوم مهر ۲ | 09999959369 &amp; 09999959370 | @p9999959369</div>
+        </div>
+        <h2 id="res-title" style="margin:0 0 12px;font-size:1.1rem;">نتیجه محاسبه</h2>
+        <div id="res-rows"></div>
+        <div id="res-total" class="result-total"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="window.print()">چاپ گزارش با تبلیغات پالادیوم</button>
+          <button type="button" class="btn btn-green" id="export-png-btn">ذخیره به‌صورت تصویر (PNG)</button>
+          <button type="button" class="btn btn-outline" id="reset-calc-btn">بازنشانی مقادیر</button>
+        </div>
+        <img id="png-preview" class="canvas-preview" alt="پیش‌نمایش گزارش تصویری املاک پالادیوم" />
+        <a id="png-download-link" style="display:none;margin-top:8px;font-weight:700;color:var(--green);" download="amlakpalladium-calculation.png">دانلود فایل تصویر PNG</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const fmt = (n) => Math.round(Number(n) || 0).toLocaleString("fa-IR") + " تومان";
+      const num = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return 0;
+        const cleaned = String(el.value || "").replace(/[^0-9.-]/g, "");
+        return parseFloat(cleaned) || 0;
+      };
+
+      const configs = {
+        commission: {
+          title: "۱. محاسبه تعرفه قانونی و عرفی کمیسیون",
+          fields: [
+            { id: "c_deal", label: "مبلغ کل معامله (تومان)", val: 8000000000 },
+            { id: "c_legal_rate", label: "نرخ تعرفه قانونی هر طرف (%)", val: 0.5, step: "0.05" },
+            { id: "c_custom_rate", label: "نرخ توافقی/عرفی هر طرف (%)", val: 1.0, step: "0.05" },
+            { id: "c_vat", label: "مالیات بر ارزش افزوده کمیسیون (%)", val: 10, step: "0.5" }
+          ],
+          compute() {
+            const deal = num("c_deal");
+            const lRate = num("c_legal_rate") / 100;
+            const uRate = num("c_custom_rate") / 100;
+            const vatRate = num("c_vat") / 100;
+            const legalEach = deal * lRate;
+            const legalVatEach = legalEach * vatRate;
+            const legalTotalBoth = (legalEach + legalVatEach) * 2;
+            const customEach = deal * uRate;
+            const customVatEach = customEach * vatRate;
+            const customTotalBoth = (customEach + customVatEach) * 2;
+            return {
+              rows: [
+                ["حق‌الزحمه قانونی هر طرف (بدون مالیات)", fmt(legalEach)],
+                ["مالیات ارزش افزوده تعرفه قانونی (هر طرف)", fmt(legalVatEach)],
+                ["جمع کل تعرفه قانونی (طرفین + مالیات)", fmt(legalTotalBoth)],
+                ["حق‌الزحمه عرفی/توافقی هر طرف (بدون مالیات)", fmt(customEach)],
+                ["اختلاف هر طرف نسبت به تعرفه قانونی", fmt(customEach - legalEach)]
+              ],
+              totalLabel: "جمع کل عرفی (طرفین + مالیات)",
+              totalVal: fmt(customTotalBoth)
+            };
+          }
+        },
+        builder: {
+          title: "۲. برآورد پروژه برای سازندگان و مهندسان",
+          fields: [
+            { id: "b_area", label: "متراژ کل زیربنا (متر مربع)", val: 1200 },
+            { id: "b_cost_m2", label: "هزینه ساخت هر متر مربع (تومان)", val: 22000000 },
+            { id: "b_permit_fee", label: "عوارض، نظام مهندسی و مجوزها (تومان)", val: 1800000000 },
+            { id: "b_sale_price_m2", label: "قیمت فروش پیش‌بینی‌شده هر متر (تومان)", val: 55000000 },
+            { id: "b_partner_share", label: "سهم سازنده از فروش ناخالص (%)", val: 50, step: "1" }
+          ],
+          compute() {
+            const area = num("b_area");
+            const costM2 = num("b_cost_m2");
+            const permit = num("b_permit_fee");
+            const sellM2 = num("b_sale_price_m2");
+            const share = num("b_partner_share") / 100;
+            const constructionCost = area * costM2;
+            const totalCost = constructionCost + permit;
+            const grossSales = area * sellM2;
+            const builderShareGross = grossSales * share;
+            const netProfit = builderShareGross - totalCost;
+            return {
+              rows: [
+                ["هزینه ساخت کل زیربنا", fmt(constructionCost)],
+                ["عوارض، مهندسی و هزینه‌های جانبی", fmt(permit)],
+                ["کل هزینه برآوردی پروژه", fmt(totalCost)],
+                ["ارزش فروش ناخالص کل بنا", fmt(grossSales)],
+                ["سهم ناخالص سازنده", fmt(builderShareGross)]
+              ],
+              totalLabel: "سود/زیان برآوردی سازنده",
+              totalVal: fmt(netProfit)
+            };
+          }
+        },
+        seller: {
+          title: "۳. محاسبه خالص دریافتی فروشنده",
+          fields: [
+            { id: "s_price", label: "مبلغ فروش ملک (تومان)", val: 9500000000 },
+            { id: "s_mortgage", label: "مانده وام یا رهن مستأجر/بانک (تومان)", val: 700000000 },
+            { id: "s_tax_muni", label: "مالیات نقل‌وانتقال و عوارض/تسویه (تومان)", val: 250000000 },
+            { id: "s_comm", label: "کمیسیون فروشنده (تومان)", val: 95000000 },
+            { id: "s_holdback", label: "مبلغ نگهداری‌شده بابت تعهد سند/تحویل (تومان)", val: 500000000 }
+          ],
+          compute() {
+            const price = num("s_price");
+            const mortgage = num("s_mortgage");
+            const taxMuni = num("s_tax_muni");
+            const comm = num("s_comm");
+            const holdback = num("s_holdback");
+            const deductions = mortgage + taxMuni + comm;
+            const netBeforeHoldback = price - deductions;
+            const immediateNet = netBeforeHoldback - holdback;
+            return {
+              rows: [
+                ["مبلغ فروش ملک", fmt(price)],
+                ["کسورات (وام/رهن + مالیات/عوارض + کمیسیون)", fmt(deductions)],
+                ["خالص دریافتی پس از کسورات", fmt(netBeforeHoldback)],
+                ["مبلغ نگهداری‌شده تا انجام تعهدات تکمیلی", fmt(holdback)]
+              ],
+              totalLabel: "خالص نقدی در دسترس فروشنده",
+              totalVal: fmt(immediateNet)
+            };
+          }
+        },
+        rawflip: {
+          title: "۴. خرید آپارتمان خام، تکمیل و فروش مجدد",
+          fields: [
+            { id: "r_buy", label: "قیمت خرید واحد خام (تومان)", val: 6200000000 },
+            { id: "r_finish", label: "هزینه تکمیل (کابینت، شیرآلات، پکیج، نورپردازی و...)", val: 1100000000 },
+            { id: "r_side_cost", label: "هزینه‌های جانبی، کمیسیون و انتقال (تومان)", val: 320000000 },
+            { id: "r_sell", label: "قیمت فروش واحد تکمیل‌شده (تومان)", val: 8900000000 }
+          ],
+          compute() {
+            const buy = num("r_buy");
+            const finish = num("r_finish");
+            const side = num("r_side_cost");
+            const sell = num("r_sell");
+            const totalInvested = buy + finish + side;
+            const netGain = sell - totalInvested;
+            const roi = totalInvested > 0 ? ((netGain / totalInvested) * 100).toFixed(1) : "0";
+            return {
+              rows: [
+                ["قیمت خرید واحد خام", fmt(buy)],
+                ["هزینه تکمیل و تجهیز داخلی", fmt(finish)],
+                ["هزینه‌های جانبی و معاملاتی", fmt(side)],
+                ["جمع کل سرمایه به‌کاررفته", fmt(totalInvested)],
+                ["بازده نسبی سرمایه", roi + " درصد"]
+              ],
+              totalLabel: "سود خالص برآوردی فروش پس از تکمیل",
+              totalVal: fmt(netGain)
+            };
+          }
+        },
+        installment: {
+          title: "۵. زمان‌بندی اقساط و تعهدات قرارداد",
+          fields: [
+            { id: "i_total", label: "مبلغ کل قرارداد (تومان)", val: 7000000000 },
+            { id: "i_down_pct", label: "پیش‌پرداخت زمان تنظیم قرارداد (%)", val: 40, step: "5" },
+            { id: "i_deed_pct", label: "پرداخت هم‌زمان با انتقال رسمی سند (%)", val: 30, step: "5" },
+            { id: "i_handover_pct", label: "پرداخت زمان تحویل کلید و ملک (%)", val: 20, step: "5" }
+          ],
+          compute() {
+            const total = num("i_total");
+            const p1 = num("i_down_pct");
+            const p2 = num("i_deed_pct");
+            const p3 = num("i_handover_pct");
+            const p4 = Math.max(0, 100 - (p1 + p2 + p3));
+            return {
+              rows: [
+                ["پیش‌پرداخت قرارداد (" + p1 + "%)", fmt(total * (p1 / 100))],
+                ["مرحله انتقال سند (" + p2 + "%)", fmt(total * (p2 / 100))],
+                ["مرحله تحویل ملک (" + p3 + "%)", fmt(total * (p3 / 100))],
+                ["قسط نهایی / تعهدات تکمیلی (" + p4 + "%)", fmt(total * (p4 / 100))]
+              ],
+              totalLabel: "مجموع کل قرارداد",
+              totalVal: fmt(total)
+            };
+          }
+        }
+      };
+
+      let activeKey = "commission";
+      const inputPanel = document.getElementById("input-panel");
+      const resTitle = document.getElementById("res-title");
+      const resRows = document.getElementById("res-rows");
+      const resTotal = document.getElementById("res-total");
+      const pngPreview = document.getElementById("png-preview");
+      const pngDownloadLink = document.getElementById("png-download-link");
+
+      function renderInputs() {
+        const cfg = configs[activeKey];
+        inputPanel.innerHTML = "<h2 style='margin:0 0 14px;font-size:1.05rem;'>ورودی‌های محاسبه</h2>";
+        cfg.fields.forEach((f) => {
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          const lbl = document.createElement("label");
+          lbl.setAttribute("for", f.id);
+          lbl.textContent = f.label;
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.id = f.id;
+          inp.value = f.val;
+          if (f.step) inp.step = f.step;
+          inp.addEventListener("input", renderOutput);
+          wrap.appendChild(lbl);
+          wrap.appendChild(inp);
+          inputPanel.appendChild(wrap);
+        });
+        renderOutput();
+      }
+
+      function renderOutput() {
+        const cfg = configs[activeKey];
+        const out = cfg.compute();
+        resTitle.textContent = cfg.title;
+        resRows.innerHTML = out.rows
+          .map(
+            (r) =>
+              '<div class="result-row"><span>' +
+              r[0] +
+              '</span><strong>' +
+              r[1] +
+              '</strong></div>'
+          )
+          .join("");
+        resTotal.innerHTML =
+          "<span>" + out.totalLabel + "</span><span>" + out.totalVal + "</span>";
+        return out;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeKey = btn.getAttribute("data-calc");
+          pngPreview.style.display = "none";
+          pngDownloadLink.style.display = "none";
+          renderInputs();
+        });
+      });
+
+      document.getElementById("reset-calc-btn").addEventListener("click", renderInputs);
+
+      document.getElementById("export-png-btn").addEventListener("click", () => {
+        const out = renderOutput();
+        const canvas = document.createElement("canvas");
+        canvas.width = 900;
+        canvas.height = 620;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, canvas.width, 84);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 24px Tahoma, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("املاک پالادیوم — منطقه ۱۰ شیراز", 860, 38);
+        ctx.font = "14px Tahoma, sans-serif";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText("شهرک شهید بهشتی، خ شهید خسرو آزادی، ساختمان هوم مهر ۲ | 09999959369", 860, 66);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 20px Tahoma, sans-serif";
+        ctx.fillText(resTitle.textContent, 860, 128);
+
+        let y = 175;
+        ctx.font = "16px Tahoma, sans-serif";
+        out.rows.forEach((r) => {
+          ctx.fillStyle = "#334155";
+          ctx.textAlign = "right";
+          ctx.fillText(r[0], 860, y);
+          ctx.fillStyle = "#0f172a";
+          ctx.textAlign = "left";
+          ctx.fillText(r[1], 40, y);
+          y += 44;
+        });
+
+        ctx.fillStyle = "#fef3c7";
+        ctx.fillRect(40, y + 6, 820, 54);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 18px Tahoma, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(out.totalLabel, 840, y + 40);
+        ctx.textAlign = "left";
+        ctx.fillText(out.totalVal, 60, y + 40);
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = "13px Tahoma, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("تهیه‌شده در سامانه املاک پالادیوم (amlakpalladium.ir) • شناسه: @p9999959369", 860, 585);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        pngPreview.src = dataUrl;
+        pngPreview.style.display = "block";
+        pngDownloadLink.href = dataUrl;
+        pngDownloadLink.style.display = "inline-block";
+      });
+
+      renderInputs();
+    })();
+  </script>
+</body>
+</html>
