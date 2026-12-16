@@ -221,6 +221,14 @@
       const pngPreview = document.getElementById("png-preview");
       const pngDownloadLink = document.getElementById("png-download-link");
 
+      function groupDigits(v) {
+        const s = String(v == null ? "" : v).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(/[٠-٩]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/٬|,/g, "");
+        const m = s.match(/^([۰-۹]*)(٫|\.)?([۰-۹]*)/);
+        if (!m) return "";
+        const ip = m[1].replace(/\B(?=([۰-۹]{3})+(?![۰-۹]))/g, "٬");
+        return ip + (m[2] ? "٫" + m[3] : "");
+      }
+
       function renderInputs() {
         const cfg = configs[activeKey];
         inputPanel.innerHTML = "<h2 style='margin:0 0 14px;font-size:1.05rem;'>ورودی‌های محاسبه</h2>";
@@ -236,6 +244,21 @@
           inp.id = f.id;
           inp.value = f.val;
           if (f.step) inp.step = f.step;
+          const isPct = /%|٪|درصد/.test(f.label);
+          if (!f.options && !isPct) {
+            inp.value = groupDigits(inp.value);
+            inp.addEventListener("input", () => {
+              const raw = inp.value, pos = inp.selectionStart || 0;
+              const digitsBefore = raw.slice(0, pos).replace(/[^0-9۰-۹٠-٩]/g, "").length;
+              const g = groupDigits(raw);
+              if (g !== raw) {
+                inp.value = g;
+                let c = 0, np = 0;
+                while (np < g.length && c < digitsBefore) { if (/[۰-۹]/.test(g[np])) c++; np++; }
+                try { inp.setSelectionRange(np, np); } catch (e) {}
+              }
+            });
+          }
           inp.addEventListener("input", renderOutput);
           inp.addEventListener("change", renderOutput);
           wrap.appendChild(lbl);
@@ -249,6 +272,18 @@
         const cfg = configs[activeKey];
         const out = cfg.compute();
         resTitle.textContent = cfg.title;
+        const pi = document.getElementById("print-inputs");
+        if (pi) {
+          pi.textContent = "";
+          cfg.fields.forEach((fl) => {
+            const el = document.getElementById(fl.id);
+            if (!el) return;
+            const row = document.createElement("div");
+            const a = document.createElement("span"); a.textContent = fl.label;
+            const b = document.createElement("strong"); b.textContent = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : (el.value || "—");
+            row.appendChild(a); row.appendChild(b); pi.appendChild(row);
+          });
+        }
         resRows.innerHTML = out.rows
           .map(
             (r) =>
@@ -272,6 +307,7 @@
           pngPreview.style.display = "none";
           pngDownloadLink.style.display = "none";
           renderInputs();
+      window.addEventListener("beforeprint", () => { const d = document.querySelector(".pf-date"); if (d) d.textContent = "تاریخ تهیه گزارش: " + new Date().toLocaleDateString("fa-IR"); });
         });
       });
 
@@ -280,11 +316,12 @@
       document.getElementById("export-png-btn").addEventListener("click", async () => {
         const out = renderOutput();
         if (document.fonts) await document.fonts.ready;
+        const logo = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = "/assets/logo.webp"; });
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
         const rows = out.rows.concat([[out.totalLabel, out.totalVal]]);
         canvas.width = 900;
-        canvas.height = 250 + rows.length * 82;
+        canvas.height = 290 + rows.length * 82;
         ctx.direction = "rtl";
         ctx.textAlign = "right";
         const text = (t, y, size, color, bold) => {
@@ -296,6 +333,7 @@
         ctx.fillRect(0, 0, 900, canvas.height);
         ctx.fillStyle = "#0f172a";
         ctx.fillRect(0, 0, 900, 100);
+        if (logo) { ctx.fillStyle = "#fff"; ctx.fillRect(20, 14, 72, 72); ctx.drawImage(logo, 22, 16, 68, 68); }
         text("املاک پالادیوم — منطقه ۱۰ شیراز", 42, 26, "#fff", true);
         text("شهرک شهید بهشتی، خ خسرو آزادی، ساختمان هوم مهر ۲ | ۰۹۹۹۹۹۵۹۳۶۹ - ۰۹۹۹۹۹۵۹۳۷۰", 78, 16, "#cbd5e1");
         text(resTitle.textContent, 140, 21, "#0f172a", true);
@@ -306,7 +344,8 @@
           text(r[1], y + 32, 21, "#0f172a", true);
           y += 82;
         });
-        text("برآورد غیررسمی • amlakpalladium.ir • @amlakpalladium_ir", canvas.height - 24, 14, "#64748b");
+        text("تلفن مستقیم: ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ | www.amlakpalladium.ir | @amlakpalladium_ir", canvas.height - 44, 15, "#0f172a", true);
+        text("برآورد غیررسمی بر اساس اعداد واردشده؛ جای مشاوره حقوقی یا نرخ‌نامه رسمی را نمی‌گیرد.", canvas.height - 18, 13, "#64748b");
         const dataUrl = canvas.toDataURL("image/png");
         pngPreview.src = dataUrl;
         pngPreview.style.display = "block";

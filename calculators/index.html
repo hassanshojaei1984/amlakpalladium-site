@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ماشین‌حساب کمیسیون، ساخت، خالص فروشنده، اقساط و رهن و اجاره؛ املاک پالادیوم شیراز." />
+  <meta name="description" content="ماشین‌حساب آنلاین رایگان املاک: کمیسیون خرید و فروش، رهن و اجاره، سود ساخت، خالص فروشنده، اقساط و خرید واحد خام؛ همراه با آموزش و مثال." />
   <link rel="canonical" href="https://www.amlakpalladium.ir/calculators/" />
-  <title>مجموعه ماشین‌حساب‌های هوشمند املاک پالادیوم | منطقه ۱۰ شیراز</title>
+  <title>ماشین‌حساب آنلاین املاک؛ کمیسیون، رهن و اجاره، ساخت و اقساط | املاک پالادیوم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" /><link rel="stylesheet" href="/styles.css" />
   <style>
     :root {
@@ -158,6 +158,22 @@
       display: none;
     }
     .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .print-only, .print-footer { display: none; }
+    .ph-row { display: flex; align-items: center; gap: 12px; }
+    .ph-row img { border-radius: 10px; }
+    .ph-name { font-size: 1.3rem; }
+    .ph-sub { font-size: 0.85rem; color: #475569; }
+    .ph-contact { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.82rem; margin-top: 8px; }
+    @media print {
+      .print-only, .print-footer { display: block !important; }
+      .print-footer { border-top: 1px solid #94a3b8; margin-top: 16px; padding-top: 8px; font-size: 0.8rem; line-height: 1.9; }
+      .print-only { margin: 8px 0; font-size: 0.9rem; border-bottom: 1px dashed #94a3b8; padding-bottom: 6px; }
+      .print-only div { display: flex; justify-content: space-between; gap: 12px; }
+      .hint { display: none; }
+      main > h1, main > .badge, main > p, #calc-desc { display: none !important; }
+      .result-row, .result-total { break-inside: avoid; }
+    }
     @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
     @media print {
       @page { size: A4; margin: 14mm; }
@@ -179,6 +195,7 @@
 .social-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .social-row a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-size:.85rem;padding:4px 10px 4px 6px;border:1px solid rgba(148,163,184,.5);border-radius:999px;min-height:44px}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ماشین‌حساب آنلاین املاک پالادیوم", "url": "https://www.amlakpalladium.ir/calculators/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "fa", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IRR"}, "provider": {"@type": "RealEstateAgent", "name": "املاک پالادیوم"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://www.amlakpalladium.ir/"}, {"@type": "ListItem", "position": 2, "name": "ماشین‌حساب", "item": "https://www.amlakpalladium.ir/calculators/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ماشین‌حساب آنلاین املاک پالادیوم رایگان است؟", "acceptedAnswer": {"@type": "Answer", "text": "بله. استفاده و چاپ نتیجه رایگان است و اطلاعاتی که وارد می‌کنید در سایت ذخیره نمی‌شود."}}, {"@type": "Question", "name": "نتیجه رسمی است؟", "acceptedAnswer": {"@type": "Answer", "text": "نه. نتیجه برآورد است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد."}}, {"@type": "Question", "name": "چطور نتیجه را ذخیره کنم؟", "acceptedAnswer": {"@type": "Answer", "text": "با دکمه چاپ یا خروجی تصویر، نتیجه را به‌صورت PDF یا PNG نگه دارید."}}, {"@type": "Question", "name": "درصد کمیسیون را از کجا بیاورم؟", "acceptedAnswer": {"@type": "Answer", "text": "از اتحادیه مشاوران املاک محل یا مرجع مصوب. ما عدد پیش‌فرض نگذاشته‌ایم تا اشتباه محاسبه نشود."}}, {"@type": "Question", "name": "برای شیراز و منطقه ۱۰ هم کار می‌کند؟", "acceptedAnswer": {"@type": "Answer", "text": "بله، ولی فرمول‌ها عمومی‌اند. ارزش و تعرفه محلی را خودتان وارد کنید یا از دفتر ما بپرسید."}}]}]}</script>
 </head>
 <body>
   <div class="no-print">
@@ -208,7 +225,7 @@
 </div>
 
   <main id="main" class="container" style="padding:24px 0 48px;">
-    <h1 style="font-size:1.4rem">ماشین‌حساب‌های ملکی</h1>
+    <h1 style="font-size:1.4rem">ماشین‌حساب آنلاین املاک: کمیسیون، ساخت، اقساط، رهن و اجاره</h1>
     <span class="badge">محاسبه آنلاین • چاپ با برند پالادیوم • خروجی تصویر PNG</span>
     <p style="margin:0 0 12px;color:var(--slate);font-size:0.92rem;">
       مبالغ را به <strong>تومان</strong> وارد کنید. پیش از تصمیم‌گیری قطعی یا تنظیم قرارداد، مفاد دقیق توافق و استعلام‌های رسمی را بررسی نمایید.
@@ -232,15 +249,33 @@
       <!-- پنل خروجی قابل چاپ و تبدیل به عکس -->
       <div class="card" id="output-card">
         <div class="print-header">
-          <strong>املاک پالادیوم — منطقه ۱۰ شیراز</strong>
-          <div style="font-size:0.82rem;">شهرک شهید بهشتی، خ شهید خسرو آزادی، ساختمان هوم مهر ۲ | 09999959369 &amp; 09999959370 | @amlakpalladium_ir</div>
+          <div class="ph-row">
+            <img src="/assets/logo.webp" alt="لوگوی املاک پالادیوم" width="64" height="64" />
+            <div>
+              <strong class="ph-name">املاک پالادیوم</strong>
+              <div class="ph-sub">مشاور تخصصی معاملات ملکی منطقه ۱۰ شیراز</div>
+            </div>
+          </div>
+          <div class="ph-contact">
+            <span>تلفن مستقیم: ۰۹۹۹۹۹۵۹۳۶۹ و ۰۹۹۹۹۹۵۹۳۷۰</span>
+            <span>واتساپ و اینستاگرام: @amlakpalladium_ir</span>
+            <span>وب‌سایت: www.amlakpalladium.ir</span>
+            <span>نشانی: شیراز، شهرک شهید بهشتی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲</span>
+          </div>
+        </div>
         </div>
         <h2 id="res-title" style="margin:0 0 12px;font-size:1.1rem;">نتیجه محاسبه</h2>
         <div id="res-rows"></div>
+        <div id="print-inputs" class="print-only"></div>
         <div id="res-total" class="result-total" aria-live="polite"></div>
         <p class="hint">برآورد غیررسمی است. نرخ کمیسیون و مالیات را با اتحادیه و مقررات روز تطبیق دهید. املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹</p>
+        <div class="print-footer">
+          <p><strong>توضیحات:</strong> این گزارش برآورد است و بر اساس اعداد واردشده شما تهیه شده؛ جای نرخ‌نامه رسمی، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد. نرخ‌ها و مالیات را پیش از قرارداد با مراجع مربوط تطبیق دهید.</p>
+          <p>برای بررسی تخصصی ملک، استعلام مدارک و تنظیم معامله با دفتر املاک پالادیوم تماس بگیرید: ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ • www.amlakpalladium.ir</p>
+          <p class="pf-date"></p>
+        </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="window.print()">چاپ گزارش با تبلیغات پالادیوم</button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">چاپ گزارش یا ذخیره PDF</button>
           <button type="button" class="btn btn-green" id="export-png-btn">ذخیره به‌صورت تصویر (PNG)</button>
           <button type="button" class="btn btn-outline" id="reset-calc-btn">بازنشانی مقادیر</button>
         </div>
@@ -249,6 +284,7 @@
       </div>
     </div>
   </main>
+<style>.cg-wrap{max-width:860px;margin:32px auto;padding:0 16px;line-height:2}.cg{border-top:1px solid #cbd5e1;padding-top:12px}.cg h2{font-size:1.15rem}.cg-wrap details{border:1px solid #cbd5e1;border-radius:10px;padding:8px 12px;margin:8px 0}.cg-wrap a{color:#1d4ed8}#calc-desc{margin:8px 0 0;font-size:.92rem}@media print{.cg-wrap,#calc-desc{display:none}}</style><div class="cg-wrap" id="guide"><h2>راهنمای استفاده از ماشین‌حساب آنلاین املاک</h2><p>این مجموعه هفت ماشین‌حساب رایگان برای خریدار، فروشنده، سازنده، مالک و مستأجر دارد. هر ابزار را در اینجا توضیح داده‌ایم تا بدانید چه می‌کند و چطور از آن استفاده کنید.</p><ul><li><a href="#c-commission">محاسبه کمیسیون خرید و فروش ملک</a></li><li><a href="#c-builder">ماشین‌حساب ساخت و ساز و سود سازنده</a></li><li><a href="#c-seller">محاسبه خالص دریافتی فروشنده</a></li><li><a href="#c-rawflip">خرید واحد خام، تکمیل و فروش</a></li><li><a href="#c-installment">زمان‌بندی اقساط و تعهدات قرارداد</a></li><li><a href="#c-rent">تبدیل رهن به اجاره و برعکس</a></li><li><a href="#c-rentcom">کمیسیون رهن و اجاره</a></li></ul><section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p><strong>چه می‌کند؟</strong> حق‌الزحمه مشاور املاک هر طرف معامله و مالیات بر ارزش افزوده آن را از مبلغ مبنا و درصد مصوب محاسبه می‌کند.</p><p><strong>کاربرد:</strong> قبل از امضای قرارداد، برای دانستن هزینه واقعی معامله.</p><h3>آموزش گام‌به‌گام</h3><ol><li>مبلغ مبنای محاسبه را وارد کنید (طبق نرخ‌نامه اتحادیه، ارزش معاملاتی یا قیمت معامله).</li><li>درصد مصوب هر طرف را از اتحادیه بگیرید و در خانه درصد بنویسید؛ عدد پیش‌فرضی وجود ندارد.</li><li>مالیات را بررسی کنید و نتیجه را برای هر طرف و جمع دو طرف ببینید.</li></ol><p><strong>مثال:</strong> مبلغ ۸ میلیارد تومان با ۰٫۲۵٪ و مالیات ۱۰٪: هر طرف ۲۲ میلیون و جمع دو طرف ۴۴ میلیون تومان.</p><p><strong>نکته:</strong> دریافت مبلغ بیش از تعرفه مصوب مجاز نیست. این ابزار فقط محاسبه می‌کند و نرخ را تعیین نمی‌کند.</p><p><a href="#" data-open="commission">باز کردن این ماشین‌حساب ↑</a></p></section><section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p><strong>چه می‌کند؟</strong> هزینه پروژه، ارزش فروش، سهم سازنده و قیمت سربه‌سر هر متر را برای مشارکت در ساخت حساب می‌کند.</p><p><strong>کاربرد:</strong> سازندگان، مالکان زمین و سرمایه‌گذاران پیش از شروع مشارکت.</p><h3>آموزش گام‌به‌گام</h3><ol><li>متراژ زیربنا و هزینه ساخت هر متر را بنویسید.</li><li>عوارض و مجوزها و قیمت پیش‌بینی‌شده فروش هر متر را وارد کنید.</li><li>سهم سازنده را بر حسب درصد وارد و سود یا زیان و قیمت سربه‌سر را بخوانید.</li></ol><p><strong>مثال:</strong> ۱۲۰۰ متر با هزینه ۲۲ میلیون در هر متر، ۱٫۸ میلیارد مجوزها، فروش ۵۵ میلیون و سهم ۵۰٪: سود برآوردی ۴٫۸ میلیارد و قیمت سربه‌سر ۴۷ میلیون تومان در هر متر.</p><p><strong>نکته:</strong> هزینه مالی، تورم مصالح و زمان ساخت در این ماشین‌حساب نیست؛ حاشیه اطمینان بگذارید.</p><p><a href="#" data-open="builder">باز کردن این ماشین‌حساب ↑</a></p></section><section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p><strong>چه می‌کند؟</strong> پس از کسر وام، مالیات، عوارض و کمیسیون و نگهداری بخشی از ثمن، پول قابل برداشت فروشنده را نشان می‌دهد.</p><p><strong>کاربرد:</strong> فروشنده‌ای که می‌خواهد بداند از فروش چقدر به دستش می‌رسد.</p><h3>آموزش گام‌به‌گام</h3><ol><li>قیمت فروش را بنویسید.</li><li>وام یا رهن باقی‌مانده، مالیات و عوارض و کمیسیون را وارد کنید.</li><li>اگر بخشی از ثمن تا سند یا تحویل نگه داشته می‌شود، آن را بنویسید.</li></ol><p><strong>مثال:</strong> فروش ۹٫۵ میلیارد، کسورات ۱٫۰۴۵ میلیارد و نگهداری ۵۰۰ میلیون: خالص نقدی ۷٫۹۵۵ میلیارد تومان.</p><p><strong>نکته:</strong> مبلغ مالیات و عوارض را از مراجع مربوط بپرسید؛ عدد این صفحه ورودی خود شماست.</p><p><a href="#" data-open="seller">باز کردن این ماشین‌حساب ↑</a></p></section><section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p><strong>چه می‌کند؟</strong> کل سرمایه به‌کاررفته، سود خالص و بازده نسبی خرید آپارتمان نیمه‌کاره و فروش پس از تکمیل را می‌دهد.</p><p><strong>کاربرد:</strong> سرمایه‌گذارانی که می‌خواهند واحد خام را بخرند، تکمیل کنند و بفروشند.</p><h3>آموزش گام‌به‌گام</h3><ol><li>قیمت خرید و هزینه تکمیل را وارد کنید.</li><li>هزینه‌های جانبی و قیمت فروش بعد از تکمیل را بنویسید.</li><li>سود و درصد بازده را ببینید.</li></ol><p><strong>مثال:</strong> خرید ۶٫۲ میلیارد، تکمیل ۱٫۱ میلیارد، هزینه جانبی ۳۲۰ میلیون و فروش ۸٫۹ میلیارد: سود ۱٫۲۸ میلیارد و بازده ۱۶٫۸ درصد.</p><p><strong>نکته:</strong> زمان نگهداری و هزینه فرصت پول را هم در تصمیم بیاورید.</p><p><a href="#" data-open="rawflip">باز کردن این ماشین‌حساب ↑</a></p></section><section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p><strong>چه می‌کند؟</strong> مبلغ هر مرحله پرداخت را از قرارداد تا انتقال سند، تحویل و قسط نهایی تقسیم می‌کند.</p><p><strong>کاربرد:</strong> هنگام تنظیم مبایعه‌نامه که پرداخت چندمرحله‌ای است.</p><h3>آموزش گام‌به‌گام</h3><ol><li>مبلغ کل قرارداد را وارد کنید.</li><li>درصد پیش‌پرداخت، انتقال سند و تحویل را بنویسید؛ باقی‌مانده قسط نهایی است.</li><li>اگر جمع درصدها از ۱۰۰ بیشتر شود، ماشین‌حساب هشدار می‌دهد.</li></ol><p><strong>مثال:</strong> مبلغ ۷ میلیارد با ۴۰، ۳۰ و ۲۰ درصد: ۲٫۸ و ۲٫۱ و ۱٫۴ میلیارد و قسط نهایی ۷۰۰ میلیون تومان.</p><p><strong>نکته:</strong> هر مرحله را به یک تعهد روشن و تاریخ‌دار در قرارداد وصل کنید.</p><p><a href="#" data-open="installment">باز کردن این ماشین‌حساب ↑</a></p></section><section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p><strong>چه می‌کند؟</strong> ودیعه و اجاره ماهانه را با نرخ توافقی به هم تبدیل می‌کند و اجاره جدید را برای ودیعه دلخواه می‌دهد.</p><p><strong>کاربرد:</strong> مستأجر و موجری که می‌خواهند ودیعه را کم یا زیاد کنند.</p><h3>آموزش گام‌به‌گام</h3><ol><li>ودیعه و اجاره فعلی را وارد کنید.</li><li>ودیعه دلخواه و نرخ تبدیل ماهانه توافقی را بنویسید.</li><li>اجاره جدید و رهن کامل معادل را بخوانید.</li></ol><p><strong>مثال:</strong> ودیعه ۵۰۰ میلیون، اجاره ۱۰ میلیون، ودیعه جدید ۸۰۰ میلیون و نرخ ۳٪: اجاره جدید ۱ میلیون تومان.</p><p><strong>نکته:</strong> نرخ تبدیل را طرفین باید توافق کنند و با شرایط بازار می‌خواند یا نه.</p><p><a href="#" data-open="rent">باز کردن این ماشین‌حساب ↑</a></p></section><section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p><strong>چه می‌کند؟</strong> کمیسیون هر طرف و مالیات آن را برای رهن کامل، رهن و اجاره، اجاره صرف و تمدید حساب می‌کند.</p><p><strong>کاربرد:</strong> هنگام اجاره، برای دانستن هزینه مشاور.</p><h3>آموزش گام‌به‌گام</h3><ol><li>نوع قرارداد را انتخاب کنید.</li><li>رهن و اجاره را بنویسید و نرخ تبدیل و ضریب را با اتحادیه تطبیق دهید.</li><li>پرداختی هر طرف و جمع دو طرف را ببینید.</li></ol><p><strong>مثال:</strong> رهن ۵۰۰ میلیون و اجاره ۱۰ میلیون: هر طرف ۶٫۸۷۵ میلیون و جمع ۱۳٫۷۵ میلیون تومان.</p><p><strong>نکته:</strong> ضریب ۲۵٪ اجاره یک ماه است؛ اگر اتحادیه ضریب دیگری می‌گوید، همان را بزنید.</p><p><a href="#" data-open="rentcom">باز کردن این ماشین‌حساب ↑</a></p></section><h2>پرسش‌های پرتکرار</h2><details><summary><strong>ماشین‌حساب آنلاین املاک پالادیوم رایگان است؟</strong></summary><p>بله. استفاده و چاپ نتیجه رایگان است و اطلاعاتی که وارد می‌کنید در سایت ذخیره نمی‌شود.</p></details><details><summary><strong>نتیجه رسمی است؟</strong></summary><p>نه. نتیجه برآورد است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p></details><details><summary><strong>چطور نتیجه را ذخیره کنم؟</strong></summary><p>با دکمه چاپ یا خروجی تصویر، نتیجه را به‌صورت PDF یا PNG نگه دارید.</p></details><details><summary><strong>درصد کمیسیون را از کجا بیاورم؟</strong></summary><p>از اتحادیه مشاوران املاک محل یا مرجع مصوب. ما عدد پیش‌فرض نگذاشته‌ایم تا اشتباه محاسبه نشود.</p></details><details><summary><strong>برای شیراز و منطقه ۱۰ هم کار می‌کند؟</strong></summary><p>بله، ولی فرمول‌ها عمومی‌اند. ارزش و تعرفه محلی را خودتان وارد کنید یا از دفتر ما بپرسید.</p></details><p>راهنمای تکمیلی: <a href="/guides/real-estate-commission-calculator-shiraz/">ماشین‌حساب کمیسیون املاک و نحوه محاسبه حق‌الزحمه</a>.</p><p>برای مشاوره بیشتر، <a href="/contact/">با دفتر املاک پالادیوم</a> در منطقه ۱۰ شیراز تماس بگیرید یا <a href="/guides/">راهنماهای ملکی</a> را بخوانید.</p></div>
 <div class="no-print">
 <footer class="site-footer">
   <div class="container">
@@ -290,5 +326,6 @@
 </div>
 
   <script src="/calculators/calculators.js"></script>
+<script>(function(){var D={"commission": "حق‌الزحمه مشاور املاک هر طرف معامله و مالیات بر ارزش افزوده آن را از مبلغ مبنا و درصد مصوب محاسبه می‌کند.", "builder": "هزینه پروژه، ارزش فروش، سهم سازنده و قیمت سربه‌سر هر متر را برای مشارکت در ساخت حساب می‌کند.", "seller": "پس از کسر وام، مالیات، عوارض و کمیسیون و نگهداری بخشی از ثمن، پول قابل برداشت فروشنده را نشان می‌دهد.", "rawflip": "کل سرمایه به‌کاررفته، سود خالص و بازده نسبی خرید آپارتمان نیمه‌کاره و فروش پس از تکمیل را می‌دهد.", "installment": "مبلغ هر مرحله پرداخت را از قرارداد تا انتقال سند، تحویل و قسط نهایی تقسیم می‌کند.", "rent": "ودیعه و اجاره ماهانه را با نرخ توافقی به هم تبدیل می‌کند و اجاره جدید را برای ودیعه دلخواه می‌دهد.", "rentcom": "کمیسیون هر طرف و مالیات آن را برای رهن کامل، رهن و اجاره، اجاره صرف و تمدید حساب می‌کند."};var t=document.querySelector(".tab-btn");if(!t)return;var p=document.createElement("p");p.id="calc-desc";p.setAttribute("aria-live","polite");t.parentNode.insertAdjacentElement("afterend",p);function s(k){p.textContent=(D[k]||"")+" ";var a=document.createElement("a");a.href="#c-"+k;a.textContent="آموزش کامل";p.appendChild(a)}document.addEventListener("click",function(e){var b=e.target.closest(".tab-btn");if(b)s(b.getAttribute("data-calc"));var o=e.target.closest("[data-open]");if(o){e.preventDefault();var x=document.querySelector('.tab-btn[data-calc="'+o.getAttribute("data-open")+'"]');if(x){x.click();x.scrollIntoView({behavior:"smooth",block:"center"})}}});s("commission")})()</script>
 </body>
 </html>
