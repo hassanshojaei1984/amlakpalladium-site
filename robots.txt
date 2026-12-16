@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /amlakpalladium-calculators.html
 Allow: /assets/audio/
 
 Sitemap: https://www.amlakpalladium.ir/sitemap.xml

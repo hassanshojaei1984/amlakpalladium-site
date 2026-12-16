@@ -351,3 +351,23 @@
   }
 
 })();
+
+/* رسانه‌های اختیاری: فقط وقتی فایل وجود دارد نمایش داده می‌شوند */
+(function () {
+  document.querySelectorAll(".audio-box audio[data-src]").forEach(function (au) {
+    var u = au.getAttribute("data-src");
+    fetch(u, { method: "HEAD" }).then(function (r) {
+      if (r.ok) { au.src = u; au.parentNode.hidden = false; }
+    }).catch(function () {});
+  });
+  document.querySelectorAll("figure img[data-src]").forEach(function (im) {
+    var p = new Image();
+    p.onload = function () {
+      im.src = im.getAttribute("data-src");
+      im.parentNode.hidden = false;
+      var sec = im.closest("section");
+      if (sec) sec.hidden = false;
+    };
+    p.src = im.getAttribute("data-src");
+  });
+})();
