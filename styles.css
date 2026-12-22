@@ -154,17 +154,13 @@ code {
 
 .nav {
   display: flex;
-  align-items: center;
-  gap: 24px;
-}
+  align-items: center; }
 
 .nav a {
-  font-size: 0.9rem;
   font-weight: 600;
   color: #e2e8f0;
   padding-block: 4px;
-  transition: color 0.18s ease;
-}
+  transition: color 0.18s ease; }
 
 .nav a:hover,
 .nav a[aria-current="page"] {
@@ -325,11 +321,6 @@ h1 {
   background: var(--ink-2);
 }
 
-.btn-green {
-  background: var(--green);
-  color: var(--white);
-}
-
 .btn-green:hover {
   background: var(--green-dark);
 }
@@ -479,14 +470,12 @@ h2 {
 }
 
 .card-link {
-  display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 14px;
   font-size: 0.88rem;
   font-weight: 800;
-  color: var(--accent);
-}
+  color: var(--accent); }
 
 .card-link:hover {
   color: var(--accent-dark);
@@ -671,8 +660,6 @@ h2 {
 }
 
 .channel-link {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   min-height: 46px;
   padding: 10px 14px;
@@ -682,8 +669,7 @@ h2 {
   color: var(--ink-2);
   font-weight: 700;
   font-size: 0.88rem;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
+  transition: border-color 0.16s ease, background-color 0.16s ease; }
 
 .channel-link:hover {
   background: #eff6ff;
@@ -892,7 +878,6 @@ h2 {
 
   .mobile-cta {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 10px;
     position: fixed;
     z-index: 45;
@@ -902,8 +887,7 @@ h2 {
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: rgba(10, 20, 38, 0.97);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
-  }
+    backdrop-filter: blur(10px); }
 
   .mobile-cta a {
     min-height: 44px;
@@ -911,9 +895,7 @@ h2 {
     align-items: center;
     justify-content: center;
     border-radius: 10px;
-    font-size: 0.86rem;
-    font-weight: 800;
-  }
+    font-weight: 800; }
 
   .mobile-cta .call {
     background: var(--white);
@@ -1156,3 +1138,5 @@ details.toc a { color: var(--accent); }
 @media print { .site-header, .site-footer, .mobile-cta, .hook-band, .search-modal { display: none !important; } }
 
 .page-hero .badge{background:rgba(255,255,255,.12);color:#e2e8f0;border-color:rgba(255,255,255,.28)}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
