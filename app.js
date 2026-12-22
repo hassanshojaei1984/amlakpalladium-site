@@ -128,7 +128,7 @@
     indexPromise = new Promise(function (resolve) {
       if (window.SITE_INDEX) return resolve(window.SITE_INDEX);
       var s = document.createElement("script");
-      s.src = "/search-index.js?v=" + (window.SITE_V || "1");
+      s.src = "/search-index.js?v=" + (window.SITE_V || "20261223");
       s.onload = function () { resolve(window.SITE_INDEX || []); };
       s.onerror = function () { resolve([]); };
       document.head.appendChild(s);
