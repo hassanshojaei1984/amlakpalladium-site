@@ -1,3 +1,4 @@
+@font-face{font-family:"Vazirmatn";src:url("/assets/fonts/vazirmatn.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root {
   --ink: #0a1426;
   --ink-2: #12223d;
@@ -1140,3 +1141,5 @@ details.toc a { color: var(--accent); }
 .page-hero .badge{background:rgba(255,255,255,.12);color:#e2e8f0;border-color:rgba(255,255,255,.28)}
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.lead-actions{margin-top:12px;flex-wrap:wrap;gap:8px}

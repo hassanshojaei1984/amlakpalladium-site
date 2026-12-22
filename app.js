@@ -64,11 +64,22 @@
   /* ---------- ثبت رویدادهای کلیک (data-track-event) ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target instanceof Element ? e.target.closest("[data-track-event]") : null;
-    if (!t) return;
+    if (!t || t.matches('a[href^="tel:"], a[href*="wa.me/"]')) return;
     track(t.getAttribute("data-track-event") || "interaction", {
       event_category: "engagement",
       event_label: t.getAttribute("data-track-label") || t.textContent.trim().slice(0, 80)
     });
+  });
+
+  /* تماس و واتساپ: یک رویداد برای هر کلیک، بدون متن پیام یا داده شخصی */
+  document.addEventListener("click", function (e) {
+    var a = e.target instanceof Element ? e.target.closest('a[href^="tel:"], a[href*="wa.me/"]') : null;
+    if (!a) return;
+    track(a.getAttribute("href").indexOf("tel:") === 0 ? "phone_click" : "whatsapp_click", { event_label: a.getAttribute("data-track-label") || location.pathname });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (e.target instanceof Element && e.target.closest("[data-print]")) window.print();
   });
 
   /* ---------- کپی ---------- */
@@ -128,7 +139,7 @@
     indexPromise = new Promise(function (resolve) {
       if (window.SITE_INDEX) return resolve(window.SITE_INDEX);
       var s = document.createElement("script");
-      s.src = "/search-index.js?v=" + (window.SITE_V || "20261223");
+      s.src = "/search-index.js?v=" + (window.SITE_V || "20261226");
       s.onload = function () { resolve(window.SITE_INDEX || []); };
       s.onerror = function () { resolve([]); };
       document.head.appendChild(s);
@@ -483,7 +494,7 @@
   }
   $$("form[data-wa-form]").forEach(function (form) {
     var P2 = new URLSearchParams(location.search);
-    $$("[name]", form).forEach(function (el) { var v = P2.get(el.name); if (v && !el.value) { try { el.value = v; } catch (e) {} } });
+    $$("[name]", form).forEach(function (el) { var v = P2.get(el.name); if (v && (el.tagName === "SELECT" || !el.value)) { try { el.value = v; } catch (e) {} } });
     var ref = P2.get("ref");
     if (ref && window.LISTINGS) {
       var l = window.LISTINGS.filter(function (x) { return x.id === ref; })[0];
@@ -499,6 +510,8 @@
         if (!/^09\d{9}$/.test(p) && !/^0\d{10}$/.test(p)) { if (status) { status.style.color = "#b91c1c"; status.textContent = "شماره تماس معتبر نیست (مثال: 09123456789)."; } ph.focus(); return; }
         ph.value = p;
       }
+      var filled = $$('input:not([name="phone"]), textarea', form).some(function (el) { return el.value.trim(); });
+      if (!filled && !(ph && ph.value.trim())) { if (status) { status.style.color = "#b91c1c"; status.textContent = "دست‌کم شماره موبایل، محله یا توضیح درخواست را بنویسید."; } return; }
       var mode = (e.submitter && e.submitter.getAttribute("data-mode")) || "request";
       if (mode === "callback" && (!ph || !ph.value.trim())) { if (status) { status.style.color = "#b91c1c"; status.textContent = "برای درخواست تماس، شماره موبایل را بنویسید."; } if (ph) ph.focus(); return; }
       var title = form.getAttribute("data-wa-title") || "درخواست از سایت";
@@ -510,8 +523,9 @@
         t += "\n" + label + ": " + v;
       });
       if (ref) t += "\nکد فایل: " + ref;
-      track(mode === "callback" ? "lead_callback" : "lead_submit", { event_label: form.getAttribute("data-wa-title") || form.id });
-      if (status) { status.style.color = ""; status.textContent = "در حال باز کردن واتساپ… اگر باز نشد، دکمه واتساپ پایین صفحه را بزنید."; }
+      track(form.id === "val" ? "valuation_submit" : "property_request", { event_label: form.getAttribute("data-wa-title") || form.id });
+      if (status) { status.style.color = ""; status.textContent = "درخواست هنوز ارسال نشده است. در واتساپ دکمه ارسال را بزنید. ";
+        var again = document.createElement("a"); again.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); again.target = "_blank"; again.rel = "noopener noreferrer"; again.textContent = "اگر واتساپ باز نشد، اینجا بزنید"; again.setAttribute("data-track-label", "form_fallback"); status.appendChild(again); }
       openWA(t);
     });
   });
