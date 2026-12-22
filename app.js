@@ -36,8 +36,8 @@
   }
   function openWA(text, number) {
     var url = "https://wa.me/" + (number || WA) + "?text=" + encodeURIComponent(text);
-    var w = window.open(url, "_blank", "noopener");
-    if (!w) location.href = url;
+    var w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
   }
 
   /* ---------- منوی موبایل ---------- */
