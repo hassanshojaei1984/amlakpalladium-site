@@ -37,290 +37,120 @@
       padding-bottom: 84px;
     }
     .container { width: min(1160px, 92%); margin: 0 auto; }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 22px 0;
-    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
     .tab-btn {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
+      background: #fff; color: var(--navy); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
     }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 20px;
-      align-items: start;
-    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    .level-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
+    .level-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .lvl-btn {
-      flex: 1 0 auto;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: var(--navy);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 1 0 auto; padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #fff; color: var(--navy); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .lvl-btn.is-on {
-      background: var(--gold);
-      color: #fff;
-      border-color: var(--gold);
-    }
+    .lvl-btn.is-on { background: var(--gold); color: #fff; border-color: var(--gold); }
     .field { margin-bottom: 14px; }
-    .field-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .field label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin: 0;
-    }
-    .tip-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .field label { display: block; font-weight: 700; font-size: 0.88rem; margin: 0; }
     .field-help {
-      background: #0f172a;
-      color: #f8fafc;
-      font-size: 0.78rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 6px;
+      background: #f1f5f9; color: #334155; border-right: 3px solid var(--gold);
+      font-size: 0.76rem; padding: 5px 8px; border-radius: 6px; margin-bottom: 6px;
     }
     .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #fff;
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: #fff;
     }
     .auto-badge {
-      display: inline-block;
-      margin-right: 6px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.72rem;
-      font-weight: 700;
+      display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700;
     }
-    .hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     .builder-toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;
+      padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
     }
-    .bt-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .bt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .bt-chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 6px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
-    .bt-chip.is-on {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .bt-check {
-      display: inline-flex;
-      gap: 4px;
-      align-items: center;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 0.92rem;
-    }
+    .bt-chip.is-on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .bt-check { display: inline-flex; gap: 4px; align-items: center; font-size: 0.8rem; cursor: pointer; }
+    .result-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.9rem; }
     .result-total {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px;
-      margin-top: 10px;
-      background: #f1f5f9;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 1rem;
+      display: flex; justify-content: space-between; padding: 11px 12px; margin-top: 10px;
+      background: #f1f5f9; border-radius: 10px; font-weight: 700; font-size: 0.98rem;
     }
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--navy);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--navy);
+      font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); }
-    .print-header {
-      display: none;
-      border-bottom: 2px solid var(--navy);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-    .canvas-preview {
-      margin-top: 16px;
-      max-width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: none;
-    }
-    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, .tip-btn:focus-visible, .bt-chip:focus-visible, .lvl-btn:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 2px;
-    }
+    .print-header { display: none; border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 10px; }
+    .canvas-preview { margin-top: 16px; max-width: 100%; border: 1px solid var(--border); border-radius: 10px; display: none; }
     .mobile-sticky-summary {
-      position: fixed;
-      inset-inline: 0;
-      bottom: 0;
-      z-index: 40;
-      background: #fff;
-      border-top: 2px solid var(--navy);
-      padding: 10px 14px;
+      position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+      background: #fff; border-top: 2px solid var(--navy); padding: 10px 14px;
       box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
     }
-    .sticky-warn {
-      background: #fef2f2;
-      color: #991b1b;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-    .sticky-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr) auto;
-      gap: 8px;
-      align-items: center;
-      font-size: 0.78rem;
-    }
+    .sticky-warn { background: #fef2f2; color: #991b1b; font-size: 0.78rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .sticky-grid { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; align-items: center; font-size: 0.78rem; }
     .sticky-grid small { display: block; color: var(--muted); font-size: 0.7rem; }
-    .cf-drawer {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.5);
-      display: flex;
-      align-items: flex-end;
-    }
-    .cf-box {
-      width: 100%;
-      max-height: 78vh;
-      overflow: auto;
-      background: #fff;
-      border-radius: 18px 18px 0 0;
-      padding: 16px;
-    }
-    .cf-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-    .cf-table th, .cf-table td {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 6px 8px;
-      text-align: right;
-    }
+    .cf-drawer { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5); display: flex; align-items: flex-end; }
+    .cf-box { width: 100%; max-height: 78vh; overflow: auto; background: #fff; border-radius: 18px 18px 0 0; padding: 16px; }
+    .cf-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .cf-table th, .cf-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: right; }
     .print-only, .print-footer { display: none; }
-    .ph-row { display: flex; align-items: center; gap: 12px; }
-    .ph-row img { border-radius: 10px; }
-    .ph-name { font-size: 1.3rem; }
-    .ph-sub { font-size: 0.85rem; color: #475569; }
-    .ph-contact { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.82rem; margin-top: 8px; }
+    .ph-row { display: flex; align-items: center; gap: 10px; }
+    .ph-row img { border-radius: 8px; }
+    .ph-name { font-size: 1.1rem; }
+    .ph-sub { font-size: 0.78rem; color: #475569; }
+    .ph-contact { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.74rem; margin-top: 5px; }
+
     @media print {
-      .print-only, .print-footer { display: block !important; }
-      .print-footer { border-top: 1px solid #94a3b8; margin-top: 16px; padding-top: 8px; font-size: 0.8rem; line-height: 1.9; }
-      .print-only { margin: 8px 0; font-size: 0.9rem; border-bottom: 1px dashed #94a3b8; padding-bottom: 6px; }
-      .print-only div { display: flex; justify-content: space-between; gap: 12px; }
-      .hint { display: none; }
-      main > h1, main > p, #calc-desc { display: none !important; }
-      .result-row, .result-total { break-inside: avoid; }
-      @page { size: A4; margin: 14mm; }
+      @page { size: A4 portrait; margin: 7mm; }
+      html, body {
+        width: 100%; height: auto; margin: 0 !important; padding: 0 !important;
+        background: #fff !important; font-size: 10.5px !important; line-height: 1.35 !important;
+      }
+      main.container { padding: 0 !important; width: 100% !important; max-width: none !important; }
+      .grid-2 { display: block !important; }
+      .no-print, .tabs, .actions, .mobile-sticky-summary, .cf-drawer, .hint,
+      main > h1, main > p, #guide, #calc-desc, #png-preview, #png-download-link {
+        display: none !important;
+      }
+      .print-header { display: block !important; padding-bottom: 5px; margin-bottom: 6px; }
+      .print-header img { width: 42px !important; height: 42px !important; }
+      .card {
+        box-shadow: none !important; border: 1px solid #94a3b8 !important;
+        padding: 10px 12px !important; border-radius: 8px !important;
+        page-break-inside: avoid; break-inside: avoid;
+      }
+      #res-title { font-size: 12px !important; margin: 0 0 6px !important; }
+      .result-row { padding: 3px 0 !important; font-size: 10px !important; border-bottom: 1px dotted #cbd5e1 !important; }
+      .result-total { padding: 6px 8px !important; margin-top: 6px !important; font-size: 11px !important; }
+      .print-only {
+        display: grid !important; grid-template-columns: 1fr 1fr; gap: 2px 14px;
+        margin: 6px 0 !important; padding: 6px 0 !important;
+        border-top: 1px dashed #94a3b8; border-bottom: 1px dashed #94a3b8; font-size: 9.5px !important;
+      }
+      .print-only div { display: flex; justify-content: space-between; gap: 6px; }
+      .print-footer {
+        display: block !important; border-top: 1px solid #94a3b8;
+        margin-top: 8px !important; padding-top: 5px !important; font-size: 9px !important; line-height: 1.4 !important;
+      }
+      .print-footer p { margin: 2px 0 !important; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .grid-2 { display: block; }
-      #png-preview, #png-download-link { display: none !important; }
-      .no-print, .tabs, .actions, .mobile-sticky-summary, .cf-drawer { display: none !important; }
-      .print-header { display: block !important; }
-      body { background: #fff; padding-bottom: 0; }
-      .card { box-shadow: none; border: 1px solid #94a3b8; }
     }
-    @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
     @media (max-width: 600px) {
       .grid-2 { grid-template-columns: 1fr !important; }
       .field input { font-size: 16px; }
@@ -329,7 +159,6 @@
       .sticky-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .no-print:has(>.site-header) { display: contents; }
-    @media print { .no-print, .no-print * { display: none !important; } }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="املاک پالادیوم" />
@@ -413,9 +242,9 @@
         <div id="res-total" class="result-total" aria-live="polite"></div>
         <p class="hint">برآورد غیررسمی است. نرخ کمیسیون و مالیات را با اتحادیه و مقررات روز تطبیق دهید. املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹</p>
         <div class="print-footer">
-          <p><strong>توضیحات:</strong> این گزارش برآورد است و بر اساس اعداد واردشده شما تهیه شده؛ جای نرخ‌نامه رسمی، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد. نرخ‌ها و مالیات را پیش از قرارداد با مراجع مربوط تطبیق دهید.</p>
-          <p>برای بررسی تخصصی ملک، استعلام مدارک و تنظیم معامله با دفتر املاک پالادیوم تماس بگیرید: ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ • www.amlakpalladium.ir</p>
-          <p class="pf-date"></p>
+          <p><strong>مبنای تفکیک مراحل ساخت (در صورت عدم ورود دستی):</strong> اسکلت ۴۰٪، سفت‌کاری/دیوارچینی ۱۵٪، تأسیسات ۲۰٪ و نازک‌کاری ۲۵٪ از هزینه ساخت برآورد می‌شود؛ متراژ پارکینگ و انبار اختصاصی نیز جزو بخش قابل‌انتقال/فروش است.</p>
+          <p><strong>توضیحات:</strong> این گزارش برآورد غیررسمی است و جای نرخ‌نامه اتحادیه، استعلام رسمی، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p>
+          <p>املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ • www.amlakpalladium.ir • <span class="pf-date"></span></p>
         </div>
         <div class="actions">
           <button type="button" class="btn btn-primary" data-print>چاپ گزارش یا ذخیره PDF</button>
@@ -428,26 +257,17 @@
     </div>
   </main>
 
-  <style>.cg-wrap{max-width:860px;margin:32px auto;padding:0 16px;line-height:2}.cg{border-top:1px solid #cbd5e1;padding-top:12px}.cg h2{font-size:1.15rem}.cg-wrap details{border:1px solid #cbd5e1;border-radius:10px;padding:8px 12px;margin:8px 0}.cg-wrap a{color:#1d4ed8}#calc-desc{margin:8px 0 0;font-size:.92rem}@media print{.cg-wrap,#calc-desc{display:none}}</style>
+  <style>.cg-wrap{max-width:860px;margin:32px auto;padding:0 16px;line-height:2}.cg{border-top:1px solid #cbd5e1;padding-top:12px}.cg h2{font-size:1.15rem}.cg-wrap a{color:#1d4ed8}#calc-desc{margin:8px 0 0;font-size:.92rem}</style>
   <div class="cg-wrap" id="guide">
     <h2>راهنمای استفاده از ماشین‌حساب آنلاین املاک</h2>
-    <p>این مجموعه هفت ماشین‌حساب رایگان برای خریدار، فروشنده، سازنده، مالک و مستأجر دارد. هر ابزار را در اینجا توضیح داده‌ایم تا بدانید چه می‌کند و چطور از آن استفاده کنید.</p>
-    <ul>
-      <li><a href="#c-commission">محاسبه کمیسیون خرید و فروش ملک</a></li>
-      <li><a href="#c-builder">ماشین‌حساب ساخت و ساز و سود سازنده</a></li>
-      <li><a href="#c-seller">محاسبه خالص دریافتی فروشنده</a></li>
-      <li><a href="#c-rawflip">خرید واحد خام، تکمیل و فروش</a></li>
-      <li><a href="#c-installment">زمان‌بندی اقساط و تعهدات قرارداد</a></li>
-      <li><a href="#c-rent">تبدیل رهن به اجاره و برعکس</a></li>
-      <li><a href="#c-rentcom">کمیسیون رهن و اجاره</a></li>
-    </ul>
-    <section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p><strong>چه می‌کند؟</strong> حق‌الزحمه مشاور املاک هر طرف معامله و مالیات بر ارزش افزوده آن را از مبلغ مبنا و درصد مصوب محاسبه می‌کند.</p><p><a href="#" data-open="commission">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p><strong>چه می‌کند؟</strong> زیربنای کل را خودکار حساب می‌کند، مشاعات/طبقات پارکینگ را از متراژ قابل فروش کسر می‌کند و به ازای هر پارکینگ (۱۱٫۵ متر) و هر انبار (۳ متر) به واحدها اضافه می‌کند.</p><p><a href="#" data-open="builder">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p><strong>چه می‌کند؟</strong> پس از کسر وام، مالیات، عوارض و کمیسیون و نگهداری بخشی از ثمن، پول قابل برداشت فروشنده را نشان می‌دهد.</p><p><a href="#" data-open="seller">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p><strong>چه می‌کند؟</strong> کل سرمایه به‌کاررفته، سود خالص و بازده نسبی خرید آپارتمان نیمه‌کاره و فروش پس از تکمیل را می‌دهد.</p><p><a href="#" data-open="rawflip">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p><strong>چه می‌کند؟</strong> مبلغ هر مرحله پرداخت را از قرارداد تا انتقال سند، تحویل و قسط نهایی تقسیم می‌کند.</p><p><a href="#" data-open="installment">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p><strong>چه می‌کند؟</strong> ودیعه و اجاره ماهانه را با نرخ توافقی به هم تبدیل می‌کند و اجاره جدید را برای ودیعه دلخواه می‌دهد.</p><p><a href="#" data-open="rent">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p><strong>چه می‌کند؟</strong> کمیسیون هر طرف و مالیات آن را برای رهن کامل، رهن و اجاره، اجاره صرف و تمدید حساب می‌کند.</p><p><a href="#" data-open="rentcom">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <p>این مجموعه هفت ماشین‌حساب برای خریدار، فروشنده، سازنده، مالک و مستأجر است؛ همه نرخ‌ها و تعرفه‌ها باید با ضوابط روز کنترل شوند.</p>
+    <section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p>حق‌الزحمه مشاور و مالیات را از مبلغ مبنا و درصد واردشده محاسبه می‌کند.</p></section>
+    <section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p>زیربنای کل را خودکار حساب می‌کند، مشاعات عمومی را جدا می‌سازد و پارکینگ و انبار اختصاصی را در بخش قابل‌انتقال/فروش تفکیک می‌کند.</p></section>
+    <section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p>پس از کسر وام، مالیات، عوارض، کمیسیون و نگهداری تعهدات، خالص نقدی را نشان می‌دهد.</p></section>
+    <section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p>سود خالص و بازده نسبی خرید واحد خام و فروش پس از تکمیل را محاسبه می‌کند.</p></section>
+    <section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p>مبلغ هر مرحله پرداخت را از قرارداد تا تحویل و قسط نهایی تقسیم می‌کند.</p></section>
+    <section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p>ودیعه و اجاره ماهانه را با نرخ توافقی تبدیل می‌کند.</p></section>
+    <section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p>کمیسیون هر طرف و مالیات آن را برای قراردادهای اجاره و تمدید محاسبه می‌کند.</p></section>
   </div>
 
   <div class="no-print">
@@ -516,7 +336,7 @@
     </div>
   </div>
 
-  <script src="/calculators/calculators.js?v=20261229"></script>
-  <script src="/calculators/descriptions.js?v=20261229"></script>
+  <script src="/calculators/calculators.js?v=20261231"></script>
+  <script src="/calculators/descriptions.js?v=20261231"></script>
 </body>
 </html>
