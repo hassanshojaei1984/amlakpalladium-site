@@ -1,358 +1,689 @@
+(function () {
+  const fmt = (n) => {
+    const v = Math.round(Number(n) || 0);
+    return (v < 0 ? "منفی " : "") + Math.abs(v).toLocaleString("fa-IR") + " تومان";
+  };
 
-    (function () {
-      const fmt = (n) => { const v = Math.round(Number(n) || 0); return (v < 0 ? "منفی " : "") + Math.abs(v).toLocaleString("fa-IR") + " تومان"; };
-      const num = (id) => {
-        const el = document.getElementById(id);
-        if (!el) return 0;
-        const cleaned = String(el.value || "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g, ".").replace(/[^0-9.]/g, "");
-        return Math.min(parseFloat(cleaned) || 0, 1e15);
-      };
+  const fmtShort = (n) => {
+    if (!Number.isFinite(n)) return "—";
+    const sign = n < 0 ? "-" : "";
+    const abs = Math.abs(n);
+    if (abs >= 1e9) return sign + (abs / 1e9).toFixed(2).replace(/\.00$/, "") + " میلیارد";
+    if (abs >= 1e6) return sign + Math.round(abs / 1e6).toLocaleString("fa-IR") + " میلیون";
+    return sign + Math.round(abs).toLocaleString("fa-IR") + " تومان";
+  };
 
-      const configs = {
-        commission: {
-          title: "۱. محاسبه کمیسیون",
-          fields: [
-            { id: "c_deal", label: "مبلغ مبنای محاسبه (تومان)", val: "" },
-            { id: "c_rate", label: "درصد کمیسیون هر طرف (طبق نرخ‌نامه مصوب)", val: "" },
-            { id: "c_vat", label: "مالیات بر ارزش افزوده (%)", val: 10 }
+  const num = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const cleaned = String(el.value || "")
+      .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .replace(/٬|,/g, "")
+      .replace(/٫/g, ".")
+      .replace(/[^0-9.-]/g, "");
+    const parsed = parseFloat(cleaned);
+    return Number.isFinite(parsed) ? Math.min(parsed, 1e15) : 0;
+  };
+
+  function groupDigits(v) {
+    const s = String(v == null ? "" : v)
+      .replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])
+      .replace(/[٠-٩]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"["٠١٢٣٤٥٦٧٨٩".indexOf(d)])
+      .replace(/٬|,/g, "");
+    const m = s.match(/^(-?)([۰-۹]*)(٫|\.)?([۰-۹]*)/);
+    if (!m) return "";
+    const sign = m[1] || "";
+    const ip = m[2].replace(/\B(?=([۰-۹]{3})+(?![۰-۹]))/g, "٬");
+    return sign + ip + (m[3] ? "٫" + m[4] : "");
+  }
+
+  function calcLoanPmt(principal, annualRatePct, months) {
+    if (principal <= 0 || months <= 0) return 0;
+    const r = annualRatePct / 12 / 100;
+    if (r === 0) return principal / months;
+    const factor = Math.pow(1 + r, months);
+    return (principal * (r * factor)) / (factor - 1);
+  }
+
+  function calcIrrAnnual(cashFlows) {
+    if (!cashFlows.some((v) => v > 0) || !cashFlows.some((v) => v < 0)) return null;
+    let low = -0.9;
+    let high = 1.5;
+    const npv = (rate) => cashFlows.reduce((acc, cf, t) => acc + cf / Math.pow(1 + rate, t), 0);
+    for (let i = 0; i < 120; i++) {
+      const mid = (low + high) / 2;
+      const val = npv(mid);
+      if (Math.abs(val) < 1e-2) return (Math.pow(1 + mid, 12) - 1) * 100;
+      if (val > 0) low = mid;
+      else high = mid;
+    }
+    const mid = (low + high) / 2;
+    return (Math.pow(1 + mid, 12) - 1) * 100;
+  }
+
+  const builderState = {
+    priceBasis: "PRESENT_VALUE", // PRESENT_VALUE | NOMINAL_INFLATED
+    solveFor: "PROFIT", // PROFIT | MAX_LAND_PRICE | TARGET_SALE_PRICE | MAX_CONSTRUCTION_BUDGET
+    isPartnership: false,
+    loanEnabled: false,
+    showAdvanced: false,
+    cashFlowRows: []
+  };
+
+  const configs = {
+    commission: {
+      title: "۱. محاسبه کمیسیون",
+      fields: [
+        { id: "c_deal", label: "مبلغ مبنای محاسبه (تومان)", val: "", help: "قیمت معامله یا مبنای مصوب اتحادیه به تومان." },
+        { id: "c_rate", label: "درصد کمیسیون هر طرف (طبق نرخ‌نامه مصوب)", val: "", help: "درصد سهم هر طرف را طبق تعرفه رسمی وارد کنید." },
+        { id: "c_vat", label: "مالیات بر ارزش افزوده (%)", val: 10, help: "درصد مالیات قانونی بر حق‌الزحمه." }
+      ],
+      compute() {
+        const each = (num("c_deal") * num("c_rate")) / 100;
+        const vat = (each * num("c_vat")) / 100;
+        const note = ["توجه", "دریافت مبلغ بیش از تعرفه مصوب مجاز نیست"];
+        if (!each) return { rows: [note], totalLabel: "نتیجه", totalVal: "مبلغ و درصد را وارد کنید" };
+        return {
+          rows: [
+            ["حق‌الزحمه هر طرف", fmt(each)],
+            ["مالیات هر طرف", fmt(vat)],
+            ["پرداختی هر طرف", fmt(each + vat)],
+            note
           ],
-          compute() {
-            const each = num("c_deal") * num("c_rate") / 100, vat = each * num("c_vat") / 100;
-            const note = ["توجه", "دریافت مبلغ بیش از تعرفه مصوب مجاز نیست"];
-            if (!each) return { rows: [note], totalLabel: "نتیجه", totalVal: "مبلغ و درصد را وارد کنید" };
-            return {
-              rows: [["حق‌الزحمه هر طرف", fmt(each)], ["مالیات هر طرف", fmt(vat)], ["پرداختی هر طرف", fmt(each + vat)], note],
-              totalLabel: "جمع دو طرف با مالیات",
-              totalVal: fmt((each + vat) * 2)
-            };
-          }
-        },
-        builder: {
-          title: "۲. برآورد پروژه برای سازندگان و مهندسان",
-          fields: [
-            { id: "b_area", label: "متراژ کل زیربنا (متر مربع)", val: 1200 },
-            { id: "b_cost_m2", label: "هزینه ساخت هر متر مربع (تومان)", val: 22000000 },
-            { id: "b_permit_fee", label: "عوارض، نظام مهندسی و مجوزها (تومان)", val: 1800000000 },
-            { id: "b_sale_price_m2", label: "قیمت فروش پیش‌بینی‌شده هر متر (تومان)", val: 55000000 },
-            { id: "b_partner_share", label: "سهم سازنده از فروش ناخالص (%)", val: 50, step: "1" }
-          ],
-          compute() {
-            const area = num("b_area");
-            const costM2 = num("b_cost_m2");
-            const permit = num("b_permit_fee");
-            const sellM2 = num("b_sale_price_m2");
-            const share = num("b_partner_share") / 100;
-            const constructionCost = area * costM2;
-            const totalCost = constructionCost + permit;
-            const grossSales = area * sellM2;
-            const builderShareGross = grossSales * share;
-            const netProfit = builderShareGross - totalCost;
-            return {
-              rows: [
-                ["هزینه ساخت کل زیربنا", fmt(constructionCost)],
-                ["عوارض، مهندسی و هزینه‌های جانبی", fmt(permit)],
-                ["کل هزینه برآوردی پروژه", fmt(totalCost)],
-                ["ارزش فروش ناخالص کل بنا", fmt(grossSales)],
-                ["سهم ناخالص سازنده", fmt(builderShareGross)],
-                ["قیمت فروش سربه‌سر هر متر", area * share > 0 ? fmt(totalCost / (area * share)) : "—"]
-              ],
-              totalLabel: "سود/زیان برآوردی سازنده",
-              totalVal: fmt(netProfit)
-            };
-          }
-        },
-        seller: {
-          title: "۳. محاسبه خالص دریافتی فروشنده",
-          fields: [
-            { id: "s_price", label: "مبلغ فروش ملک (تومان)", val: 9500000000 },
-            { id: "s_mortgage", label: "مانده وام یا رهن مستأجر/بانک (تومان)", val: 700000000 },
-            { id: "s_tax_muni", label: "مالیات نقل‌وانتقال و عوارض/تسویه (تومان)", val: 250000000 },
-            { id: "s_comm", label: "کمیسیون فروشنده (تومان)", val: 95000000 },
-            { id: "s_holdback", label: "مبلغ نگهداری‌شده بابت تعهد سند/تحویل (تومان)", val: 500000000 }
-          ],
-          compute() {
-            const price = num("s_price");
-            const mortgage = num("s_mortgage");
-            const taxMuni = num("s_tax_muni");
-            const comm = num("s_comm");
-            const holdback = num("s_holdback");
-            const deductions = mortgage + taxMuni + comm;
-            const netBeforeHoldback = price - deductions;
-            const immediateNet = netBeforeHoldback - holdback;
-            return {
-              rows: [
-                ["مبلغ فروش ملک", fmt(price)],
-                ["کسورات (وام/رهن + مالیات/عوارض + کمیسیون)", fmt(deductions)],
-                ["خالص دریافتی پس از کسورات", fmt(netBeforeHoldback)],
-                ["مبلغ نگهداری‌شده تا انجام تعهدات تکمیلی", fmt(holdback)]
-              ],
-              totalLabel: "خالص نقدی در دسترس فروشنده",
-              totalVal: fmt(immediateNet)
-            };
-          }
-        },
-        rawflip: {
-          title: "۴. خرید آپارتمان خام، تکمیل و فروش مجدد",
-          fields: [
-            { id: "r_buy", label: "قیمت خرید واحد خام (تومان)", val: 6200000000 },
-            { id: "r_finish", label: "هزینه تکمیل (کابینت، شیرآلات، پکیج، نورپردازی و...)", val: 1100000000 },
-            { id: "r_side_cost", label: "هزینه‌های جانبی، کمیسیون و انتقال (تومان)", val: 320000000 },
-            { id: "r_sell", label: "قیمت فروش واحد تکمیل‌شده (تومان)", val: 8900000000 }
-          ],
-          compute() {
-            const buy = num("r_buy");
-            const finish = num("r_finish");
-            const side = num("r_side_cost");
-            const sell = num("r_sell");
-            const totalInvested = buy + finish + side;
-            const netGain = sell - totalInvested;
-            const roi = totalInvested > 0 ? ((netGain / totalInvested) * 100).toFixed(1) : "0";
-            return {
-              rows: [
-                ["قیمت خرید واحد خام", fmt(buy)],
-                ["هزینه تکمیل و تجهیز داخلی", fmt(finish)],
-                ["هزینه‌های جانبی و معاملاتی", fmt(side)],
-                ["جمع کل سرمایه به‌کاررفته", fmt(totalInvested)],
-                ["بازده نسبی سرمایه", roi + " درصد"]
-              ],
-              totalLabel: "سود خالص برآوردی فروش پس از تکمیل",
-              totalVal: fmt(netGain)
-            };
-          }
-        },
-        installment: {
-          title: "۵. زمان‌بندی اقساط و تعهدات قرارداد",
-          fields: [
-            { id: "i_total", label: "مبلغ کل قرارداد (تومان)", val: 7000000000 },
-            { id: "i_down_pct", label: "پیش‌پرداخت زمان تنظیم قرارداد (%)", val: 40, step: "5" },
-            { id: "i_deed_pct", label: "پرداخت هم‌زمان با انتقال رسمی سند (%)", val: 30, step: "5" },
-            { id: "i_handover_pct", label: "پرداخت زمان تحویل کلید و ملک (%)", val: 20, step: "5" }
-          ],
-          compute() {
-            const total = num("i_total");
-            const p1 = num("i_down_pct");
-            const p2 = num("i_deed_pct");
-            const p3 = num("i_handover_pct");
-            const p4 = Math.max(0, 100 - (p1 + p2 + p3));
-            if (p1 + p2 + p3 > 100) return { rows: [["خطا", "جمع درصدها بیش از ۱۰۰ است"]], totalLabel: "محاسبه انجام نشد", totalVal: "درصدها را اصلاح کنید" };
-            return {
-              rows: [
-                ["پیش‌پرداخت قرارداد (" + p1 + "%)", fmt(total * (p1 / 100))],
-                ["مرحله انتقال سند (" + p2 + "%)", fmt(total * (p2 / 100))],
-                ["مرحله تحویل ملک (" + p3 + "%)", fmt(total * (p3 / 100))],
-                ["قسط نهایی / تعهدات تکمیلی (" + p4 + "%)", fmt(total * (p4 / 100))]
-              ],
-              totalLabel: "مجموع کل قرارداد",
-              totalVal: fmt(total)
-            };
-          }
-        },
-        rentcom: {
-          title: "۷. کمیسیون رهن و اجاره",
-          fields: [
-            { id: "r_type", label: "نوع قرارداد", val: "plus", options: [["full", "رهن کامل"], ["plus", "رهن و اجاره"], ["pure", "اجاره صرف"], ["renew", "تمدید اجاره"]] },
-            { id: "r_dep", label: "مبلغ رهن (تومان)", val: "" },
-            { id: "r_rent", label: "اجاره ماهانه (تومان)", val: "" },
-            { id: "r_conv", label: "اجاره معادل هر یک میلیون رهن (تومان)", val: 30000 },
-            { id: "r_rate", label: "ضریب کمیسیون از اجاره یک ماه (٪)", val: 25 },
-            { id: "r_vat", label: "مالیات بر ارزش افزوده (%)", val: 10 }
-          ],
-          compute() {
-            const t = document.getElementById("r_type").value, dep = num("r_dep"), rent = num("r_rent");
-            const eq = dep / 1e6 * num("r_conv");
-            const base = t === "full" ? eq : t === "pure" ? rent : eq + rent;
-            let each = base * num("r_rate") / 100;
-            if (t === "renew") each *= 0.1;
-            const vat = each * num("r_vat") / 100;
-            if (!base) return { rows: [["توجه", "مبلغ رهن یا اجاره را وارد کنید"]], totalLabel: "نتیجه", totalVal: "—" };
-            return {
-              rows: [["اجاره ماهانه معادل رهن", fmt(eq)], ["مبنای محاسبه", fmt(base)], ["کمیسیون هر طرف", fmt(each)], ["مالیات هر طرف", fmt(vat)], ["پرداختی هر طرف", fmt(each + vat)]],
-              totalLabel: "جمع دو طرف با مالیات",
-              totalVal: fmt((each + vat) * 2)
-            };
-          }
-        },
-        rent: {
-          title: "۶. تبدیل رهن و اجاره",
-          fields: [
-            { id: "n_dep", label: "ودیعه فعلی (تومان)", val: 500000000 },
-            { id: "n_rent", label: "اجاره ماهانه فعلی (تومان)", val: 10000000 },
-            { id: "n_new", label: "ودیعه دلخواه (تومان)", val: 800000000 },
-            { id: "n_rate", label: "نرخ تبدیل ماهانه توافقی (%)", val: 3 }
-          ],
-          compute() {
-            const k = num("n_rate") / 100, d = num("n_dep"), r = num("n_rent"), n = num("n_new");
-            const eq = r + d * k, nr = eq - n * k;
-            return {
-              rows: [["اجاره معادل بدون ودیعه", fmt(eq)], ["رهن کامل معادل", k > 0 ? fmt(eq / k) : "—"], ["ودیعه دلخواه", fmt(n)]],
-              totalLabel: "اجاره ماهانه جدید",
-              totalVal: nr >= 0 ? fmt(nr) : "ودیعه از رهن کامل بیشتر است"
-            };
-          }
-        },
-        rentComm: {
-          title: "۷. کمیسیون رهن و اجاره",
-          fields: [
-            { id: "m_type", label: "نوع قرارداد", val: "both", options: [["full", "رهن کامل"], ["both", "رهن و اجاره"], ["pure", "اجاره صرف"], ["renew", "تمدید اجاره"]] },
-            { id: "m_dep", label: "مبلغ رهن (تومان)", val: "" },
-            { id: "m_rent", label: "اجاره ماهانه (تومان)", val: "" },
-            { id: "m_conv", label: "تبدیل رهن به اجاره ماهانه (%)", val: 3 },
-            { id: "m_pct", label: "درصد کمیسیون از مبلغ پایه (طبق نرخ‌نامه مصوب)", val: "" },
-            { id: "m_vat", label: "مالیات بر ارزش افزوده (%)", val: 10 }
-          ],
-          compute() {
-            const t = document.getElementById("m_type").value, dep = num("m_dep"), rent = num("m_rent");
-            const eq = dep * num("m_conv") / 100;
-            const base = t === "full" ? eq : t === "pure" ? rent : rent + eq;
-            const factor = t === "renew" ? 0.1 : 1;
-            const each = base * num("m_pct") / 100 * factor, vat = each * num("m_vat") / 100;
-            const note = ["توجه", "فقط طبق نرخ‌نامه مصوب دریافت شود"];
-            if (!each) return { rows: [["مبلغ پایه", fmt(base)], note], totalLabel: "نتیجه", totalVal: "مبالغ و درصد را وارد کنید" };
-            return { rows: [["مبلغ پایه (اجاره ماهانه معادل)", fmt(base)], ["کمیسیون هر طرف", fmt(each)], ["مالیات هر طرف", fmt(vat)], ["پرداختی هر طرف", fmt(each + vat)], note], totalLabel: "جمع دو طرف با مالیات", totalVal: fmt((each + vat) * 2) };
-          }
-        }
-      };
-
-      let activeKey = "commission";
-      const inputPanel = document.getElementById("input-panel");
-      const resTitle = document.getElementById("res-title");
-      const resRows = document.getElementById("res-rows");
-      const resTotal = document.getElementById("res-total");
-      const pngPreview = document.getElementById("png-preview");
-      const pngDownloadLink = document.getElementById("png-download-link");
-
-      function groupDigits(v) {
-        const s = String(v == null ? "" : v).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(/[٠-٩]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/٬|,/g, "");
-        const m = s.match(/^([۰-۹]*)(٫|\.)?([۰-۹]*)/);
-        if (!m) return "";
-        const ip = m[1].replace(/\B(?=([۰-۹]{3})+(?![۰-۹]))/g, "٬");
-        return ip + (m[2] ? "٫" + m[3] : "");
-      }
-
-      function renderInputs() {
-        const cfg = configs[activeKey];
-        inputPanel.innerHTML = "<h2 style='margin:0 0 14px;font-size:1.05rem;'>ورودی‌های محاسبه</h2>";
-        cfg.fields.forEach((f) => {
-          const wrap = document.createElement("div");
-          wrap.className = "field";
-          const lbl = document.createElement("label");
-          lbl.setAttribute("for", f.id);
-          lbl.textContent = f.label;
-          const inp = document.createElement(f.options ? "select" : "input");
-          if (f.options) f.options.forEach((o) => inp.add(new Option(o[1], o[0])));
-          else { inp.type = "text"; inp.inputMode = "decimal"; inp.autocomplete = "off"; }
-          inp.id = f.id;
-          inp.value = f.val;
-          if (f.step) inp.step = f.step;
-          const isPct = /%|٪|درصد/.test(f.label);
-          if (!f.options && !isPct) {
-            inp.value = groupDigits(inp.value);
-            inp.addEventListener("input", () => {
-              const raw = inp.value, pos = inp.selectionStart || 0;
-              const digitsBefore = raw.slice(0, pos).replace(/[^0-9۰-۹٠-٩]/g, "").length;
-              const g = groupDigits(raw);
-              if (g !== raw) {
-                inp.value = g;
-                let c = 0, np = 0;
-                while (np < g.length && c < digitsBefore) { if (/[۰-۹]/.test(g[np])) c++; np++; }
-                try { inp.setSelectionRange(np, np); } catch (e) {}
-              }
-            });
-          }
-          inp.addEventListener("input", renderOutput);
-          inp.addEventListener("change", renderOutput);
-          wrap.appendChild(lbl);
-          wrap.appendChild(inp);
-          inputPanel.appendChild(wrap);
-        });
-        renderOutput();
-      }
-
-      function renderOutput() {
-        const cfg = configs[activeKey];
-        const out = cfg.compute();
-        resTitle.textContent = cfg.title;
-        const pi = document.getElementById("print-inputs");
-        if (pi) {
-          pi.textContent = "";
-          cfg.fields.forEach((fl) => {
-            const el = document.getElementById(fl.id);
-            if (!el) return;
-            const row = document.createElement("div");
-            const a = document.createElement("span"); a.textContent = fl.label;
-            const b = document.createElement("strong"); b.textContent = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : (el.value || "—");
-            row.appendChild(a); row.appendChild(b); pi.appendChild(row);
-          });
-        }
-        resRows.innerHTML = out.rows
-          .map(
-            (r) =>
-              '<div class="result-row"><span>' +
-              r[0] +
-              '</span><strong>' +
-              r[1] +
-              '</strong></div>'
-          )
-          .join("");
-        resTotal.innerHTML =
-          "<span>" + out.totalLabel + "</span><span>" + out.totalVal + "</span>";
-        return out;
-      }
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeKey = btn.getAttribute("data-calc");
-          pngPreview.style.display = "none";
-          pngDownloadLink.style.display = "none";
-          renderInputs();
-      window.addEventListener("beforeprint", () => { const d = document.querySelector(".pf-date"); if (d) d.textContent = "تاریخ تهیه گزارش: " + new Date().toLocaleDateString("fa-IR"); });
-        });
-      });
-
-      document.getElementById("reset-calc-btn").addEventListener("click", renderInputs);
-
-      document.getElementById("export-png-btn").addEventListener("click", async () => {
-        const out = renderOutput();
-        if (document.fonts) await document.fonts.ready;
-        const logo = await new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = "/assets/logo.webp"; });
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d");
-        const rows = out.rows.concat([[out.totalLabel, out.totalVal]]);
-        canvas.width = 900;
-        canvas.height = 290 + rows.length * 82;
-        ctx.direction = "rtl";
-        ctx.textAlign = "right";
-        const text = (t, y, size, color, bold) => {
-          ctx.font = (bold ? "bold " : "") + size + "px Tahoma, sans-serif";
-          ctx.fillStyle = color;
-          ctx.fillText(t, 860, y, 820);
+          totalLabel: "جمع دو طرف با مالیات",
+          totalVal: fmt((each + vat) * 2)
         };
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0, 0, 900, canvas.height);
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(0, 0, 900, 100);
-        if (logo) { ctx.fillStyle = "#fff"; ctx.fillRect(20, 14, 72, 72); ctx.drawImage(logo, 22, 16, 68, 68); }
-        text("املاک پالادیوم — منطقه ۱۰ شیراز", 42, 26, "#fff", true);
-        text("شهرک شهید بهشتی، خ خسرو آزادی، ساختمان هوم مهر ۲ | ۰۹۹۹۹۹۵۹۳۶۹ - ۰۹۹۹۹۹۵۹۳۷۰", 78, 16, "#cbd5e1");
-        text(resTitle.textContent, 140, 21, "#0f172a", true);
-        let y = 185;
-        rows.forEach((r, i) => {
-          if (i === rows.length - 1) { ctx.fillStyle = "#fef3c7"; ctx.fillRect(20, y - 28, 860, 76); }
-          text(r[0], y, 16, "#475569");
-          text(r[1], y + 32, 21, "#0f172a", true);
-          y += 82;
-        });
-        text("تلفن مستقیم: ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ | www.amlakpalladium.ir | @amlakpalladium_ir", canvas.height - 44, 15, "#0f172a", true);
-        text("برآورد غیررسمی بر اساس اعداد واردشده؛ جای مشاوره حقوقی یا نرخ‌نامه رسمی را نمی‌گیرد.", canvas.height - 18, 13, "#64748b");
-        const dataUrl = canvas.toDataURL("image/png");
-        pngPreview.src = dataUrl;
-        pngPreview.style.display = "block";
-        pngDownloadLink.href = dataUrl;
-        pngDownloadLink.style.display = "inline-block";
-      });
+      }
+    },
 
+    builder: {
+      title: "۲. امکان‌سنجی و برآورد پروژه برای سازندگان و مهندسان",
+      customRender: true,
+      fields: [
+        { id: "b_land_area", label: "متراژ زمین (متر مربع)", val: 300, help: "مساحت کل زمین طبق سند مالکیت." },
+        { id: "b_occ", label: "سطح اشغال (%)", val: 60, help: "درصد سطح اشغال مجاز در هر طبقه." },
+        { id: "b_floors_up", label: "طبقات روی همکف", val: 5, help: "تعداد طبقات بالای همکف." },
+        { id: "b_floors_down", label: "طبقات زیرزمین", val: 2, help: "تعداد طبقات زیرزمین (پارکینگ/انباری)." },
+        { id: "b_units", label: "تعداد واحد", val: 10, help: "تعداد کل واحدهای قابل فروش." },
+        { id: "b_area", label: "زیربنای کل (متر مربع؛ ۰ = خودکار)", val: 1260, help: "مجموع زیربنای مفید و مشاعات؛ ۰ بگذارید تا از طبقات حساب شود." },
+        { id: "b_sellable", label: "متراژ قابل فروش (متر مربع؛ ۰ = خودکار)", val: 900, help: "متراژ مفید قابل فروش پس از کسر مشاعات." },
+        { id: "b_land_price", label: "قیمت هر متر زمین (تومان)", val: 80000000, help: "در خرید نقدی وارد می‌شود؛ در حالت معکوس سقف زمین حساب می‌شود." },
+        { id: "b_land_tax", label: "مالیات و هزینه انتقال زمین (%)", val: 5, help: "مالیات نقل‌وانتقال، ثبت و کمیسیون خرید زمین." },
+        { id: "b_owner_share", label: "سهم مالک در مشارکت (%)", val: 60, help: "درصد سهم مالک از متراژ قابل فروش در مشارکت در ساخت." },
+        { id: "b_balavaz", label: "بلاعوض مشارکت (تومان)", val: 0, help: "مبلغ بلاعوض پرداختی به مالک." },
+        { id: "b_reloc", label: "هزینه اسکان مالک (تومان)", val: 0, help: "اجاره/اسکان مالک در طول ساخت." },
+        { id: "b_permit_fee", label: "عوارض شهرداری و تراکم (تومان)", val: 1800000000, help: "عوارض صدور پروانه، تراکم و هزینه‌های اداری." },
+        { id: "b_design_fee", label: "طراحی، نظام مهندسی و نقشه‌ها (تومان)", val: 450000000, help: "معماری، سازه، تأسیسات، ژئوتکنیک و نظارت." },
+        { id: "b_structure_cost", label: "هزینه تا پایان اسکلت (تومان)", val: 10000000000, help: "گودبرداری + فونداسیون + اسکلت و سقف‌ها." },
+        { id: "b_cost_m2", label: "هزینه کل ساخت هر متر زیربنا (تومان)", val: 25000000, help: "برآورد کل ساخت (اسکلت + نازک‌کاری + تأسیسات) به ازای هر متر." },
+        { id: "b_contingency", label: "ذخیره احتیاطی ساخت (%)", val: 10, help: "درصد اطمینان برای نوسانات و موارد پیش‌بینی‌نشده." },
+        { id: "b_sale_price_m2", label: "قیمت فروش هر متر مفید (تومان)", val: 120000000, help: "میانگین قیمت فروش واحدها به قیمت امروز یا هدف." },
+        { id: "b_presale_pct", label: "درصد پیش‌فروش (%)", val: 30, help: "سهم متراژ قابل فروش که پیش‌فروش می‌شود." },
+        { id: "b_presale_disc", label: "تخفیف پیش‌فروش (%)", val: 5, help: "تخفیف نسبت به قیمت روز برای پیش‌فروش." },
+        { id: "b_sell_tax", label: "مالیات و عوارض فروش (%)", val: 2, help: "درصد مالیات/عوارض فروش واردشده توسط کاربر." },
+        { id: "b_comm_pct", label: "کمیسیون و بازاریابی فروش (%)", val: 1, help: "درصد هزینه فروش و املاک." },
+        { id: "b_target_roi", label: "سود هدف برای محاسبه معکوس (%)", val: 30, help: "درصد سود خالص مورد انتظار در حالت‌های سقف زمین/قیمت/ساخت." },
+        { id: "b_months", label: "مدت کل پروژه (ماه)", val: 24, help: "از شروع مجوز تا پایان ساخت و فروش." },
+        { id: "b_inf_m", label: "نرخ تورم ماهانه ساخت (%)", val: 2.5, help: "فقط در حالت «با تورم ماهانه» اعمال می‌شود." },
+        { id: "b_loan_amt", label: "مبلغ وام ساخت (تومان)", val: 10000000000, help: "مبلغ تسهیلات دریافتی پروژه." },
+        { id: "b_loan_rate", label: "نرخ سود سالانه وام (%)", val: 23, help: "نرخ سود تسهیلات بانکی." },
+        { id: "b_loan_grace", label: "دوره تنفس وام (ماه)", val: 12, help: "مدت تنفس پیش از اقساط اصلی." },
+        { id: "b_loan_term", label: "دوره بازپرداخت وام (ماه)", val: 36, help: "تعداد اقساط بازپرداخت." }
+      ],
+      compute() {
+        const landArea = num("b_land_area");
+        const occ = num("b_occ") / 100;
+        const floorsUp = Math.max(1, num("b_floors_up"));
+        const floorsDown = Math.max(0, num("b_floors_down"));
+        const floorArea = landArea * occ;
+        const totalBuilt = num("b_area") > 0 ? num("b_area") : floorArea * (floorsUp + floorsDown);
+        const sellableRaw = num("b_sellable") > 0 ? num("b_sellable") : floorArea * floorsUp * 0.75;
+
+        const ownerShare = builderState.isPartnership ? num("b_owner_share") / 100 : 0;
+        const effectiveSellable = builderState.isPartnership
+          ? sellableRaw * (1 - ownerShare)
+          : sellableRaw;
+
+        const duration = Math.max(1, num("b_months"));
+        const infRate =
+          builderState.priceBasis === "PRESENT_VALUE" ? 0 : Math.max(0, num("b_inf_m")) / 100;
+        const contFactor = 1 + num("b_contingency") / 100;
+
+        const baseConstruct = totalBuilt * num("b_cost_m2");
+        const upToStructure = num("b_structure_cost") * contFactor;
+
+        let inflatedConstruct = 0;
+        const monthlyConstruct = new Array(duration + 1).fill(0);
+        for (let m = 1; m <= duration; m++) {
+          const c = (baseConstruct / duration) * Math.pow(1 + infRate, m - 1) * contFactor;
+          monthlyConstruct[m] = c;
+          inflatedConstruct += c;
+        }
+
+        const landFactor = 1 + num("b_land_tax") / 100;
+        const landCost = builderState.isPartnership
+          ? num("b_balavaz") + num("b_reloc")
+          : landArea * num("b_land_price") * landFactor;
+
+        const permitsCost = num("b_permit_fee") + num("b_design_fee");
+        const totalCost = landCost + permitsCost + inflatedConstruct;
+
+        const feeRate = (num("b_sell_tax") + num("b_comm_pct")) / 100;
+        const saleM2 = num("b_sale_price_m2");
+        const preArea = effectiveSellable * (num("b_presale_pct") / 100);
+        const normArea = Math.max(0, effectiveSellable - preArea);
+        const prePrice = saleM2 * (1 - num("b_presale_disc") / 100);
+        const grossRev = preArea * prePrice + normArea * saleM2;
+        const sellCosts = grossRev * feeRate;
+
+        const netProfit = grossRev - sellCosts - totalCost;
+        const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+        const costPerSellable = effectiveSellable > 0 ? (totalCost + sellCosts) / effectiveSellable : 0;
+        const breakEven =
+          effectiveSellable > 0 && feeRate < 1
+            ? totalCost / (effectiveSellable * (1 - feeRate))
+            : 0;
+
+        // محاسبات معکوس
+        const targetRoi = num("b_target_roi") / 100;
+        const netFactor = 1 - feeRate;
+        const maxLandM2 =
+          !builderState.isPartnership && landArea > 0 && landFactor > 0
+            ? ((grossRev * netFactor) / (1 + targetRoi) - (permitsCost + inflatedConstruct)) /
+              (landArea * landFactor)
+            : null;
+        const targetSaleM2 =
+          effectiveSellable > 0 && netFactor > 0
+            ? (totalCost * (1 + targetRoi)) / (effectiveSellable * netFactor)
+            : null;
+        const maxConstructM2 =
+          totalBuilt > 0 && contFactor > 0
+            ? ((grossRev * netFactor) / (1 + targetRoi) - (landCost + permitsCost)) /
+              (totalBuilt * contFactor)
+            : null;
+
+        // جریان نقدی ماهانه + وام + IRR
+        const cfArr = [];
+        const rowsTable = [];
+        let cum = 0;
+        let minCum = 0;
+        const loanAmt = builderState.loanEnabled ? num("b_loan_amt") : 0;
+        const loanRate = num("b_loan_rate");
+        const grace = num("b_loan_grace");
+        const term = num("b_loan_term");
+        const pmt = calcLoanPmt(loanAmt, loanRate, term);
+        const disbMonth = Math.min(duration, Math.max(1, Math.round(duration * 0.25)));
+
+        for (let m = 0; m <= duration; m++) {
+          let inflow = 0;
+          let outflow = 0;
+          if (m === 0) {
+            outflow += landCost + permitsCost;
+          } else {
+            outflow += monthlyConstruct[m];
+            if (m === disbMonth && loanAmt > 0) inflow += loanAmt;
+            if (loanAmt > 0 && m > disbMonth) {
+              const el = m - disbMonth;
+              if (el <= grace) outflow += (loanAmt * (loanRate / 12)) / 100;
+              else if (el <= grace + term) outflow += pmt;
+            }
+            if (m === duration) {
+              inflow += grossRev;
+              outflow += sellCosts;
+            }
+          }
+          const net = inflow - outflow;
+          cum += net;
+          if (cum < minCum) minCum = cum;
+          cfArr.push(net);
+          rowsTable.push({ month: m, inflow, outflow, cum });
+        }
+        builderState.cashFlowRows = rowsTable;
+        const irrAnnual = calcIrrAnnual(cfArr);
+
+        const rows = [
+          ["مساحت کل زیربنا / قابل فروش سهم شما", Math.round(totalBuilt).toLocaleString("fa-IR") + " / " + Math.round(effectiveSellable).toLocaleString("fa-IR") + " م²"],
+          ["هزینه تا پایان اسکلت (با ذخیره احتیاطی)", fmt(upToStructure)],
+          ["بهای تمام‌شده زمین و مجوزها", fmt(landCost + permitsCost)],
+          ["هزینه ساخت کل (با تورم و ذخیره)", fmt(inflatedConstruct)],
+          ["درآمد ناخالص فروش پس از کسورات", fmt(grossRev - sellCosts)],
+          ["بهای تمام‌شده هر متر قابل فروش", fmt(costPerSellable)],
+          ["قیمت سربه‌سر هر متر مربع", breakEven > 0 ? fmt(breakEven) : "—"],
+          ["بیشترین کسری نقدینگی در مسیر", fmt(Math.abs(minCum))],
+          ["نرخ بازده داخلی سالانه (IRR)", irrAnnual !== null ? irrAnnual.toFixed(1) + "٪" : "نامشخص"],
+          ["بازده نسبی سرمایه (ROI)", roi.toFixed(1) + "٪"]
+        ];
+
+        if (builderState.solveFor === "MAX_LAND_PRICE") {
+          const warn = maxLandM2 !== null && maxLandM2 < 0 ? " (منفی — غیراقتصادی)" : "";
+          rows.unshift(["سقف قیمت خرید هر متر زمین", maxLandM2 !== null ? fmt(maxLandM2) + warn : "در مشارکت کاربرد ندارد"]);
+        } else if (builderState.solveFor === "TARGET_SALE_PRICE") {
+          rows.unshift(["حداقل قیمت فروش هدف هر متر", targetSaleM2 !== null ? fmt(targetSaleM2) : "—"]);
+        } else if (builderState.solveFor === "MAX_CONSTRUCTION_BUDGET") {
+          rows.unshift(["سقف هزینه ساخت هر متر زیربنا", maxConstructM2 !== null ? fmt(maxConstructM2) : "—"]);
+        }
+
+        return {
+          rows,
+          totalLabel: "سود/زیان خالص برآوردی",
+          totalVal: fmt(netProfit),
+          stickySummary: {
+            col1Label: "تا پایان اسکلت",
+            col1Val: fmtShort(upToStructure),
+            col2Label: "بهای هر متر",
+            col2Val: fmtShort(costPerSellable),
+            col3Label: "سود / ROI",
+            col3Val: roi.toFixed(1) + "%",
+            warning: maxLandM2 !== null && maxLandM2 < 0 ? "سقف خرید زمین منفی است!" : ""
+          }
+        };
+      }
+    },
+
+    seller: {
+      title: "۳. محاسبه خالص دریافتی فروشنده",
+      fields: [
+        { id: "s_price", label: "مبلغ فروش ملک (تومان)", val: 9500000000, help: "ثمن معامله مندرج در مبایعه‌نامه." },
+        { id: "s_mortgage", label: "مانده وام یا رهن مستأجر/بانک (تومان)", val: 700000000, help: "مبلغی که باید از ثمن کسر و تسویه شود." },
+        { id: "s_tax_muni", label: "مالیات نقل‌وانتقال و عوارض/تسویه (تومان)", val: 250000000, help: "مالیات، شهرداری و تسویه حساب‌های قانونی." },
+        { id: "s_comm", label: "کمیسیون فروشنده (تومان)", val: 95000000, help: "حق‌الزحمه مشاور فروشنده." },
+        { id: "s_holdback", label: "مبلغ نگهداری‌شده بابت تعهد سند/تحویل (تومان)", val: 500000000, help: "بخشی از وجه که تا زمان تحویل یا تنظیم سند بلوکه می‌ماند." }
+      ],
+      compute() {
+        const price = num("s_price"), mortgage = num("s_mortgage"), taxMuni = num("s_tax_muni"), comm = num("s_comm"), holdback = num("s_holdback");
+        const deductions = mortgage + taxMuni + comm;
+        const netBeforeHoldback = price - deductions;
+        const immediateNet = netBeforeHoldback - holdback;
+        return {
+          rows: [
+            ["مبلغ فروش ملک", fmt(price)],
+            ["کسورات (وام/رهن + مالیات/عوارض + کمیسیون)", fmt(deductions)],
+            ["خالص دریافتی پس از کسورات", fmt(netBeforeHoldback)],
+            ["مبلغ نگهداری‌شده تا انجام تعهدات تکمیلی", fmt(holdback)]
+          ],
+          totalLabel: "خالص نقدی در دسترس فروشنده",
+          totalVal: fmt(immediateNet)
+        };
+      }
+    },
+
+    rawflip: {
+      title: "۴. خرید آپارتمان خام، تکمیل و فروش مجدد",
+      fields: [
+        { id: "r_buy", label: "قیمت خرید واحد خام (تومان)", val: 6200000000, help: "مبلغ خرید اولیه واحد خام." },
+        { id: "r_finish", label: "هزینه تکمیل (تومان)", val: 1100000000, help: "کابینت، شیرآلات، پکیج، نورپردازی و اجرا." },
+        { id: "r_side_cost", label: "هزینه‌های جانبی، کمیسیون و انتقال (تومان)", val: 320000000, help: "مجموع هزینه‌های معاملاتی خرید و فروش." },
+        { id: "r_sell", label: "قیمت فروش واحد تکمیل‌شده (تومان)", val: 8900000000, help: "قیمت فروش برآوردی پس از تکمیل." }
+      ],
+      compute() {
+        const buy = num("r_buy"), finish = num("r_finish"), side = num("r_side_cost"), sell = num("r_sell");
+        const totalInvested = buy + finish + side;
+        const netGain = sell - totalInvested;
+        const roi = totalInvested > 0 ? ((netGain / totalInvested) * 100).toFixed(1) : "0";
+        return {
+          rows: [
+            ["قیمت خرید واحد خام", fmt(buy)],
+            ["هزینه تکمیل و تجهیز داخلی", fmt(finish)],
+            ["هزینه‌های جانبی و معاملاتی", fmt(side)],
+            ["جمع کل سرمایه به‌کاررفته", fmt(totalInvested)],
+            ["بازده نسبی سرمایه", roi + " درصد"]
+          ],
+          totalLabel: "سود خالص برآوردی فروش پس از تکمیل",
+          totalVal: fmt(netGain)
+        };
+      }
+    },
+
+    installment: {
+      title: "۵. زمان‌بندی اقساط و تعهدات قرارداد",
+      fields: [
+        { id: "i_total", label: "مبلغ کل قرارداد (تومان)", val: 7000000000, help: "مبلغ کل مبایعه‌نامه." },
+        { id: "i_down_pct", label: "پیش‌پرداخت زمان تنظیم قرارداد (%)", val: 40, step: "5", help: "درصد پرداختی هنگام امضا." },
+        { id: "i_deed_pct", label: "پرداخت هم‌زمان با انتقال رسمی سند (%)", val: 30, step: "5", help: "درصد پرداختی در دفترخانه." },
+        { id: "i_handover_pct", label: "پرداخت زمان تحویل کلید و ملک (%)", val: 20, step: "5", help: "درصد پرداختی هنگام تحویل." }
+      ],
+      compute() {
+        const total = num("i_total"), p1 = num("i_down_pct"), p2 = num("i_deed_pct"), p3 = num("i_handover_pct");
+        const p4 = Math.max(0, 100 - (p1 + p2 + p3));
+        if (p1 + p2 + p3 > 100) return { rows: [["خطا", "جمع درصدها بیش از ۱۰۰ است"]], totalLabel: "محاسبه انجام نشد", totalVal: "درصدها را اصلاح کنید" };
+        return {
+          rows: [
+            ["پیش‌پرداخت قرارداد (" + p1 + "%)", fmt(total * (p1 / 100))],
+            ["مرحله انتقال سند (" + p2 + "%)", fmt(total * (p2 / 100))],
+            ["مرحله تحویل ملک (" + p3 + "%)", fmt(total * (p3 / 100))],
+            ["قسط نهایی / تعهدات تکمیلی (" + p4 + "%)", fmt(total * (p4 / 100))]
+          ],
+          totalLabel: "مجموع کل قرارداد",
+          totalVal: fmt(total)
+        };
+      }
+    },
+
+    rent: {
+      title: "۶. تبدیل رهن و اجاره",
+      fields: [
+        { id: "n_dep", label: "ودیعه فعلی (تومان)", val: 500000000, help: "مبلغ رهن فعلی قرارداد." },
+        { id: "n_rent", label: "اجاره ماهانه فعلی (تومان)", val: 10000000, help: "اجاره ماهانه فعلی." },
+        { id: "n_new", label: "ودیعه دلخواه (تومان)", val: 800000000, help: "مبلغ رهن پیشنهادی جدید." },
+        { id: "n_rate", label: "نرخ تبدیل ماهانه توافقی (%)", val: 3, help: "نرخ توافق‌شده تبدیل هر میلیون رهن به اجاره." }
+      ],
+      compute() {
+        const k = num("n_rate") / 100, d = num("n_dep"), r = num("n_rent"), n = num("n_new");
+        const eq = r + d * k, nr = eq - n * k;
+        return {
+          rows: [["اجاره معادل بدون ودیعه", fmt(eq)], ["رهن کامل معادل", k > 0 ? fmt(eq / k) : "—"], ["ودیعه دلخواه", fmt(n)]],
+          totalLabel: "اجاره ماهانه جدید",
+          totalVal: nr >= 0 ? fmt(nr) : "ودیعه از رهن کامل بیشتر است"
+        };
+      }
+    },
+
+    rentcom: {
+      title: "۷. کمیسیون رهن و اجاره",
+      fields: [
+        { id: "r_type", label: "نوع قرارداد", val: "plus", options: [["full", "رهن کامل"], ["plus", "رهن و اجاره"], ["pure", "اجاره صرف"], ["renew", "تمدید اجاره"]], help: "در تمدید اجاره ضریب ۰٫۱ اعمال می‌شود." },
+        { id: "r_dep", label: "مبلغ رهن (تومان)", val: "", help: "مبلغ ودیعه قرارداد." },
+        { id: "r_rent", label: "اجاره ماهانه (تومان)", val: "", help: "مبلغ اجاره ماهانه." },
+        { id: "r_conv", label: "اجاره معادل هر یک میلیون رهن (تومان)", val: 30000, help: "نرخ تبدیل عرف یا مصوب." },
+        { id: "r_rate", label: "ضریب کمیسیون از اجاره یک ماه (٪)", val: 25, help: "ضریب کمیسیون طبق نرخ‌نامه." },
+        { id: "r_vat", label: "مالیات بر ارزش افزوده (%)", val: 10, help: "درصد مالیات قانونی." }
+      ],
+      compute() {
+        const t = document.getElementById("r_type").value, dep = num("r_dep"), rent = num("r_rent");
+        const eq = (dep / 1e6) * num("r_conv");
+        const base = t === "full" ? eq : t === "pure" ? rent : eq + rent;
+        let each = (base * num("r_rate")) / 100;
+        if (t === "renew") each *= 0.1;
+        const vat = (each * num("r_vat")) / 100;
+        if (!base) return { rows: [["توجه", "مبلغ رهن یا اجاره را وارد کنید"]], totalLabel: "نتیجه", totalVal: "—" };
+        return {
+          rows: [["اجاره ماهانه معادل رهن", fmt(eq)], ["مبنای محاسبه", fmt(base)], ["کمیسیون هر طرف", fmt(each)], ["مالیات هر طرف", fmt(vat)], ["پرداختی هر طرف", fmt(each + vat)]],
+          totalLabel: "جمع دو طرف با مالیات",
+          totalVal: fmt((each + vat) * 2)
+        };
+      }
+    }
+  };
+
+  let activeKey = "commission";
+  const inputPanel = document.getElementById("input-panel");
+  const resTitle = document.getElementById("res-title");
+  const resRows = document.getElementById("res-rows");
+  const resTotal = document.getElementById("res-total");
+  const pngPreview = document.getElementById("png-preview");
+  const pngDownloadLink = document.getElementById("png-download-link");
+  const stickyBar = document.getElementById("mobile-sticky-summary");
+  const cfDrawer = document.getElementById("cashflow-drawer");
+
+  function renderBuilderToolbar() {
+    const bar = document.createElement("div");
+    bar.className = "builder-toolbar";
+    bar.innerHTML = `
+      <div class="bt-row">
+        <button type="button" class="bt-chip ${builderState.priceBasis === "PRESENT_VALUE" ? "is-on" : ""}" data-basis="PRESENT_VALUE">قیمت امروز (ارزش فعلی)</button>
+        <button type="button" class="bt-chip ${builderState.priceBasis === "NOMINAL_INFLATED" ? "is-on" : ""}" data-basis="NOMINAL_INFLATED">با تورم ماهانه</button>
+        <label class="bt-check"><input type="checkbox" id="bt_partner" ${builderState.isPartnership ? "checked" : ""}/> مشارکت در ساخت</label>
+        <label class="bt-check"><input type="checkbox" id="bt_loan" ${builderState.loanEnabled ? "checked" : ""}/> وام ساخت</label>
+      </div>
+      <div class="bt-row" role="group" aria-label="حالت محاسبه معکوس">
+        <button type="button" class="bt-chip ${builderState.solveFor === "PROFIT" ? "is-on" : ""}" data-solve="PROFIT">سود نهایی</button>
+        <button type="button" class="bt-chip ${builderState.solveFor === "MAX_LAND_PRICE" ? "is-on" : ""}" data-solve="MAX_LAND_PRICE" ${builderState.isPartnership ? "disabled" : ""}>سقف خرید زمین</button>
+        <button type="button" class="bt-chip ${builderState.solveFor === "TARGET_SALE_PRICE" ? "is-on" : ""}" data-solve="TARGET_SALE_PRICE">قیمت فروش هدف</button>
+        <button type="button" className="bt-chip ${builderState.solveFor === "MAX_CONSTRUCTION_BUDGET" ? "is-on" : ""}" data-solve="MAX_CONSTRUCTION_BUDGET">سقف هزینه ساخت</button>
+      </div>
+    `;
+    bar.querySelectorAll("[data-basis]").forEach((b) =>
+      b.addEventListener("click", () => {
+        builderState.priceBasis = b.getAttribute("data-basis");
+        renderInputs();
+      })
+    );
+    bar.querySelectorAll("[data-solve]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (b.disabled) return;
+        builderState.solveFor = b.getAttribute("data-solve");
+        renderInputs();
+      })
+    );
+    bar.querySelector("#bt_partner").addEventListener("change", (e) => {
+      builderState.isPartnership = e.target.checked;
+      if (builderState.isPartnership && builderState.solveFor === "MAX_LAND_PRICE") {
+        builderState.solveFor = "PROFIT";
+      }
       renderInputs();
-    })();
-  
+    });
+    bar.querySelector("#bt_loan").addEventListener("change", (e) => {
+      builderState.loanEnabled = e.target.checked;
+      renderOutput();
+    });
+    return bar;
+  }
+
+  function renderInputs() {
+    const cfg = configs[activeKey];
+    inputPanel.innerHTML = "<h2 style='margin:0 0 14px;font-size:1.05rem;'>ورودی‌های محاسبه</h2>";
+    if (cfg.customRender) inputPanel.appendChild(renderBuilderToolbar());
+
+    cfg.fields.forEach((f) => {
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+
+      const head = document.createElement("div");
+      head.className = "field-head";
+      const lbl = document.createElement("label");
+      lbl.setAttribute("for", f.id);
+      lbl.textContent = f.label;
+      head.appendChild(lbl);
+
+      let tipEl = null;
+      if (f.help) {
+        const tipBtn = document.createElement("button");
+        tipBtn.type = "button";
+        tipBtn.className = "tip-btn";
+        tipBtn.textContent = "i";
+        tipBtn.setAttribute("aria-label", "راهنمای " + f.label);
+        tipEl = document.createElement("div");
+        tipEl.className = "field-help";
+        tipEl.textContent = f.help;
+        tipEl.hidden = true;
+        tipBtn.addEventListener("click", () => {
+          tipEl.hidden = !tipEl.hidden;
+        });
+        head.appendChild(tipBtn);
+      }
+
+      const inp = document.createElement(f.options ? "select" : "input");
+      if (f.options) f.options.forEach((o) => inp.add(new Option(o[1], o[0])));
+      else {
+        inp.type = "text";
+        inp.inputMode = "decimal";
+        inp.autocomplete = "off";
+      }
+      inp.id = f.id;
+      inp.value = f.val;
+      if (f.step) inp.step = f.step;
+
+      const isPct = /%|٪|درصد/.test(f.label);
+      const subHint = document.createElement("div");
+      subHint.className = "hint";
+
+      const syncSub = () => {
+        if (!f.options && !isPct) {
+          const n = num(f.id);
+          subHint.textContent = n > 0 ? fmtShort(n) + " تومان" : "";
+        }
+      };
+
+      if (!f.options && !isPct) {
+        inp.value = groupDigits(inp.value);
+        inp.addEventListener("input", () => {
+          const raw = inp.value, pos = inp.selectionStart || 0;
+          const digitsBefore = raw.slice(0, pos).replace(/[^0-9۰-۹٠-٩]/g, "").length;
+          const g = groupDigits(raw);
+          if (g !== raw) {
+            inp.value = g;
+            let c = 0, np = 0;
+            while (np < g.length && c < digitsBefore) {
+              if (/[۰-۹]/.test(g[np])) c++;
+              np++;
+            }
+            try { inp.setSelectionRange(np, np); } catch (e) {}
+          }
+          syncSub();
+        });
+      }
+
+      inp.addEventListener("input", renderOutput);
+      inp.addEventListener("change", renderOutput);
+      wrap.appendChild(head);
+      if (tipEl) wrap.appendChild(tipEl);
+      wrap.appendChild(inp);
+      if (!f.options && !isPct) {
+        wrap.appendChild(subHint);
+        syncSub();
+      }
+      inputPanel.appendChild(wrap);
+    });
+    renderOutput();
+  }
+
+  function renderOutput() {
+    const cfg = configs[activeKey];
+    const out = cfg.compute();
+    resTitle.textContent = cfg.title;
+
+    const pi = document.getElementById("print-inputs");
+    if (pi) {
+      pi.textContent = "";
+      cfg.fields.forEach((fl) => {
+        const el = document.getElementById(fl.id);
+        if (!el) return;
+        const row = document.createElement("div");
+        const a = document.createElement("span");
+        a.textContent = fl.label;
+        const b = document.createElement("strong");
+        b.textContent = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value || "—";
+        row.appendChild(a);
+        row.appendChild(b);
+        pi.appendChild(row);
+      });
+    }
+
+    resRows.innerHTML = out.rows
+      .map((r) => '<div class="result-row"><span>' + r[0] + "</span><strong>" + r[1] + "</strong></div>")
+      .join("");
+    resTotal.innerHTML = "<span>" + out.totalLabel + "</span><span>" + out.totalVal + "</span>";
+
+    if (stickyBar && activeKey === "builder" && out.stickySummary) {
+      const s = out.stickySummary;
+      stickyBar.hidden = false;
+      stickyBar.innerHTML = `
+        ${s.warning ? `<div class="sticky-warn">${s.warning}</div>` : ""}
+        <div class="sticky-grid">
+          <div><small>${s.col1Label}</small><strong>${s.col1Val}</strong></div>
+          <div><small>${s.col2Label}</small><strong>${s.col2Val}</strong></div>
+          <div><small>${s.col3Label}</small><strong>${s.col3Val}</strong></div>
+          <button type="button" class="btn btn-primary" id="open-cf-btn">جریان نقدی</button>
+        </div>
+      `;
+      const openBtn = document.getElementById("open-cf-btn");
+      if (openBtn && cfDrawer) {
+        openBtn.onclick = () => {
+          const tbody = cfDrawer.querySelector("tbody");
+          if (tbody) {
+            tbody.innerHTML = builderState.cashFlowRows
+              .map(
+                (row) =>
+                  `<tr><td>${row.month}</td><td>${fmtShort(row.inflow)}</td><td>${fmtShort(row.outflow)}</td><td>${fmtShort(row.cum)}</td></tr>`
+              )
+              .join("");
+          }
+          cfDrawer.hidden = false;
+        };
+      }
+    } else if (stickyBar) {
+      stickyBar.hidden = true;
+    }
+
+    return out;
+  }
+
+  window.addEventListener("beforeprint", () => {
+    const d = document.querySelector(".pf-date");
+    if (d) d.textContent = "تاریخ تهیه گزارش: " + new Date().toLocaleDateString("fa-IR");
+  });
+
+  const closeCf = document.getElementById("close-cf-btn");
+  if (closeCf && cfDrawer) closeCf.addEventListener("click", () => (cfDrawer.hidden = true));
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeKey = btn.getAttribute("data-calc");
+      pngPreview.style.display = "none";
+      pngDownloadLink.style.display = "none";
+      renderInputs();
+    });
+  });
+
+  document.getElementById("reset-calc-btn").addEventListener("click", renderInputs);
+
+  const printBtn = document.querySelector("[data-print]");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+  document.getElementById("export-png-btn").addEventListener("click", async () => {
+    const out = renderOutput();
+    if (document.fonts) await document.fonts.ready;
+    const logo = await new Promise((r) => {
+      const im = new Image();
+      im.onload = () => r(im);
+      im.onerror = () => r(null);
+      im.src = "/assets/logo.webp";
+    });
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    const rows = out.rows.concat([[out.totalLabel, out.totalVal]]);
+    canvas.width = 900;
+    canvas.height = 290 + rows.length * 76;
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    const text = (t, y, size, color, bold) => {
+      ctx.font = (bold ? "bold " : "") + size + "px Tahoma, sans-serif";
+      ctx.fillStyle = color;
+      ctx.fillText(t, 860, y, 820);
+    };
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, 900, canvas.height);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, 900, 100);
+    if (logo) {
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(20, 14, 72, 72);
+      ctx.drawImage(logo, 22, 16, 68, 68);
+    }
+    text("املاک پالادیوم — منطقه ۱۰ شیراز", 42, 26, "#fff", true);
+    text("شهرک شهید بهشتی، خ خسرو آزادی، ساختمان هوم مهر ۲ | ۰۹۹۹۹۹۵۹۳۶۹ - ۰۹۹۹۹۹۵۹۳۷۰", 78, 16, "#cbd5e1");
+    text(resTitle.textContent, 140, 21, "#0f172a", true);
+    let y = 185;
+    rows.forEach((r, i) => {
+      if (i === rows.length - 1) {
+        ctx.fillStyle = "#fef3c7";
+        ctx.fillRect(20, y - 28, 860, 72);
+      }
+      text(r[0], y, 16, "#475569");
+      text(r[1], y + 32, 20, "#0f172a", true);
+      y += 76;
+    });
+    text("تلفن مستقیم: ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ | www.amlakpalladium.ir | @amlakpalladium_ir", canvas.height - 44, 15, "#0f172a", true);
+    text("برآورد غیررسمی بر اساس اعداد واردشده؛ جای مشاوره حقوقی یا نرخ‌نامه رسمی را نمی‌گیرد.", canvas.height - 18, 13, "#64748b");
+    const dataUrl = canvas.toDataURL("image/png");
+    pngPreview.src = dataUrl;
+    pngPreview.style.display = "block";
+    pngDownloadLink.href = dataUrl;
+    pngDownloadLink.style.display = "inline-block";
+  });
+
+  renderInputs();
+})();
