@@ -90,30 +90,8 @@
     { id: "engineering", label: "مهندسی و مالی" }
   ];
 
-  // فوکوس و اسکرول مستقیم روی فیلد دارای خطا
-  function jumpToField(fieldId) {
-    const cfg = configs[activeKey];
-    let el = document.getElementById(fieldId);
-    if (!el && cfg) {
-      uiState.level = "engineering";
-      if (["b_loan_amt", "b_loan_rate", "b_loan_grace", "b_loan_term"].includes(fieldId)) {
-        uiState.loanEnabled = true;
-      }
-      renderInputs();
-      el = document.getElementById(fieldId);
-    }
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    el.classList.add("field-invalid-flash");
-    setTimeout(() => {
-      el.focus({ preventScroll: true });
-      if (typeof el.select === "function") el.select();
-    }, 250);
-    setTimeout(() => el.classList.remove("field-invalid-flash"), 2500);
-  }
-
   function computeBuilderAreas() {
-    const useType = document.getElementById("b_use_type")?.value || "mixed";
+    const useType = document.getElementById("b_use_type")?.value || uiState.draftValues.b_use_type || "mixed";
     const landArea = num("b_land_area");
     const densityPct = num("b_density_pct");
     const floorsUp = Math.max(0, num("b_floors_up"));
@@ -154,86 +132,6 @@
 
   function computeUtilitiesCost() {
     return num("b_meter_water") + num("b_meter_sewage") + num("b_meter_elec") + num("b_meter_gas");
-  }
-
-  function validateActiveCalc(cfg) {
-    const errors = [];
-    const req = (id, msg) => {
-      if (!hasVal(id) || num(id) <= 0) errors.push({ id, msg });
-    };
-    const nonNeg = (id, label) => {
-      if (hasVal(id)) {
-        const v = parseRawNumber(document.getElementById(id)?.value);
-        if (!Number.isFinite(v) || v < 0) errors.push({ id, msg: `${label} نامعتبر یا منفی است.` });
-      }
-    };
-
-    if (activeKey === "commission") {
-      req("c_deal", "مبلغ مبنای معامله وارد نشده است.");
-      req("c_rate", "درصد کمیسیون هر طرف وارد نشده است.");
-      nonNeg("c_vat", "درصد مالیات بر ارزش افزوده");
-    } else if (activeKey === "builder") {
-      req("b_land_area", "متراژ زمین وارد نشده است.");
-      req("b_density_pct", "درصد تراکم / سطح اشغال وارد نشده است.");
-      req("b_floors_up", "تعداد طبقات روی همکف وارد نشده است.");
-      req("b_cost_m2", "هزینه کل ساخت هر متر زیربنا وارد نشده است.");
-
-      const useType = document.getElementById("b_use_type")?.value || "mixed";
-      if (useType === "commercial") {
-        req("b_commercial_m2", "متراژ مفید تجاری وارد نشده است.");
-        req("b_comm_sale_price_m2", "قیمت فروش هر متر تجاری وارد نشده است.");
-      } else if (useType === "mixed") {
-        req("b_sale_price_m2", "قیمت فروش هر متر مسکونی وارد نشده است.");
-        if (hasVal("b_commercial_m2") && num("b_commercial_m2") > 0 && num("b_comm_sale_price_m2") <= 0) {
-          errors.push({ id: "b_comm_sale_price_m2", msg: "متراژ تجاری وارد شده اما قیمت فروش تجاری خالی است." });
-        }
-      } else {
-        req("b_sale_price_m2", "قیمت فروش هر متر مسکونی وارد نشده است.");
-      }
-
-      if (hasVal("b_parking_count") && num("b_parking_count") > 0 && num("b_parking_m2") <= 0) {
-        errors.push({ id: "b_parking_m2", msg: "تعداد پارکینگ وارد شده اما متراژ هر پارکینگ خالی یا صفر است." });
-      }
-      if (hasVal("b_storage_count") && num("b_storage_count") > 0 && num("b_storage_m2") <= 0) {
-        errors.push({ id: "b_storage_m2", msg: "تعداد انبار وارد شده اما متراژ هر انبار خالی یا صفر است." });
-      }
-      if (num("b_density_pct") > 100) {
-        errors.push({ id: "b_density_pct", msg: "درصد تراکم / سطح اشغال نباید بیش از ۱۰۰٪ باشد." });
-      }
-      if (uiState.isPartnership && num("b_owner_share") <= 0) {
-        errors.push({ id: "b_owner_share", msg: "در حالت مشارکت در ساخت، درصد سهم مالک باید وارد شود." });
-      }
-      if (uiState.loanEnabled) {
-        req("b_loan_amt", "مبلغ وام ساخت وارد نشده است.");
-        req("b_loan_term", "دوره بازپرداخت وام وارد نشده است.");
-      }
-      ["b_parking_m2", "b_storage_m2", "b_stair_landing_m2", "b_overhang_m2", "b_violation_fine"].forEach((id) => {
-        const f = cfg.fields.find((x) => x.id === id);
-        if (f) nonNeg(id, f.label);
-      });
-    } else if (activeKey === "seller") {
-      req("s_price", "مبلغ فروش ملک وارد نشده است.");
-    } else if (activeKey === "rawflip") {
-      req("r_buy", "قیمت خرید واحد خام وارد نشده است.");
-      req("r_sell", "قیمت فروش واحد تکمیل‌شده وارد نشده است.");
-    } else if (activeKey === "installment") {
-      req("i_total", "مبلغ کل قرارداد وارد نشده است.");
-      if (num("i_down_pct") + num("i_deed_pct") + num("i_handover_pct") > 100) {
-        errors.push({ id: "i_down_pct", msg: "جمع درصدهای پیش‌پرداخت، سند و تحویل بیش از ۱۰۰٪ است." });
-      }
-    } else if (activeKey === "rent") {
-      req("n_rate", "نرخ تبدیل ماهانه (%) وارد نشده است.");
-      if (num("n_dep") <= 0 && num("n_rent") <= 0) {
-        errors.push({ id: "n_dep", msg: "حداقل یکی از مبلغ ودیعه یا اجاره فعلی باید وارد شود." });
-      }
-    } else if (activeKey === "rentcom") {
-      req("r_rate", "ضریب کمیسیون از اجاره یک ماه وارد نشده است.");
-      if (num("r_dep") <= 0 && num("r_rent") <= 0) {
-        errors.push({ id: "r_dep", msg: "مبلغ رهن یا اجاره ماهانه وارد نشده است." });
-      }
-    }
-
-    return errors;
   }
 
   const configs = {
@@ -347,11 +245,11 @@
         { id: "b_meter_sewage", label: "هزینه فاضلاب (تومان)", val: "", help: "حق انشعاب و هزینه فاضلاب." },
         { id: "b_meter_elec", label: "هزینه کنتور و انشعاب برق (تومان)", val: "", help: "مجموع کنتورهای برق (تک‌فاز/سه‌فاز/دیماند)." },
         { id: "b_meter_gas", label: "هزینه کنتور و انشعاب گاز (تومان)", val: "", help: "مجموع انشعاب و کنتورهای گاز." },
-        { id: "b_structure_cost", label: "هزینه تا پایان اسکلت (تومان)", val: "", help: "خالی بماند ۴۰٪ کل هزینه ساخت برآورد می‌شود؛ دستی قابل تغییر است." },
-        { id: "b_masonry_cost", label: "هزینه سفت‌کاری و دیوارچینی (تومان)", val: "", help: "خالی بماند ۱۵٪ کل هزینه ساخت برآورد می‌شود." },
-        { id: "b_mep_cost", label: "هزینه تأسیسات مکانیکی و برقی (تومان)", val: "", help: "خالی بماند ۲۰٪ کل هزینه ساخت برآورد می‌شود." },
-        { id: "b_finishing_cost", label: "هزینه نازک‌کاری و تحویل (تومان)", val: "", help: "خالی بماند ۲۵٪ کل هزینه ساخت برآورد می‌شود." },
-        { id: "b_cost_m2", label: "هزینه کل ساخت هر متر زیربنا (تومان)", val: "", help: "برآورد کل ساخت به ازای هر متر مربع." },
+        { id: "b_structure_cost", label: "هزینه تا پایان اسکلت (تومان)", val: "", help: "اگر هر ۴ مرحله دستی پر شوند، جمع ساخت از همان ۴ عدد گرفته می‌شود؛ وگرنه ۴۰٪ کل ساخت برآورد می‌شود." },
+        { id: "b_masonry_cost", label: "هزینه سفت‌کاری و دیوارچینی (تومان)", val: "", help: "اگر هر ۴ مرحله دستی پر شوند، جمع ساخت از همان ۴ عدد گرفته می‌شود؛ وگرنه ۱۵٪ برآورد می‌شود." },
+        { id: "b_mep_cost", label: "هزینه تأسیسات مکانیکی و برقی (تومان)", val: "", help: "اگر هر ۴ مرحله دستی پر شوند، جمع ساخت از همان ۴ عدد گرفته می‌شود؛ وگرنه ۲۰٪ برآورد می‌شود." },
+        { id: "b_finishing_cost", label: "هزینه نازک‌کاری و تحویل (تومان)", val: "", help: "اگر هر ۴ مرحله دستی پر شوند، جمع ساخت از همان ۴ عدد گرفته می‌شود؛ وگرنه ۲۵٪ برآورد می‌شود." },
+        { id: "b_cost_m2", label: "هزینه کل ساخت هر متر زیربنا (تومان)", val: "", help: "وقتی هر ۴ مرحله بالا دستی پر نشده باشند، مبنای هزینه کل ساخت است." },
         { id: "b_contingency", label: "ذخیره احتیاطی ساخت (%)", val: "", decimal: true, help: "درصد اطمینان برای نوسانات ساخت." },
         { id: "b_sale_price_m2", label: "قیمت فروش هر متر مسکونی/پارکینگ (تومان)", val: "", help: "قیمت فروش هر متر مربع مسکونی و مشمول." },
         { id: "b_comm_sale_price_m2", label: "قیمت فروش هر متر تجاری (تومان)", val: "", help: "در کاربری تجاری یا تجاری–مسکونی استفاده می‌شود." },
@@ -379,7 +277,18 @@
         const infRate = uiState.priceBasis === "PRESENT_VALUE" ? 0 : Math.max(0, num("b_inf_m")) / 100;
         const contFactor = 1 + num("b_contingency") / 100;
 
-        const baseConstruct = areas.totalBuilt * num("b_cost_m2");
+        const structureManual = hasVal("b_structure_cost");
+        const masonryManual = hasVal("b_masonry_cost");
+        const mepManual = hasVal("b_mep_cost");
+        const finishingManual = hasVal("b_finishing_cost");
+        const allStagesManual = structureManual && masonryManual && mepManual && finishingManual;
+
+        const manualStagesSum =
+          num("b_structure_cost") + num("b_masonry_cost") + num("b_mep_cost") + num("b_finishing_cost");
+
+        const baseConstruct = allStagesManual ? manualStagesSum : areas.totalBuilt * num("b_cost_m2");
+        const constructSourceLabel = allStagesManual ? "جمع ۴ مرحله دستی" : "برآورد متراژ × هزینه متر";
+
         let inflatedConstruct = 0;
         const monthlyConstruct = new Array(duration + 1).fill(0);
         for (let m = 1; m <= duration; m++) {
@@ -398,19 +307,15 @@
         const permitsCost = num("b_permit_fee") + num("b_design_fee") + utilitiesCost + violationFine;
         const totalCost = landCost + permitsCost + inflatedConstruct;
 
-        const structureManual = hasVal("b_structure_cost");
         const structureCost = structureManual ? num("b_structure_cost") : inflatedConstruct * 0.4;
         const structureTag = structureManual ? "دستی" : "خودکار ۴۰٪";
 
-        const masonryManual = hasVal("b_masonry_cost");
         const masonryCost = masonryManual ? num("b_masonry_cost") : inflatedConstruct * 0.15;
         const masonryTag = masonryManual ? "دستی" : "خودکار ۱۵٪";
 
-        const mepManual = hasVal("b_mep_cost");
         const mepCost = mepManual ? num("b_mep_cost") : inflatedConstruct * 0.2;
         const mepTag = mepManual ? "دستی" : "خودکار ۲۰٪";
 
-        const finishingManual = hasVal("b_finishing_cost");
         const finishingCost = finishingManual ? num("b_finishing_cost") : inflatedConstruct * 0.25;
         const finishingTag = finishingManual ? "دستی" : "خودکار ۲۵٪";
 
@@ -508,7 +413,7 @@
           ["سفت‌کاری (" + masonryTag + ")", fmt(masonryCost)],
           ["تأسیسات (" + mepTag + ")", fmt(mepCost)],
           ["نازک‌کاری (" + finishingTag + ")", fmt(finishingCost)],
-          ["هزینه ساخت کل", fmt(inflatedConstruct)],
+          ["هزینه ساخت کل (" + constructSourceLabel + ")", fmt(inflatedConstruct)],
           ["درآمد ناخالص پس از کسورات", fmt(grossRev - sellCosts)],
           ["بهای تمام‌شده هر متر", fmt(costPerSellable)],
           ["سربه‌سر هر متر", breakEven > 0 ? fmt(breakEven) : "—"],
@@ -708,6 +613,139 @@
   const pngDownloadLink = document.getElementById("png-download-link");
   const stickyBar = document.getElementById("mobile-sticky-summary");
   const cfDrawer = document.getElementById("cf-drawer");
+
+  function renderDescriptionsGuide() {
+    const guideEl = document.getElementById("guide");
+    const desc = window.CALC_DESCRIPTIONS;
+    if (!guideEl || !desc || !desc.calculators) return;
+    const order = ["commission", "builder", "seller", "rawflip", "installment", "rent", "rentcom"];
+    const sectionsHtml = order
+      .map((key) => {
+        const item = desc.calculators[key];
+        if (!item) return "";
+        const tipsHtml =
+          Array.isArray(item.tips) && item.tips.length
+            ? `<ul class="cg-tips">${item.tips.map((t) => `<li>${t}</li>`).join("")}</ul>`
+            : "";
+        return `<section id="${item.id}" class="cg"><h2>${item.title}</h2><p>${item.summary}</p>${tipsHtml}</section>`;
+      })
+      .join("");
+    guideEl.innerHTML = `
+      <h2>${desc.meta?.title || "راهنمای استفاده از ماشین‌حساب آنلاین املاک"}</h2>
+      <p>${desc.meta?.intro || ""}</p>
+      ${sectionsHtml}
+      <p class="cg-disclaimer">${desc.meta?.disclaimer || ""}</p>
+    `;
+  }
+
+  function jumpToField(fieldId) {
+    const cfg = configs[activeKey];
+    let el = document.getElementById(fieldId);
+    if (!el && cfg) {
+      uiState.level = "engineering";
+      if (["b_loan_amt", "b_loan_rate", "b_loan_grace", "b_loan_term"].includes(fieldId)) {
+        uiState.loanEnabled = true;
+      }
+      renderInputs();
+      el = document.getElementById(fieldId);
+    }
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("field-invalid-flash");
+    setTimeout(() => {
+      el.focus({ preventScroll: true });
+      if (typeof el.select === "function") el.select();
+    }, 250);
+    setTimeout(() => el.classList.remove("field-invalid-flash"), 2500);
+  }
+
+  function validateActiveCalc(cfg) {
+    const errors = [];
+    const req = (id, msg) => {
+      if (!hasVal(id) || num(id) <= 0) errors.push({ id, msg });
+    };
+    const nonNeg = (id, label) => {
+      if (hasVal(id)) {
+        const v = parseRawNumber(document.getElementById(id)?.value);
+        if (!Number.isFinite(v) || v < 0) errors.push({ id, msg: `${label} نامعتبر یا منفی است.` });
+      }
+    };
+
+    if (activeKey === "commission") {
+      req("c_deal", "مبلغ مبنای معامله وارد نشده است.");
+      req("c_rate", "درصد کمیسیون هر طرف وارد نشده است.");
+      nonNeg("c_vat", "درصد مالیات بر ارزش افزوده");
+    } else if (activeKey === "builder") {
+      req("b_land_area", "متراژ زمین وارد نشده است.");
+      req("b_density_pct", "درصد تراکم / سطح اشغال وارد نشده است.");
+      req("b_floors_up", "تعداد طبقات روی همکف وارد نشده است.");
+
+      const allStagesManual =
+        hasVal("b_structure_cost") &&
+        hasVal("b_masonry_cost") &&
+        hasVal("b_mep_cost") &&
+        hasVal("b_finishing_cost");
+      if (!allStagesManual) {
+        req("b_cost_m2", "هزینه کل ساخت هر متر زیربنا وارد نشده است (یا هر ۴ مرحله را دستی پر کنید).");
+      }
+
+      const useType = document.getElementById("b_use_type")?.value || "mixed";
+      if (useType === "commercial") {
+        req("b_commercial_m2", "متراژ مفید تجاری وارد نشده است.");
+        req("b_comm_sale_price_m2", "قیمت فروش هر متر تجاری وارد نشده است.");
+      } else if (useType === "mixed") {
+        req("b_sale_price_m2", "قیمت فروش هر متر مسکونی وارد نشده است.");
+        if (hasVal("b_commercial_m2") && num("b_commercial_m2") > 0 && num("b_comm_sale_price_m2") <= 0) {
+          errors.push({ id: "b_comm_sale_price_m2", msg: "متراژ تجاری وارد شده اما قیمت فروش تجاری خالی است." });
+        }
+      } else {
+        req("b_sale_price_m2", "قیمت فروش هر متر مسکونی وارد نشده است.");
+      }
+
+      if (hasVal("b_parking_count") && num("b_parking_count") > 0 && num("b_parking_m2") <= 0) {
+        errors.push({ id: "b_parking_m2", msg: "تعداد پارکینگ وارد شده اما متراژ هر پارکینگ خالی یا صفر است." });
+      }
+      if (hasVal("b_storage_count") && num("b_storage_count") > 0 && num("b_storage_m2") <= 0) {
+        errors.push({ id: "b_storage_m2", msg: "تعداد انبار وارد شده اما متراژ هر انبار خالی یا صفر است." });
+      }
+      if (num("b_density_pct") > 100) {
+        errors.push({ id: "b_density_pct", msg: "درصد تراکم / سطح اشغال نباید بیش از ۱۰۰٪ باشد." });
+      }
+      if (uiState.isPartnership && num("b_owner_share") <= 0) {
+        errors.push({ id: "b_owner_share", msg: "در حالت مشارکت در ساخت، درصد سهم مالک باید وارد شود." });
+      }
+      if (uiState.loanEnabled) {
+        req("b_loan_amt", "مبلغ وام ساخت وارد نشده است.");
+        req("b_loan_term", "دوره بازپرداخت وام وارد نشده است.");
+      }
+      ["b_parking_m2", "b_storage_m2", "b_stair_landing_m2", "b_overhang_m2", "b_violation_fine"].forEach((id) => {
+        const f = cfg.fields.find((x) => x.id === id);
+        if (f) nonNeg(id, f.label);
+      });
+    } else if (activeKey === "seller") {
+      req("s_price", "مبلغ فروش ملک وارد نشده است.");
+    } else if (activeKey === "rawflip") {
+      req("r_buy", "قیمت خرید واحد خام وارد نشده است.");
+      req("r_sell", "قیمت فروش واحد تکمیل‌شده وارد نشده است.");
+    } else if (activeKey === "installment") {
+      req("i_total", "مبلغ کل قرارداد وارد نشده است.");
+      if (num("i_down_pct") + num("i_deed_pct") + num("i_handover_pct") > 100) {
+        errors.push({ id: "i_down_pct", msg: "جمع درصدهای پیش‌پرداخت، سند و تحویل بیش از ۱۰۰٪ است." });
+      }
+    } else if (activeKey === "rent") {
+      req("n_rate", "نرخ تبدیل ماهانه (%) وارد نشده است.");
+      if (num("n_dep") <= 0 && num("n_rent") <= 0) {
+        errors.push({ id: "n_dep", msg: "حداقل یکی از مبلغ ودیعه یا اجاره فعلی باید وارد شود." });
+      }
+    } else if (activeKey === "rentcom") {
+      req("r_rate", "ضریب کمیسیون از اجاره یک ماه وارد نشده است.");
+      if (num("r_dep") <= 0 && num("r_rent") <= 0) {
+        errors.push({ id: "r_dep", msg: "مبلغ رهن یا اجاره ماهانه وارد نشده است." });
+      }
+    }
+
+    return errors;
+  }
 
   function saveDraft(cfg) {
     cfg.fields.forEach((f) => {
@@ -1062,5 +1100,6 @@
     pngDownloadLink.style.display = "inline-block";
   });
 
+  renderDescriptionsGuide();
   renderInputs();
 })();

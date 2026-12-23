@@ -145,6 +145,12 @@
     .ph-name { font-size: 1.1rem; }
     .ph-sub { font-size: 0.78rem; color: #475569; }
     .ph-contact { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.74rem; margin-top: 5px; }
+    .cg-wrap{max-width:860px;margin:32px auto;padding:0 16px;line-height:2}
+    .cg{border-top:1px solid #cbd5e1;padding-top:12px}
+    .cg h2{font-size:1.15rem}
+    .cg-tips{margin:6px 0 0;padding-right:20px;font-size:0.9rem;color:var(--slate)}
+    .cg-disclaimer{margin-top:12px;font-size:0.86rem;color:var(--muted)}
+    .cg-wrap a{color:#1d4ed8}
 
     @media print {
       @page { size: A4 portrait; margin: 7mm; }
@@ -272,7 +278,7 @@
         <div id="error-summary" class="error-summary no-print" hidden></div>
         <p class="hint">برآورد غیررسمی است. نرخ کمیسیون و مالیات را با اتحادیه و مقررات روز تطبیق دهید. املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹</p>
         <div class="print-footer">
-          <p><strong>مبنای تفکیک مراحل ساخت (در صورت عدم ورود دستی):</strong> اسکلت ۴۰٪، سفت‌کاری/دیوارچینی ۱۵٪، تأسیسات ۲۰٪ و نازک‌کاری ۲۵٪ از هزینه ساخت برآورد می‌شود؛ متراژ پارکینگ و انبار اختصاصی نیز جزو بخش قابل‌انتقال/فروش است.</p>
+          <p><strong>مبنای تفکیک مراحل ساخت:</strong> اگر هر ۴ مرحله دستی وارد شوند، جمع ساخت از همان ۴ عدد گرفته می‌شود؛ در غیر این صورت، اسکلت ۴۰٪، سفت‌کاری/دیوارچینی ۱۵٪، تأسیسات ۲۰٪ و نازک‌کاری ۲۵٪ از هزینه ساخت برآورد می‌شود.</p>
           <p><strong>کنترل استعلام‌ها:</strong> هزینه کنتورهای آب، فاضلاب، برق و گاز، جریمه‌های خلافی، سرپله و پیش‌آمدگی به گذر تابع استعلام رسمی و ضوابط پروانه/پایان‌کار است.</p>
           <p><strong>توضیحات:</strong> این گزارش برآورد غیررسمی است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p>
           <p>املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ • www.amlakpalladium.ir • <span class="pf-date"></span></p>
@@ -288,7 +294,56 @@
     </div>
   </main>
 
+  <div class="cg-wrap" id="guide"></div>
+
   <div class="no-print">
+    <footer class="site-footer">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="/">خانه</a><span>/</span><span>ماشین‌حساب آنلاین املاک</span></nav>
+        <div class="footer-grid">
+          <div>
+            <strong>املاک پالادیوم | PALLADIUM REAL ESTATE</strong>
+            <p>مشاوره تخصصی خرید و فروش آپارتمان، املاک تجاری و زمین در شیراز؛ با تمرکز محوری بر منطقه ۱۰ شهرداری شیراز و مناطق منتخب شهر.</p>
+            <p>نام رسمی مندرج در مجوز: <strong>املاک پالادیم</strong></p>
+          </div>
+          <div>
+            <strong>صفحات و راهنماها</strong>
+            <p><a href="/">صفحه اصلی</a></p>
+            <p><a href="/region-10/">محدوده فعالیت منطقه ۱۰ شیراز</a></p>
+            <p><a href="/maps/">نقشه شیراز و منطقه ۱۰</a></p>
+            <p><a href="/services/">خدمات معاملاتی و مشاوره</a></p>
+            <p><a href="/guides/">راهنماهای ملکی</a></p>
+            <p><a href="/inquiries/">استعلام‌های رسمی ملک</a></p>
+            <p><a href="/site-index/">فهرست کامل مطالب سایت</a></p>
+          </div>
+          <div>
+            <strong>فایل‌ها و ابزارها</strong>
+            <p><a href="/listings/?deal=فروش">فایل‌های فروش</a></p>
+            <p><a href="/listings/?deal=اجاره">فایل‌های رهن و اجاره</a></p>
+            <p><a href="/request/">ثبت درخواست خرید، فروش، اجاره</a></p>
+            <p><a href="/valuation/">برآورد ارزش ملک</a></p>
+            <p><a href="/calculators/">ماشین‌حساب‌ها</a></p>
+            <p><a href="/contact/">نشانی دفتر، ساعت کاری و نقشه‌ها</a></p>
+            <p><a href="#" data-search-open="">جستجو در سایت</a></p>
+          </div>
+          <div>
+            <strong>ارتباط مستقیم و آگهی‌ها</strong>
+            <p>خط اول: <a href="tel:+989999959369" data-track-event="phone_click" data-track-label="footer_call_1">09999959369</a> (<a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_1">واتساپ</a>)</p>
+            <p>خط دوم: <a href="tel:+989999959370" data-track-event="phone_click" data-track-label="footer_call_2">09999959370</a> (<a href="https://wa.me/989999959370" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_2">واتساپ</a>)</p>
+            <p><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="divar_click" data-track-label="footer_divar">مشاهده آگهی‌ها در دیوار</a></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>شیراز، بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف • کد پستی: ۷۱۸۸۳۴۳۷۲۵</span>
+          <span>© <span id="year">2026</span> املاک پالادیوم. تمامی حقوق محفوظ است.</span>
+        </div>
+      </div>
+    </footer>
+    <div class="mobile-cta" aria-label="ارتباط سریع موبایل">
+      <a class="call" href="tel:+989999959369" data-track-event="phone_click" data-track-label="mobile_call">تماس</a>
+      <a class="wa" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="mobile_whatsapp">واتساپ</a>
+      <a class="req-cta" href="/request/" data-track-event="request_click" data-track-label="mobile_request">ثبت درخواست</a>
+    </div>
     <script src="/analytics.js?v=20261226" defer></script>
     <script src="/app.js?v=20261226" defer></script>
   </div>
@@ -307,7 +362,7 @@
     </div>
   </div>
 
-  <script src="/calculators/calculators.js?v=20270102"></script>
-  <script src="/calculators/descriptions.js?v=20270102"></script>
+  <script src="/calculators/descriptions.js?v=20270104"></script>
+  <script src="/calculators/calculators.js?v=20270104"></script>
 </body>
 </html>
