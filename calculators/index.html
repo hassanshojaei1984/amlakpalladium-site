@@ -66,6 +66,36 @@
       width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
       border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: #fff;
     }
+    .field-invalid-flash {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.28) !important;
+      background: #fef2f2 !important;
+    }
+    .error-summary {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #991b1b;
+      font-size: 0.84rem;
+    }
+    .error-summary strong { display: block; margin-bottom: 6px; color: #b91c1c; }
+    .err-jump-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 0;
+      padding: 4px 2px;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .err-jump-btn:hover { color: #7f1d1d; }
     .auto-badge {
       display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
       background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700;
@@ -124,7 +154,7 @@
       }
       main.container { padding: 0 !important; width: 100% !important; max-width: none !important; }
       .grid-2 { display: block !important; }
-      .no-print, .tabs, .actions, .mobile-sticky-summary, .cf-drawer, .hint,
+      .no-print, .tabs, .actions, .mobile-sticky-summary, .cf-drawer, .hint, .error-summary,
       main > h1, main > p, #guide, #calc-desc, #png-preview, #png-download-link {
         display: none !important;
       }
@@ -165,7 +195,6 @@
   <meta property="og:title" content="ماشین‌حساب آنلاین املاک" />
   <meta property="og:description" content="ماشین‌حساب آنلاین رایگان املاک: کمیسیون خرید و فروش، رهن و اجاره، سود ساخت، خالص فروشنده، اقساط و خرید واحد خام؛ همراه با آموزش و مثال." />
   <meta property="og:url" content="https://www.amlakpalladium.ir/calculators/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://www.amlakpalladium.ir/#agency","name":"املاک پالادیوم","alternateName":["PALLADIUM REAL ESTATE","املاک پالادیم"],"url":"https://www.amlakpalladium.ir/","logo":"https://www.amlakpalladium.ir/assets/logo.webp","image":"https://www.amlakpalladium.ir/assets/logo.webp","telephone":["+989999959369","+989999959370"],"address":{"@type":"PostalAddress","streetAddress":"بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف","addressLocality":"شیراز","addressRegion":"فارس","postalCode":"7188343725","addressCountry":"IR"},"geo":{"@type":"GeoCoordinates","latitude":29.717278,"longitude":52.431564},"areaServed":[{"@type":"AdministrativeArea","name":"منطقه ۱۰ شهرداری شیراز"},{"@type":"Place","name":"شهرک شهید بهشتی، شیراز"},{"@type":"City","name":"شیراز"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"16:00","closes":"21:00"}],"sameAs":["https://divar.ir/pro/LlNQEiuJ","https://www.instagram.com/amlakpalladium_ir/","https://www.facebook.com/amlakpalladium_ir","https://www.threads.net/@amlakpalladium_ir","https://www.linkedin.com/company/amlakpalladium","https://t.me/amlakpalladium_ir","https://t.me/amlakpalladium","https://ble.ir/amlakpalladium","https://eitaa.com/amlakpalladium_ir","https://rubika.ir/amlakpalladium_ir","https://splus.ir/amlakpalladium_ir","https://igap.net/amlakpalladium_ir","https://neshan.org/maps/places/3995bb5ef170cc02e0708ab1fdfa1d67#c29.717-52.432-15z-0p","https://balad.ir/p/%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85-shiraz_estate-agency-POvU0VXIUqjbKO","https://behtarino.com/p/rtqrrgwphi~%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85","https://avval.ir/profile/gehgd/%D8%A2%DA%98%D8%A7%D9%86%D8%B3-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85","https://bilbooard.ir/shiraz/b/palladium-real-estate"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://www.amlakpalladium.ir/"},{"@type":"ListItem","position":2,"name":"ماشین‌حساب آنلاین املاک","item":"https://www.amlakpalladium.ir/calculators/"}]},{"@type":"WebApplication","name":"ماشین‌حساب آنلاین املاک پالادیوم","url":"https://www.amlakpalladium.ir/calculators/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"fa","offers":{"@type":"Offer","price":"0","priceCurrency":"IRR"},"provider":{"@id":"https://www.amlakpalladium.ir/#agency"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ماشین‌حساب آنلاین املاک پالادیوم رایگان است؟","acceptedAnswer":{"@type":"Answer","text":"بله. استفاده و چاپ نتیجه رایگان است و اطلاعاتی که وارد می‌کنید در سایت ذخیره نمی‌شود."}},{"@type":"Question","name":"نتیجه رسمی است؟","acceptedAnswer":{"@type":"Answer","text":"نه. نتیجه برآورد است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد."}},{"@type":"Question","name":"چطور نتیجه را ذخیره کنم؟","acceptedAnswer":{"@type":"Answer","text":"با دکمه چاپ یا خروجی تصویر، نتیجه را به‌صورت PDF یا PNG نگه دارید."}},{"@type":"Question","name":"درصد کمیسیون را از کجا بیاورم؟","acceptedAnswer":{"@type":"Answer","text":"از اتحادیه مشاوران املاک محل یا مرجع مصوب. ما عدد پیش‌فرض نگذاشته‌ایم تا اشتباه محاسبه نشود."}},{"@type":"Question","name":"برای شیراز و منطقه ۱۰ هم کار می‌کند؟","acceptedAnswer":{"@type":"Answer","text":"بله، ولی فرمول‌ها عمومی‌اند. ارزش و تعرفه محلی را خودتان وارد کنید یا از دفتر ما بپرسید."}}]}]}</script>
 </head>
 <body>
   <div class="no-print">
@@ -240,10 +269,12 @@
         <div id="res-rows"></div>
         <div id="print-inputs" class="print-only"></div>
         <div id="res-total" class="result-total" aria-live="polite"></div>
+        <div id="error-summary" class="error-summary no-print" hidden></div>
         <p class="hint">برآورد غیررسمی است. نرخ کمیسیون و مالیات را با اتحادیه و مقررات روز تطبیق دهید. املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹</p>
         <div class="print-footer">
           <p><strong>مبنای تفکیک مراحل ساخت (در صورت عدم ورود دستی):</strong> اسکلت ۴۰٪، سفت‌کاری/دیوارچینی ۱۵٪، تأسیسات ۲۰٪ و نازک‌کاری ۲۵٪ از هزینه ساخت برآورد می‌شود؛ متراژ پارکینگ و انبار اختصاصی نیز جزو بخش قابل‌انتقال/فروش است.</p>
-          <p><strong>توضیحات:</strong> این گزارش برآورد غیررسمی است و جای نرخ‌نامه اتحادیه، استعلام رسمی، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p>
+          <p><strong>کنترل استعلام‌ها:</strong> هزینه کنتورهای آب، فاضلاب، برق و گاز، جریمه‌های خلافی، سرپله و پیش‌آمدگی به گذر تابع استعلام رسمی و ضوابط پروانه/پایان‌کار است.</p>
+          <p><strong>توضیحات:</strong> این گزارش برآورد غیررسمی است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p>
           <p>املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ • www.amlakpalladium.ir • <span class="pf-date"></span></p>
         </div>
         <div class="actions">
@@ -257,67 +288,7 @@
     </div>
   </main>
 
-  <style>.cg-wrap{max-width:860px;margin:32px auto;padding:0 16px;line-height:2}.cg{border-top:1px solid #cbd5e1;padding-top:12px}.cg h2{font-size:1.15rem}.cg-wrap a{color:#1d4ed8}#calc-desc{margin:8px 0 0;font-size:.92rem}</style>
-  <div class="cg-wrap" id="guide">
-    <h2>راهنمای استفاده از ماشین‌حساب آنلاین املاک</h2>
-    <p>این مجموعه هفت ماشین‌حساب برای خریدار، فروشنده، سازنده، مالک و مستأجر است؛ همه نرخ‌ها و تعرفه‌ها باید با ضوابط روز کنترل شوند.</p>
-    <section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p>حق‌الزحمه مشاور و مالیات را از مبلغ مبنا و درصد واردشده محاسبه می‌کند.</p></section>
-    <section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p>زیربنای کل را خودکار حساب می‌کند، مشاعات عمومی را جدا می‌سازد و پارکینگ و انبار اختصاصی را در بخش قابل‌انتقال/فروش تفکیک می‌کند.</p></section>
-    <section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p>پس از کسر وام، مالیات، عوارض، کمیسیون و نگهداری تعهدات، خالص نقدی را نشان می‌دهد.</p></section>
-    <section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p>سود خالص و بازده نسبی خرید واحد خام و فروش پس از تکمیل را محاسبه می‌کند.</p></section>
-    <section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p>مبلغ هر مرحله پرداخت را از قرارداد تا تحویل و قسط نهایی تقسیم می‌کند.</p></section>
-    <section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p>ودیعه و اجاره ماهانه را با نرخ توافقی تبدیل می‌کند.</p></section>
-    <section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p>کمیسیون هر طرف و مالیات آن را برای قراردادهای اجاره و تمدید محاسبه می‌کند.</p></section>
-  </div>
-
   <div class="no-print">
-    <footer class="site-footer">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="/">خانه</a><span>/</span><span>ماشین‌حساب آنلاین املاک</span></nav>
-        <div class="footer-grid">
-          <div>
-            <strong>املاک پالادیوم | PALLADIUM REAL ESTATE</strong>
-            <p>مشاوره تخصصی خرید و فروش آپارتمان، املاک تجاری و زمین در شیراز؛ با تمرکز محوری بر منطقه ۱۰ شهرداری شیراز و مناطق منتخب شهر.</p>
-            <p>نام رسمی مندرج در مجوز: <strong>املاک پالادیم</strong></p>
-          </div>
-          <div>
-            <strong>صفحات و راهنماها</strong>
-            <p><a href="/">صفحه اصلی</a></p>
-            <p><a href="/region-10/">محدوده فعالیت منطقه ۱۰ شیراز</a></p>
-            <p><a href="/maps/">نقشه شیراز و منطقه ۱۰</a></p>
-            <p><a href="/services/">خدمات معاملاتی و مشاوره</a></p>
-            <p><a href="/guides/">راهنماهای ملکی</a></p>
-            <p><a href="/inquiries/">استعلام‌های رسمی ملک</a></p>
-            <p><a href="/site-index/">فهرست کامل مطالب سایت</a></p>
-          </div>
-          <div>
-            <strong>فایل‌ها و ابزارها</strong>
-            <p><a href="/listings/?deal=فروش">فایل‌های فروش</a></p>
-            <p><a href="/listings/?deal=اجاره">فایل‌های رهن و اجاره</a></p>
-            <p><a href="/request/">ثبت درخواست خرید، فروش، اجاره</a></p>
-            <p><a href="/valuation/">برآورد ارزش ملک</a></p>
-            <p><a href="/calculators/">ماشین‌حساب‌ها</a></p>
-            <p><a href="/contact/">نشانی دفتر، ساعت کاری و نقشه‌ها</a></p>
-            <p><a href="#" data-search-open="">جستجو در سایت</a></p>
-          </div>
-          <div>
-            <strong>ارتباط مستقیم و آگهی‌ها</strong>
-            <p>خط اول: <a href="tel:+989999959369" data-track-event="phone_click" data-track-label="footer_call_1">09999959369</a> (<a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_1">واتساپ</a>)</p>
-            <p>خط دوم: <a href="tel:+989999959370" data-track-event="phone_click" data-track-label="footer_call_2">09999959370</a> (<a href="https://wa.me/989999959370" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_2">واتساپ</a>)</p>
-            <p><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="divar_click" data-track-label="footer_divar">مشاهده آگهی‌ها در دیوار</a></p>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>شیراز، بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف • کد پستی: ۷۱۸۸۳۴۳۷۲۵</span>
-          <span>© <span id="year">2026</span> املاک پالادیوم. تمامی حقوق محفوظ است.</span>
-        </div>
-      </div>
-    </footer>
-    <div class="mobile-cta" aria-label="ارتباط سریع موبایل">
-      <a class="call" href="tel:+989999959369" data-track-event="phone_click" data-track-label="mobile_call">تماس</a>
-      <a class="wa" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="mobile_whatsapp">واتساپ</a>
-      <a class="req-cta" href="/request/" data-track-event="request_click" data-track-label="mobile_request">ثبت درخواست</a>
-    </div>
     <script src="/analytics.js?v=20261226" defer></script>
     <script src="/app.js?v=20261226" defer></script>
   </div>
@@ -336,7 +307,7 @@
     </div>
   </div>
 
-  <script src="/calculators/calculators.js?v=20261231"></script>
-  <script src="/calculators/descriptions.js?v=20261231"></script>
+  <script src="/calculators/calculators.js?v=20270102"></script>
+  <script src="/calculators/descriptions.js?v=20270102"></script>
 </body>
 </html>
