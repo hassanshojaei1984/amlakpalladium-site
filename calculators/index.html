@@ -37,33 +37,6 @@
       padding-bottom: 84px;
     }
     .container { width: min(1160px, 92%); margin: 0 auto; }
-    .diag-bar {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin: 14px 0;
-      font-size: 0.82rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .diag-items { display: flex; flex-wrap: wrap; gap: 6px 12px; }
-    .diag-ok { color: #166534; font-weight: 700; }
-    .diag-err { color: #991b1b; font-weight: 700; }
-    .badge {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
     .tabs {
       display: flex;
       gap: 8px;
@@ -165,6 +138,16 @@
       font-family: inherit;
       font-size: 0.92rem;
       background: #fff;
+    }
+    .auto-badge {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.72rem;
+      font-weight: 700;
     }
     .hint {
       font-size: 0.8rem;
@@ -326,7 +309,7 @@
       .print-only { margin: 8px 0; font-size: 0.9rem; border-bottom: 1px dashed #94a3b8; padding-bottom: 6px; }
       .print-only div { display: flex; justify-content: space-between; gap: 12px; }
       .hint { display: none; }
-      main > h1, main > .badge, main > p, #calc-desc, .diag-bar { display: none !important; }
+      main > h1, main > p, #calc-desc { display: none !important; }
       .result-row, .result-total { break-inside: avoid; }
       @page { size: A4; margin: 14mm; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -391,19 +374,9 @@
 
   <main id="main" class="container" style="padding:24px 0 48px;">
     <h1 style="font-size:1.4rem">ماشین‌حساب آنلاین املاک: کمیسیون، ساخت، اقساط، رهن و اجاره</h1>
-    <span class="badge">محاسبه آنلاین • چاپ با برند پالادیوم • خروجی تصویر PNG</span>
     <p style="margin:0 0 12px;color:var(--slate);font-size:0.92rem;">
-      مبالغ را به <strong>تومان</strong> وارد کنید. پیش از تصمیم‌گیری قطعی یا تنظیم قرارداد، مفاد دقیق توافق و استعلام‌های رسمی را بررسی نمایید.
+      اعداد را خودتان به <strong>تومان</strong> و <strong>متر مربع</strong> وارد کنید. پیش از تصمیم‌گیری قطعی یا تنظیم قرارداد، مفاد دقیق توافق و استعلام‌های رسمی را بررسی نمایید.
     </p>
-
-    <div id="calc-diag" class="diag-bar" aria-live="polite">
-      <div class="diag-items">
-        <span id="diag-dom">DOM: در حال بررسی…</span>
-        <span id="diag-calc">calculators.js: در حال بررسی…</span>
-        <span id="diag-desc">descriptions.js: در حال بررسی…</span>
-      </div>
-      <button type="button" class="btn btn-outline" id="diag-run-btn" style="padding:5px 10px;font-size:0.78rem;">تست مجدد</button>
-    </div>
 
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-calc="commission">۱. کمیسیون</button>
@@ -447,7 +420,7 @@
         <div class="actions">
           <button type="button" class="btn btn-primary" data-print>چاپ گزارش یا ذخیره PDF</button>
           <button type="button" class="btn btn-green" id="export-png-btn">ذخیره به‌صورت تصویر (PNG)</button>
-          <button type="button" class="btn btn-outline" id="reset-calc-btn">بازنشانی مقادیر</button>
+          <button type="button" class="btn btn-outline" id="reset-calc-btn">پاک‌سازی مقادیر</button>
         </div>
         <img id="png-preview" width="900" height="600" class="canvas-preview" alt="پیش‌نمایش گزارش تصویری املاک پالادیوم" />
         <a id="png-download-link" style="display:none;margin-top:8px;font-weight:700;color:var(--green);" download="amlakpalladium-calculation.png">دانلود فایل تصویر PNG</a>
@@ -468,21 +441,13 @@
       <li><a href="#c-rent">تبدیل رهن به اجاره و برعکس</a></li>
       <li><a href="#c-rentcom">کمیسیون رهن و اجاره</a></li>
     </ul>
-    <section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p><strong>چه می‌کند؟</strong> حق‌الزحمه مشاور املاک هر طرف معامله و مالیات بر ارزش افزوده آن را از مبلغ مبنا و درصد مصوب محاسبه می‌کند.</p><p><strong>کاربرد:</strong> قبل از امضای قرارداد، برای دانستن هزینه واقعی معامله.</p><h3>آموزش گام‌به‌گام</h3><ol><li>مبلغ مبنای محاسبه را وارد کنید (طبق نرخ‌نامه اتحادیه، ارزش معاملاتی یا قیمت معامله).</li><li>درصد مصوب هر طرف را از اتحادیه بگیرید و در خانه درصد بنویسید؛ عدد پیش‌فرضی وجود ندارد.</li><li>مالیات را بررسی کنید و نتیجه را برای هر طرف و جمع دو طرف ببینید.</li></ol><p><strong>مثال:</strong> مبلغ ۸ میلیارد تومان با ۰٫۲۵٪ و مالیات ۱۰٪: هر طرف ۲۲ میلیون و جمع دو طرف ۴۴ میلیون تومان.</p><p><strong>نکته:</strong> دریافت مبلغ بیش از تعرفه مصوب مجاز نیست. این ابزار فقط محاسبه می‌کند و نرخ را تعیین نمی‌کند.</p><p><a href="#" data-open="commission">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p><strong>چه می‌کند؟</strong> هزینه پروژه، ارزش فروش، سهم سازنده، هزینه تا پایان اسکلت، تورم، وام، IRR و محاسبه معکوس را حساب می‌کند.</p><p><strong>کاربرد:</strong> سازندگان، مالکان زمین و سرمایه‌گذاران پیش از شروع مشارکت.</p><h3>آموزش گام‌به‌گام</h3><ol><li>متراژ زمین، طبقات، سطح اشغال و هزینه ساخت هر متر را بنویسید.</li><li>مبنای قیمت (امروز یا تورمی) و حالت عادی یا معکوس را انتخاب کنید.</li><li>سهم مشارکت، وام، سود یا زیان، IRR و قیمت سربه‌سر را بخوانید.</li></ol><p><strong>نکته:</strong> هزینه مالی، تورم مصالح و زمان ساخت را متناسب با شرایط پروژه تنظیم کنید.</p><p><a href="#" data-open="builder">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p><strong>چه می‌کند؟</strong> پس از کسر وام، مالیات، عوارض و کمیسیون و نگهداری بخشی از ثمن، پول قابل برداشت فروشنده را نشان می‌دهد.</p><p><strong>کاربرد:</strong> فروشنده‌ای که می‌خواهد بداند از فروش چقدر به دستش می‌رسد.</p><h3>آموزش گام‌به‌گام</h3><ol><li>قیمت فروش را بنویسید.</li><li>وام یا رهن باقی‌مانده، مالیات و عوارض و کمیسیون را وارد کنید.</li><li>اگر بخشی از ثمن تا سند یا تحویل نگه داشته می‌شود، آن را بنویسید.</li></ol><p><strong>مثال:</strong> فروش ۹٫۵ میلیارد، کسورات ۱٫۰۴۵ میلیارد و نگهداری ۵۰۰ میلیون: خالص نقدی ۷٫۹۵۵ میلیارد تومان.</p><p><strong>نکته:</strong> مبلغ مالیات و عوارض را از مراجع مربوط بپرسید؛ عدد این صفحه ورودی خود شماست.</p><p><a href="#" data-open="seller">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p><strong>چه می‌کند؟</strong> کل سرمایه به‌کاررفته، سود خالص و بازده نسبی خرید آپارتمان نیمه‌کاره و فروش پس از تکمیل را می‌دهد.</p><p><strong>کاربرد:</strong> سرمایه‌گذارانی که می‌خواهند واحد خام را بخرند، تکمیل کنند و بفروشند.</p><h3>آموزش گام‌به‌گام</h3><ol><li>قیمت خرید و هزینه تکمیل را وارد کنید.</li><li>هزینه‌های جانبی و قیمت فروش بعد از تکمیل را بنویسید.</li><li>سود و درصد بازده را ببینید.</li></ol><p><strong>مثال:</strong> خرید ۶٫۲ میلیارد، تکمیل ۱٫۱ میلیارد، هزینه جانبی ۳۲۰ میلیون و فروش ۸٫۹ میلیارد: سود ۱٫۲۸ میلیارد و بازده ۱۶٫۸ درصد.</p><p><strong>نکته:</strong> زمان نگهداری و هزینه فرصت پول را هم در تصمیم بیاورید.</p><p><a href="#" data-open="rawflip">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p><strong>چه می‌کند؟</strong> مبلغ هر مرحله پرداخت را از قرارداد تا انتقال سند، تحویل و قسط نهایی تقسیم می‌کند.</p><p><strong>کاربرد:</strong> هنگام تنظیم مبایعه‌نامه که پرداخت چندمرحله‌ای است.</p><h3>آموزش گام‌به‌گام</h3><ol><li>مبلغ کل قرارداد را وارد کنید.</li><li>درصد پیش‌پرداخت، انتقال سند و تحویل را بنویسید؛ باقی‌مانده قسط نهایی است.</li><li>اگر جمع درصدها از ۱۰۰ بیشتر شود، ماشین‌حساب هشدار می‌دهد.</li></ol><p><strong>مثال:</strong> مبلغ ۷ میلیارد با ۴۰، ۳۰ و ۲۰ درصد: ۲٫۸ و ۲٫۱ و ۱٫۴ میلیارد و قسط نهایی ۷۰۰ میلیون تومان.</p><p><strong>نکته:</strong> هر مرحله را به یک تعهد روشن و تاریخ‌دار در قرارداد وصل کنید.</p><p><a href="#" data-open="installment">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p><strong>چه می‌کند؟</strong> ودیعه و اجاره ماهانه را با نرخ توافقی به هم تبدیل می‌کند و اجاره جدید را برای ودیعه دلخواه می‌دهد.</p><p><strong>کاربرد:</strong> مستأجر و موجری که می‌خواهند ودیعه را کم یا زیاد کنند.</p><h3>آموزش گام‌به‌گام</h3><ol><li>ودیعه و اجاره فعلی را وارد کنید.</li><li>ودیعه دلخواه و نرخ تبدیل ماهانه توافقی را بنویسید.</li><li>اجاره جدید و رهن کامل معادل را بخوانید.</li></ol><p><strong>مثال:</strong> ودیعه ۵۰۰ میلیون، اجاره ۱۰ میلیون، ودیعه جدید ۸۰۰ میلیون و نرخ ۳٪: اجاره جدید ۱ میلیون تومان.</p><p><strong>نکته:</strong> نرخ تبدیل را طرفین باید توافق کنند و با شرایط بازار می‌خواند یا نه.</p><p><a href="#" data-open="rent">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p><strong>چه می‌کند؟</strong> کمیسیون هر طرف و مالیات آن را برای رهن کامل، رهن و اجاره، اجاره صرف و تمدید حساب می‌کند.</p><p><strong>کاربرد:</strong> هنگام اجاره، برای دانستن هزینه مشاور.</p><h3>آموزش گام‌به‌گام</h3><ol><li>نوع قرارداد را انتخاب کنید.</li><li>رهن و اجاره را بنویسید و نرخ تبدیل و ضریب را با اتحادیه تطبیق دهید.</li><li>پرداختی هر طرف و جمع دو طرف را ببینید.</li></ol><p><strong>مثال:</strong> رهن ۵۰۰ میلیون و اجاره ۱۰ میلیون: هر طرف ۶٫۸۷۵ میلیون و جمع ۱۳٫۷۵ میلیون تومان.</p><p><strong>نکته:</strong> ضریب ۲۵٪ اجاره یک ماه است؛ اگر اتحادیه ضریب دیگری می‌گوید، همان را بزنید.</p><p><a href="#" data-open="rentcom">باز کردن این ماشین‌حساب ↑</a></p></section>
-    <h2>پرسش‌های پرتکرار</h2>
-    <details><summary><strong>ماشین‌حساب آنلاین املاک پالادیوم رایگان است؟</strong></summary><p>بله. استفاده و چاپ نتیجه رایگان است و اطلاعاتی که وارد می‌کنید در سایت ذخیره نمی‌شود.</p></details>
-    <details><summary><strong>نتیجه رسمی است؟</strong></summary><p>نه. نتیجه برآورد است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p></details>
-    <details><summary><strong>چطور نتیجه را ذخیره کنم؟</strong></summary><p>با دکمه چاپ یا خروجی تصویر، نتیجه را به‌صورت PDF یا PNG نگه دارید.</p></details>
-    <details><summary><strong>درصد کمیسیون را از کجا بیاورم؟</strong></summary><p>از اتحادیه مشاوران املاک محل یا مرجع مصوب. ما عدد پیش‌فرض نگذاشته‌ایم تا اشتباه محاسبه نشود.</p></details>
-    <details><summary><strong>برای شیراز و منطقه ۱۰ هم کار می‌کند؟</strong></summary><p>بله، ولی فرمول‌ها عمومی‌اند. ارزش و تعرفه محلی را خودتان وارد کنید یا از دفتر ما بپرسید.</p></details>
-    <p>راهنمای تکمیلی: <a href="/guides/real-estate-commission-calculator-shiraz/">ماشین‌حساب کمیسیون املاک و نحوه محاسبه حق‌الزحمه</a>.</p>
-    <p>برای مشاوره بیشتر، <a href="/contact/">با دفتر املاک پالادیوم</a> در منطقه ۱۰ شیراز تماس بگیرید یا <a href="/guides/">راهنماهای ملکی</a> را بخوانید.</p>
+    <section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p><strong>چه می‌کند؟</strong> حق‌الزحمه مشاور املاک هر طرف معامله و مالیات بر ارزش افزوده آن را از مبلغ مبنا و درصد مصوب محاسبه می‌کند.</p><p><a href="#" data-open="commission">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p><strong>چه می‌کند؟</strong> زیربنای کل را خودکار حساب می‌کند، مشاعات/طبقات پارکینگ را از متراژ قابل فروش کسر می‌کند و به ازای هر پارکینگ (۱۱٫۵ متر) و هر انبار (۳ متر) به واحدها اضافه می‌کند.</p><p><a href="#" data-open="builder">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p><strong>چه می‌کند؟</strong> پس از کسر وام، مالیات، عوارض و کمیسیون و نگهداری بخشی از ثمن، پول قابل برداشت فروشنده را نشان می‌دهد.</p><p><a href="#" data-open="seller">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p><strong>چه می‌کند؟</strong> کل سرمایه به‌کاررفته، سود خالص و بازده نسبی خرید آپارتمان نیمه‌کاره و فروش پس از تکمیل را می‌دهد.</p><p><a href="#" data-open="rawflip">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p><strong>چه می‌کند؟</strong> مبلغ هر مرحله پرداخت را از قرارداد تا انتقال سند، تحویل و قسط نهایی تقسیم می‌کند.</p><p><a href="#" data-open="installment">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p><strong>چه می‌کند؟</strong> ودیعه و اجاره ماهانه را با نرخ توافقی به هم تبدیل می‌کند و اجاره جدید را برای ودیعه دلخواه می‌دهد.</p><p><a href="#" data-open="rent">باز کردن این ماشین‌حساب ↑</a></p></section>
+    <section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p><strong>چه می‌کند؟</strong> کمیسیون هر طرف و مالیات آن را برای رهن کامل، رهن و اجاره، اجاره صرف و تمدید حساب می‌کند.</p><p><a href="#" data-open="rentcom">باز کردن این ماشین‌حساب ↑</a></p></section>
   </div>
 
   <div class="no-print">
@@ -527,18 +492,6 @@
           <span>© <span id="year">2026</span> املاک پالادیوم. تمامی حقوق محفوظ است.</span>
         </div>
       </div>
-      <div class="container">
-        <div class="social-row" aria-label="شبکه‌های اجتماعی املاک پالادیوم">
-          <a href="https://www.instagram.com/amlakpalladium_ir/" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_instagram"><img class="ic" src="/assets/social/instagram.webp" width="28" height="28" alt="لوگوی اینستاگرام" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain"><span>اینستاگرام</span></a>
-          <a href="https://t.me/amlakpalladium_ir" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_telegram"><img class="ic" src="/assets/social/telegram.webp" width="28" height="28" alt="لوگوی تلگرام" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>تلگرام</span></a>
-          <a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_whatsapp"><img class="ic" src="/assets/social/whatsapp.webp" width="28" height="28" alt="لوگوی واتساپ" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>واتساپ</span></a>
-          <a href="https://ble.ir/amlakpalladium" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_bale"><img class="ic" src="/assets/social/bale.webp" width="28" height="28" alt="لوگوی بله" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>بله</span></a>
-          <a href="https://eitaa.com/amlakpalladium_ir" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_eitaa"><img class="ic" src="/assets/social/eitaa.webp" width="28" height="28" alt="لوگوی ایتا" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>ایتا</span></a>
-          <a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_divar"><img class="ic" src="/assets/social/divar.webp" width="28" height="28" alt="لوگوی دیوار" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain"><span>دیوار</span></a>
-          <a href="https://www.linkedin.com/company/amlakpalladium" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_linkedin"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0a66c2"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">in</text></svg><span>لینکدین</span></a>
-          <a href="tel:+989999959369" data-track-event="social_click" data-track-label="footer_phone"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0f172a"/><path d="M11 9h3l1.5 4-2 1.3a9 9 0 0 0 4.2 4.2L19 16.5l4 1.5v3c0 1-1 2-2 2C14 23 9 18 9 11c0-1 1-2 2-2z" fill="#fff"/></svg><span>تماس</span></a>
-        </div>
-      </div>
     </footer>
     <div class="mobile-cta" aria-label="ارتباط سریع موبایل">
       <a class="call" href="tel:+989999959369" data-track-event="phone_click" data-track-label="mobile_call">تماس</a>
@@ -563,35 +516,7 @@
     </div>
   </div>
 
-  <script src="/calculators/calculators.js?v=20261228"></script>
-  <script src="/calculators/descriptions.js?v=20261228"></script>
-  <script>
-    (function () {
-      function runDiag() {
-        const panel = document.getElementById("input-panel");
-        const domEl = document.getElementById("diag-dom");
-        const calcEl = document.getElementById("diag-calc");
-        const descEl = document.getElementById("diag-desc");
-        const hasInputs = Boolean(panel && panel.querySelector("input, select, .builder-toolbar"));
-        const hasDesc = Boolean(document.getElementById("calc-desc"));
-
-        if (domEl) {
-          domEl.textContent = "DOM: سالم";
-          domEl.className = "diag-ok";
-        }
-        if (calcEl) {
-          calcEl.textContent = hasInputs ? "calculators.js: فعال" : "calculators.js: رندر نشده";
-          calcEl.className = hasInputs ? "diag-ok" : "diag-err";
-        }
-        if (descEl) {
-          descEl.textContent = hasDesc ? "descriptions.js: فعال" : "descriptions.js: رندر نشده";
-          descEl.className = hasDesc ? "diag-ok" : "diag-err";
-        }
-      }
-
-      document.getElementById("diag-run-btn")?.addEventListener("click", runDiag);
-      window.addEventListener("load", () => setTimeout(runDiag, 120));
-    })();
-  </script>
+  <script src="/calculators/calculators.js?v=20261229"></script>
+  <script src="/calculators/descriptions.js?v=20261229"></script>
 </body>
 </html>
