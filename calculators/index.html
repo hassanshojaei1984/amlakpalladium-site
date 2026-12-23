@@ -34,7 +34,7 @@
       background: var(--bg);
       color: var(--navy);
       line-height: 1.75;
-      padding-bottom: 76px;
+      padding-bottom: 84px;
     }
     .container { width: min(1160px, 92%); margin: 0 auto; }
     .diag-bar {
@@ -98,6 +98,30 @@
       border-radius: 14px;
       padding: 20px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .level-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .lvl-btn {
+      flex: 1 0 auto;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lvl-btn.is-on {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
     }
     .field { margin-bottom: 14px; }
     .field-head {
@@ -233,7 +257,7 @@
       border-radius: 10px;
       display: none;
     }
-    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, .tip-btn:focus-visible, .bt-chip:focus-visible {
+    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, .tip-btn:focus-visible, .bt-chip:focus-visible, .lvl-btn:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 2px;
     }
@@ -372,7 +396,6 @@
       مبالغ را به <strong>تومان</strong> وارد کنید. پیش از تصمیم‌گیری قطعی یا تنظیم قرارداد، مفاد دقیق توافق و استعلام‌های رسمی را بررسی نمایید.
     </p>
 
-    <!-- نوار تست سریع برای موبایل -->
     <div id="calc-diag" class="diag-bar" aria-live="polite">
       <div class="diag-items">
         <span id="diag-dom">DOM: در حال بررسی…</span>
@@ -393,10 +416,8 @@
     </div>
 
     <div class="grid-2">
-      <!-- پنل ورودی‌ها -->
       <div class="card no-print" id="input-panel"></div>
 
-      <!-- پنل خروجی قابل چاپ و تبدیل به عکس -->
       <div class="card" id="output-card">
         <div class="print-header">
           <div class="ph-row">
@@ -542,8 +563,8 @@
     </div>
   </div>
 
-  <script src="/calculators/calculators.js?v=20261227"></script>
-  <script src="/calculators/descriptions.js?v=20261227"></script>
+  <script src="/calculators/calculators.js?v=20261228"></script>
+  <script src="/calculators/descriptions.js?v=20261228"></script>
   <script>
     (function () {
       function runDiag() {
