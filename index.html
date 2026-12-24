@@ -1,486 +1,288 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="preload" href="/assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="مشاوره تخصصی خرید، فروش و اجاره ملک در شیراز؛ تمرکز بر منطقه ۱۰ شهرداری، شهرک‌ها و محله‌های شهر." />
+  <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>املاک پالادیوم شیراز | خرید و فروش ملک در منطقه ۱۰ شهرداری شیراز</title>
+  <meta name="description" content="املاک پالادیوم (مجوز رسمی پالادیم)؛ مشاوره تخصصی خرید و فروش آپارتمان، ملک تجاری و زمین در شیراز با تمرکز محوری بر منطقه ۱۰ شهرداری شیراز و شهرک شهید بهشتی." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.amlakpalladium.ir/" />
-  <title>املاک پالادیوم | مشاور تخصصی املاک منطقه ۱۰ شیراز</title>
-  <meta property="og:image" content="https://www.amlakpalladium.ir/assets/logo.webp" />
-  <meta property="og:locale" content="fa_IR" />
   <meta name="theme-color" content="#0a1426" />
-  <link rel="icon" type="image/webp" href="/assets/logo.webp" />
-
-  <link rel="stylesheet" href="/styles.css?v=20261226" />
-  <style>
-    :root {
-      --navy: #0f172a;
-      --slate: #334155;
-      --muted: #64748b;
-      --gold: #b45309;
-      --gold-soft: #fef3c7;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --green: #15803d;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, "Vazirmatn", sans-serif;
-      background: var(--bg);
-      color: var(--navy);
-      line-height: 1.75;
-      padding-bottom: 84px;
-    }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
-    .tab-btn {
-      background: #fff; color: var(--navy); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 10px; cursor: pointer;
-      font-family: inherit; font-size: 0.88rem; font-weight: 700;
-    }
-    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .level-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
-    .lvl-btn {
-      flex: 1 0 auto; padding: 7px 10px; border-radius: 10px; border: 1px solid #cbd5e1;
-      background: #fff; color: var(--navy); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
-    .lvl-btn.is-on { background: var(--gold); color: #fff; border-color: var(--gold); }
-    .field { margin-bottom: 14px; }
-    .field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .field label { display: block; font-weight: 700; font-size: 0.88rem; margin: 0; }
-    .field-help {
-      background: #f1f5f9; color: #334155; border-right: 3px solid var(--gold);
-      font-size: 0.76rem; padding: 5px 8px; border-radius: 6px; margin-bottom: 6px;
-    }
-    .field input, .field select {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: #fff;
-    }
-    .auto-badge {
-      display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px;
-      background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 700;
-    }
-    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-    .builder-toolbar {
-      display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;
-      padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-    }
-    .bt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .bt-chip {
-      padding: 6px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
-      background: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .bt-chip.is-on { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .bt-check { display: inline-flex; gap: 4px; align-items: center; font-size: 0.8rem; cursor: pointer; }
-    .result-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.9rem; }
-    .result-total {
-      display: flex; justify-content: space-between; padding: 11px 12px; margin-top: 10px;
-      background: #f1f5f9; border-radius: 10px; font-weight: 700; font-size: 0.98rem;
-    }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    .btn {
-      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--navy);
-      font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
-    }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); }
-    .print-header { display: none; border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 10px; }
-    .canvas-preview { margin-top: 16px; max-width: 100%; border: 1px solid var(--border); border-radius: 10px; display: none; }
-    .mobile-sticky-summary {
-      position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
-      background: #fff; border-top: 2px solid var(--navy); padding: 10px 14px;
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
-    }
-    .sticky-warn { background: #fef2f2; color: #991b1b; font-size: 0.78rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; margin-bottom: 6px; }
-    .sticky-grid { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; align-items: center; font-size: 0.78rem; }
-    .sticky-grid small { display: block; color: var(--muted); font-size: 0.7rem; }
-    .cf-drawer { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5); display: flex; align-items: flex-end; }
-    .cf-box { width: 100%; max-height: 78vh; overflow: auto; background: #fff; border-radius: 18px 18px 0 0; padding: 16px; }
-    .cf-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    .cf-table th, .cf-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: right; }
-    .print-only, .print-footer { display: none; }
-    .ph-row { display: flex; align-items: center; gap: 10px; }
-    .ph-row img { border-radius: 8px; }
-    .ph-name { font-size: 1.1rem; }
-    .ph-sub { font-size: 0.78rem; color: #475569; }
-    .ph-contact { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.74rem; margin-top: 5px; }
-
-    @media print {
-      @page { size: A4 portrait; margin: 7mm; }
-      html, body {
-        width: 100%; height: auto; margin: 0 !important; padding: 0 !important;
-        background: #fff !important; font-size: 10.5px !important; line-height: 1.35 !important;
-      }
-      main.container { padding: 0 !important; width: 100% !important; max-width: none !important; }
-      .grid-2 { display: block !important; }
-      .no-print, .tabs, .actions, .mobile-sticky-summary, .cf-drawer, .hint,
-      main > h1, main > p, #guide, #calc-desc, #png-preview, #png-download-link {
-        display: none !important;
-      }
-      .print-header { display: block !important; padding-bottom: 5px; margin-bottom: 6px; }
-      .print-header img { width: 42px !important; height: 42px !important; }
-      .card {
-        box-shadow: none !important; border: 1px solid #94a3b8 !important;
-        padding: 10px 12px !important; border-radius: 8px !important;
-        page-break-inside: avoid; break-inside: avoid;
-      }
-      #res-title { font-size: 12px !important; margin: 0 0 6px !important; }
-      .result-row { padding: 3px 0 !important; font-size: 10px !important; border-bottom: 1px dotted #cbd5e1 !important; }
-      .result-total { padding: 6px 8px !important; margin-top: 6px !important; font-size: 11px !important; }
-      .print-only {
-        display: grid !important; grid-template-columns: 1fr 1fr; gap: 2px 14px;
-        margin: 6px 0 !important; padding: 6px 0 !important;
-        border-top: 1px dashed #94a3b8; border-bottom: 1px dashed #94a3b8; font-size: 9.5px !important;
-      }
-      .print-only div { display: flex; justify-content: space-between; gap: 6px; }
-      .print-footer {
-        display: block !important; border-top: 1px solid #94a3b8;
-        margin-top: 8px !important; padding-top: 5px !important; font-size: 9px !important; line-height: 1.4 !important;
-      }
-      .print-footer p { margin: 2px 0 !important; }
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-    @media (max-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr !important; }
-      .field input { font-size: 16px; }
-      .btn, .tab-btn { min-height: 44px; }
-      .result-row, .result-total { flex-wrap: wrap; gap: 4px; }
-      .sticky-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .no-print:has(>.site-header) { display: contents; }
-  </style>
-  <style>
-    body.home-restored > .no-print,
-    body.home-restored > main.container,
-    body.home-restored > .cg-wrap,
-    body.home-restored > #mobile-sticky-summary,
-    body.home-restored > #cf-drawer { display: none !important; }
-    .restored-home { background: #f8fafc; color: #0f172a; }
-    .restored-home .hero { background: #0f172a; color: #fff; padding: 48px 0; }
-    .restored-home .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; }
-    .restored-home .hero h1 { margin: 8px 0 14px; font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.45; }
-    .restored-home .hero p { color: #dbe4ef; line-height: 2; }
-    .restored-home .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .restored-home .hero-panel { background: #fff; border-radius: 16px; overflow: hidden; color: #0f172a; }
-    .restored-home .hero-panel img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .restored-home .hero-panel-copy { display: grid; gap: 4px; padding: 14px; }
-    .restored-home .hero-panel-copy a { color: #0f5f51; font-weight: 800; direction: ltr; text-align: right; }
-    .restored-home .section { padding: 38px 0; }
-    .restored-home .section-white { background: #fff; }
-    .restored-home .finder-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) auto; gap: 10px; align-items:end; }
-    .restored-home .finder-grid label { display: grid; gap: 6px; font-size: .86rem; }
-    .restored-home .finder-grid select,
-    .restored-home .finder-grid input { min-height: 44px; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 10px; font: inherit; }
-    .restored-home .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-    .restored-home .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
-    .restored-home .card h3 { margin-top: 0; }
-    .restored-home .card-link { color: #0f5f51; font-weight: 800; }
-    .restored-home .hook-band { background: #0f5f51; color: #fff; padding: 28px 0; }
-    .restored-home .site-footer { margin-top: 0; }
-    @media (max-width: 900px) {
-      .restored-home .hero-grid { grid-template-columns: 1fr; }
-      .restored-home .finder-grid { grid-template-columns: 1fr 1fr; }
-      .restored-home .guide-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .restored-home .finder-grid { grid-template-columns: 1fr; }
-      .restored-home .hero { padding: 34px 0; }
-    }
-  </style>
+  <meta name="business-profile-verification" content="B6UzTwfG_zkrY4xIvB4Y2ywF8Jp3R3kc6rZYzcs9g7k">
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
   <meta property="og:site_name" content="املاک پالادیوم" />
-  <meta property="og:title" content="املاک پالادیوم | مشاور تخصصی املاک منطقه ۱۰ شیراز" />
-  <meta property="og:description" content="خرید، فروش، رهن و اجاره ملک و مشاوره تخصصی در شیراز و منطقه ۱۰ شهرداری." />
+  <meta property="og:title" content="املاک پالادیوم شیراز | خرید و فروش ملک در منطقه ۱۰ شهرداری شیراز" />
+  <meta property="og:description" content="فعالیت تخصصی خرید و فروش آپارتمان، تجاری و زمین در شیراز؛ اولویت منطقه ۱۰ شهرداری شیراز و مناطق منتخب شهر." />
   <meta property="og:url" content="https://www.amlakpalladium.ir/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://www.amlakpalladium.ir/#agency","name":"املاک پالادیوم","alternateName":["PALLADIUM REAL ESTATE","املاک پالادیم"],"url":"https://www.amlakpalladium.ir/","logo":"https://www.amlakpalladium.ir/assets/logo.webp","image":"https://www.amlakpalladium.ir/assets/logo.webp","telephone":["+989999959369","+989999959370"],"address":{"@type":"PostalAddress","streetAddress":"بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف","addressLocality":"شیراز","addressRegion":"فارس","postalCode":"7188343725","addressCountry":"IR"},"geo":{"@type":"GeoCoordinates","latitude":29.717278,"longitude":52.431564},"areaServed":[{"@type":"AdministrativeArea","name":"منطقه ۱۰ شهرداری شیراز"},{"@type":"Place","name":"شهرک شهید بهشتی، شیراز"},{"@type":"City","name":"شیراز"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"16:00","closes":"21:00"}],"sameAs":["https://divar.ir/pro/LlNQEiuJ","https://www.instagram.com/amlakpalladium_ir/","https://www.facebook.com/amlakpalladium_ir","https://www.threads.net/@amlakpalladium_ir","https://www.linkedin.com/company/amlakpalladium","https://t.me/amlakpalladium_ir","https://t.me/amlakpalladium","https://ble.ir/amlakpalladium","https://eitaa.com/amlakpalladium_ir","https://rubika.ir/amlakpalladium_ir","https://splus.ir/amlakpalladium_ir","https://igap.net/amlakpalladium_ir","https://neshan.org/maps/places/3995bb5ef170cc02e0708ab1fdfa1d67#c29.717-52.432-15z-0p","https://balad.ir/p/%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85-shiraz_estate-agency-POvU0VXIUqjbKO","https://behtarino.com/p/rtqrrgwphi~%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85","https://avval.ir/profile/gehgd/%D8%A2%DA%98%D8%A7%D9%86%D8%B3-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85","https://bilbooard.ir/shiraz/b/palladium-real-estate"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://www.amlakpalladium.ir/"},{"@type":"ListItem","position":2,"name":"ماشین‌حساب آنلاین املاک","item":"https://www.amlakpalladium.ir/calculators/"}]},{"@type":"WebApplication","name":"ماشین‌حساب آنلاین املاک پالادیوم","url":"https://www.amlakpalladium.ir/calculators/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"fa","offers":{"@type":"Offer","price":"0","priceCurrency":"IRR"},"provider":{"@id":"https://www.amlakpalladium.ir/#agency"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ماشین‌حساب آنلاین املاک پالادیوم رایگان است؟","acceptedAnswer":{"@type":"Answer","text":"بله. استفاده و چاپ نتیجه رایگان است و اطلاعاتی که وارد می‌کنید در سایت ذخیره نمی‌شود."}},{"@type":"Question","name":"نتیجه رسمی است؟","acceptedAnswer":{"@type":"Answer","text":"نه. نتیجه برآورد است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد."}},{"@type":"Question","name":"چطور نتیجه را ذخیره کنم؟","acceptedAnswer":{"@type":"Answer","text":"با دکمه چاپ یا خروجی تصویر، نتیجه را به‌صورت PDF یا PNG نگه دارید."}},{"@type":"Question","name":"درصد کمیسیون را از کجا بیاورم؟","acceptedAnswer":{"@type":"Answer","text":"از اتحادیه مشاوران املاک محل یا مرجع مصوب. ما عدد پیش‌فرض نگذاشته‌ایم تا اشتباه محاسبه نشود."}},{"@type":"Question","name":"برای شیراز و منطقه ۱۰ هم کار می‌کند؟","acceptedAnswer":{"@type":"Answer","text":"بله، ولی فرمول‌ها عمومی‌اند. ارزش و تعرفه محلی را خودتان وارد کنید یا از دفتر ما بپرسید."}}]}]}</script>
+  <meta property="og:image" content="https://www.amlakpalladium.ir/assets/logo.webp" />
+  <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+  <link rel="stylesheet" href="/styles.css?v=20261226" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://www.amlakpalladium.ir/#agency","name":"املاک پالادیوم","alternateName":["PALLADIUM REAL ESTATE","املاک پالادیم"],"url":"https://www.amlakpalladium.ir/","logo":"https://www.amlakpalladium.ir/assets/logo.webp","image":"https://www.amlakpalladium.ir/assets/logo.webp","telephone":["+989999959369","+989999959370"],"address":{"@type":"PostalAddress","streetAddress":"بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف","addressLocality":"شیراز","addressRegion":"فارس","postalCode":"7188343725","addressCountry":"IR"},"geo":{"@type":"GeoCoordinates","latitude":29.717278,"longitude":52.431564},"areaServed":[{"@type":"AdministrativeArea","name":"منطقه ۱۰ شهرداری شیراز"},{"@type":"Place","name":"شهرک شهید بهشتی، شیراز"},{"@type":"City","name":"شیراز"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"16:00","closes":"21:00"}],"sameAs":["https://divar.ir/pro/LlNQEiuJ","https://www.instagram.com/amlakpalladium_ir/","https://www.facebook.com/amlakpalladium_ir","https://www.threads.net/@amlakpalladium_ir","https://www.linkedin.com/company/amlakpalladium","https://t.me/amlakpalladium_ir","https://t.me/amlakpalladium","https://ble.ir/amlakpalladium","https://eitaa.com/amlakpalladium_ir","https://rubika.ir/amlakpalladium_ir","https://splus.ir/amlakpalladium_ir","https://igap.net/amlakpalladium_ir","https://neshan.org/maps/places/3995bb5ef170cc02e0708ab1fdfa1d67#c29.717-52.432-15z-0p","https://balad.ir/p/%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85-shiraz_estate-agency-POvU0VXIUqjbKO","https://behtarino.com/p/rtqrrgwphi~%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85","https://avval.ir/profile/gehgd/%D8%A2%DA%98%D8%A7%D9%86%D8%B3-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85","https://bilbooard.ir/shiraz/b/palladium-real-estate"]},{"@type":"WebSite","name":"املاک پالادیوم","url":"https://www.amlakpalladium.ir/","inLanguage":"fa","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.amlakpalladium.ir/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"املاک پالادیوم بیشتر در کدام محدوده فعالیت می‌کند؟","acceptedAnswer":{"@type":"Answer","text":"تمرکز اصلی دفتر منطقه ۱۰ شهرداری شیراز است: شهرک شهید بهشتی، خیابان شهید خسرو آزادی، بزرگراه آیت‌الله رئیسی، گلدشت حافظ، گلستان، آرین، استقلال و محله‌های هم‌جوار. در صورت وجود فایل کارشناسی‌شده، مناطق منتخب دیگر شیراز هم پیگیری می‌شود."}},{"@type":"Question","name":"قیمت فایل‌ها چرا روی سایت نیست؟","acceptedAnswer":{"@type":"Answer","text":"قیمت ملک سریع تغییر می‌کند. برای اینکه عدد قدیمی گمراه‌کننده نباشد، قیمت و جزئیات روز هر فایل هنگام تماس یا پیام اعلام می‌شود."}},{"@type":"Question","name":"پیش از خرید چه مدارکی باید بررسی شود؟","acceptedAnswer":{"@type":"Answer","text":"هویت و مالکیت فروشنده، نوع سند، پایان کار یا عدم خلاف، بدهی‌ها و تعهدات و شرایط تحویل. فهرست کامل در راهنمای «چک‌لیست استعلام سند» و صفحه «استعلام‌های رسمی» آمده است."}},{"@type":"Question","name":"برای فروش ملک چه کار کنم؟","acceptedAnswer":{"@type":"Answer","text":"مشخصات ملک را از صفحه «برآورد ارزش ملک» یا «ثبت درخواست» بفرستید. مشاور بازار محدوده را بررسی می‌کند و قیمت و روش فروش را پیشنهاد می‌دهد."}},{"@type":"Question","name":"از شهر یا استان دیگر هم می‌توانم خرید کنم؟","acceptedAnswer":{"@type":"Answer","text":"بله. بازدید تصویری، بررسی مدارک و هماهنگی از راه دور انجام می‌شود. توصیه‌ها در راهنمای سرمایه‌گذاری برای متقاضیان برون‌شهری آمده است."}},{"@type":"Question","name":"ساعت کاری دفتر چیست؟","acceptedAnswer":{"@type":"Answer","text":"شنبه تا پنجشنبه، ۹:۳۰ تا ۱۳ و ۱۶ تا ۲۱. در واتساپ هر زمان می‌توانید پیام بگذارید."}}]}]}</script>
 </head>
-<body class="home-restored">
-  <div class="restored-home">
-    <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/" aria-label="صفحه اصلی املاک پالادیوم">
-          <img src="/assets/logo.webp" alt="نشان تجاری املاک پالادیوم" width="46" height="46">
-          <span class="brand-copy"><strong>املاک پالادیوم</strong><small>PALLADIUM REAL ESTATE</small></span>
-        </a>
-        <nav class="nav" id="legacy-primary-nav" aria-label="منوی اصلی">
-          <a href="/" aria-current="page">خانه</a>
-          <a href="/listings/">فایل‌ها</a>
-          <a href="/region-10/">منطقه ۱۰</a>
-          <a href="/maps/">نقشه‌ها</a>
-          <a href="/services/">خدمات</a>
-          <a href="/guides/">راهنماها</a>
-          <a href="/calculators/">ماشین‌حساب</a>
-          <a href="/request/">ثبت درخواست</a>
-          <a href="/contact/">تماس</a>
-        </nav>
-        <div class="header-tools">
-          <button class="search-toggle" type="button" data-search-open="" aria-label="جستجو در همه مطالب سایت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>جستجو</span><kbd>/</kbd></button>
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">فهرست</button>
-        </div>
-      </div>
-    </header>
-    <main id="main">
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <strong>مشاور تخصصی املاک شیراز</strong>
-            <h1>خرید، فروش و اجاره ملک در شیراز؛ تمرکز بر منطقه ۱۰</h1>
-            <p>پشتیبانی برای آپارتمان، ملک تجاری، زمین و مستغلات؛ همراه با معرفی فایل‌های موجود و استعلام مدارک پیش از معامله.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="/listings/">مشاهده فایل‌های ملکی</a>
-              <a class="btn btn-light" href="/request/">ثبت درخواست</a>
-            </div>
-          </div>
-          <aside class="hero-panel" aria-label="اطلاعات تماس دفتر">
-            <img src="/assets/office/office-logo-wall.webp" alt="لابی دفتر املاک پالادیوم" width="720" height="480">
-            <div class="hero-panel-copy"><strong>املاک پالادیوم</strong><a href="tel:+989999959369">۰۹۹۹۹۹۵۹۳۶۹</a><a href="tel:+989999959370">۰۹۹۹۹۹۵۹۳۷۰</a></div>
-          </aside>
-        </div>
-      </section>
-      <section class="section" aria-labelledby="finder-heading">
-        <div class="container">
-          <div class="section-head"><div class="kicker">جستجوی سریع</div><h2 id="finder-heading">فایل مورد نظر را پیدا کنید</h2></div>
-          <form class="finder-grid" id="finder-form">
-            <label>نوع معامله<select name="deal"><option value="">همه معاملات</option><option>فروش</option><option>اجاره</option></select></label>
-            <label>نوع ملک<select name="type"><option value="">همه انواع</option><option>آپارتمان</option><option>تجاری</option><option>زمین</option></select></label>
-            <label>تعداد خواب<select name="beds"><option value="">همه</option><option value="2">۲ خوابه</option><option value="3">۳ خوابه</option></select></label>
-            <label>عبارت جستجو<input name="q" type="search" placeholder="محله، متراژ یا کد فایل"></label>
-            <button class="btn btn-primary" type="submit">جستجو در فایل‌ها</button>
-          </form>
-        </div>
-      </section>
-      <section class="section section-white" aria-labelledby="featured-heading">
-        <div class="container">
-          <div class="section-head"><div class="kicker">فایل‌های معرفی‌شده</div><h2 id="featured-heading">گزینه‌های منتخب منطقه ۱۰ شیراز</h2></div>
-          <div class="l-grid" data-featured="6"></div>
-          <p><a class="btn btn-outline" href="/listings/">مشاهده همه فایل‌ها</a></p>
-        </div>
-      </section>
-      <section class="section" aria-labelledby="district-heading">
-        <div class="container">
-          <div class="section-head"><div class="kicker">دانش محلی</div><h2 id="district-heading">منطقه ۱۰ شهرداری شیراز</h2></div>
-          <div class="guide-grid">
-            <article class="card"><h3>فایل‌های منطقه ۱۰</h3><p>آپارتمان، ملک تجاری و زمین در محدوده‌های منتخب منطقه ۱۰.</p><a class="card-link" href="/listings/">مشاهده فایل‌ها ←</a></article>
-            <article class="card"><h3>نقشه محله‌ها</h3><p>نقشه شیراز، موقعیت دفتر و فهرست شهرک‌های منطقه ۱۰.</p><a class="card-link" href="/maps/">دیدن نقشه‌ها ←</a></article>
-            <article class="card"><h3>راهنمای منطقه ۱۰</h3><p>اطلاعات خرید، فروش و نکات بررسی ملک در محله‌های منطقه ۱۰.</p><a class="card-link" href="/guides/region-10-shiraz-buying-selling-guide/">خواندن راهنما ←</a></article>
-          </div>
-        </div>
-      </section>
-      <section class="section section-white" aria-labelledby="tools-heading">
-        <div class="container">
-          <div class="section-head"><div class="kicker">ابزارهای معاملات</div><h2 id="tools-heading">ماشین‌حساب و استعلام ملک</h2></div>
-          <div class="guide-grid">
-            <article class="card"><h3>ماشین‌حساب‌های املاک</h3><p>کمیسیون، رهن و اجاره، اقساط، ساخت و سرمایه‌گذاری.</p><a class="card-link" href="/calculators/">استفاده از ابزارها ←</a></article>
-            <article class="card"><h3>برآورد ارزش ملک</h3><p>ثبت اطلاعات اولیه برای تهیه پیش‌برآورد و هماهنگی بررسی تخصصی.</p><a class="card-link" href="/valuation/">ثبت اطلاعات برآورد ←</a></article>
-            <article class="card"><h3>استعلام‌های رسمی</h3><p>راهنمای مدارک و استعلام‌هایی که پیش از معامله بررسی می‌شوند.</p><a class="card-link" href="/inquiries/">مشاهده راهنما ←</a></article>
-          </div>
-        </div>
-      </section>
-      <section class="hook-band">
-        <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
-          <div><h2>در جستجوی ملک مناسب در شیراز هستید؟</h2><p>نوع ملک، محله و بودجه را بفرستید تا گزینه‌های مرتبط بررسی شوند.</p></div>
-          <div class="hero-actions"><a class="btn btn-light" href="/request/">ثبت درخواست</a><a class="btn btn-outline-light" href="tel:+989999959369">تماس مستقیم</a></div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div><strong>املاک پالادیوم | PALLADIUM REAL ESTATE</strong><p>مشاوره خرید و فروش آپارتمان، املاک تجاری و زمین در شیراز؛ با تمرکز بر منطقه ۱۰ شهرداری شیراز.</p></div>
-          <div><strong>صفحات اصلی</strong><p><a href="/listings/">فایل‌های ملکی</a></p><p><a href="/region-10/">منطقه ۱۰ شیراز</a></p><p><a href="/maps/">نقشه‌ها</a></p><p><a href="/guides/">راهنماها</a></p></div>
-          <div><strong>خدمات و ابزارها</strong><p><a href="/services/">خدمات</a></p><p><a href="/calculators/">ماشین‌حساب‌ها</a></p><p><a href="/valuation/">برآورد ارزش ملک</a></p><p><a href="/request/">ثبت درخواست</a></p></div>
-          <div><strong>ارتباط مستقیم</strong><p><a href="tel:+989999959369">09999959369</a></p><p><a href="tel:+989999959370">09999959370</a></p><p><a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer">واتساپ</a></p></div>
-        </div>
-        <div class="footer-bottom"><span>شیراز، شهرک شهید بهشتی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲</span><span>© <span id="year">2026</span> املاک پالادیوم</span></div>
-      </div>
-    </footer>
-    <div class="mobile-cta" aria-label="ارتباط سریع موبایل">
-      <a class="call" href="tel:+989999959369">تماس</a>
-      <a class="wa" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer">واتساپ</a>
-      <a class="req-cta" href="/request/">ثبت درخواست</a>
-    </div>
+<body>
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-current="page" aria-label="صفحه اصلی املاک پالادیوم">
+      <img src="/assets/logo.webp" alt="نشان تجاری املاک پالادیوم" width="46" height="46" />
+      <span class="brand-copy">
+        <strong>املاک پالادیوم</strong>
+        <small>PALLADIUM REAL ESTATE</small>
+      </span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="منوی اصلی">
+      <a href="/">خانه</a>
+      <a href="/listings/">فایل‌ها</a>
+      <a href="/region-10/">منطقه ۱۰</a>
+      <a href="/maps/">نقشه‌ها</a>
+      <a href="/services/">خدمات</a>
+      <a href="/guides/">راهنماها</a>
+      <a href="/calculators/">ماشین‌حساب</a>
+      <a href="/request/">ثبت درخواست</a>
+      <a href="/contact/">تماس</a>
+    </nav>
+    <div class="header-tools"><button class="search-toggle" type="button" data-search-open="" aria-label="جستجو در همه مطالب سایت" data-track-event="search_button" data-track-label="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>جستجو</span><kbd>/</kbd></button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">فهرست</button></div>
   </div>
-  <div class="no-print">
-    <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/" aria-label="صفحه اصلی املاک پالادیوم">
-          <img src="/assets/logo.webp" alt="نشان تجاری املاک پالادیوم" width="46" height="46" />
-          <span class="brand-copy">
-            <strong>املاک پالادیوم</strong>
-            <small>PALLADIUM REAL ESTATE</small>
-          </span>
-        </a>
-        <nav class="nav" id="primary-nav" aria-label="منوی اصلی">
-          <a href="/">خانه</a>
-          <a href="/listings/">فایل‌ها</a>
-          <a href="/region-10/">منطقه ۱۰</a>
-          <a href="/maps/">نقشه‌ها</a>
-          <a href="/services/">خدمات</a>
-          <a href="/guides/">راهنماها</a>
-          <a href="/calculators/" aria-current="page">ماشین‌حساب</a>
-          <a href="/request/">ثبت درخواست</a>
-          <a href="/contact/">تماس</a>
-        </nav>
-        <div class="header-tools">
-          <button class="search-toggle" type="button" data-search-open="" aria-label="جستجو در همه مطالب سایت" data-track-event="search_button" data-track-label="header">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <span>جستجو</span><kbd>/</kbd>
-          </button>
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">فهرست</button>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">مشاور تخصصی معاملات ملکی در منطقه ۱۰ شیراز</span>
+        <h1>املاک پالادیوم؛ انتخاب آگاهانه ملک با شناخت دقیق محدوده و اسناد</h1>
+        <p class="hero-lead">
+          مشاوره و خدمات تخصصی خرید و فروش آپارتمان مسکونی، املاک تجاری و زمین در شیراز؛ با تمرکز محوری بر <strong>منطقه ۱۰ شهرداری شیراز</strong> (شهرک شهید بهشتی، بزرگراه آیت‌الله رئیسی و محدوده‌های هم‌جوار) و پوشش مناطق منتخب شهر.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="tel:+989999959369" data-track-event="phone_click" data-track-label="hero_call_1">تماس با خط اول (09999959369)</a>
+          <a class="btn btn-green" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="hero_wa_1">واتساپ خط اول</a>
+          <a class="btn btn-outline-light" href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="divar_click" data-track-label="hero_divar">فایل‌های فعال در دیوار</a>
         </div>
+        <p class="hero-note">
+          نام رسمی مندرج در مجوز: <strong>املاک پالادیم</strong> • نشانی دفتر: شیراز، بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف
+        </p>
       </div>
-    </header>
-  </div>
-
-  <main id="legacy-main" class="container" style="padding:24px 0 48px;">
-    <h2 style="font-size:1.4rem">ماشین‌حساب آنلاین املاک: کمیسیون، ساخت، اقساط، رهن و اجاره</h2>
-    <p style="margin:0 0 12px;color:var(--slate);font-size:0.92rem;">
-      اعداد را خودتان به <strong>تومان</strong> و <strong>متر مربع</strong> وارد کنید. پیش از تصمیم‌گیری قطعی یا تنظیم قرارداد، مفاد دقیق توافق و استعلام‌های رسمی را بررسی نمایید.
-    </p>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-calc="commission">۱. کمیسیون</button>
-      <button class="tab-btn" data-calc="builder">۲. سازندگان و مهندسان</button>
-      <button class="tab-btn" data-calc="seller">۳. تسویه خالص فروشنده</button>
-      <button class="tab-btn" data-calc="rawflip">۴. خرید واحد خام و تکمیل/فروش</button>
-      <button class="tab-btn" data-calc="installment">۵. زمان‌بندی اقساط و تعهدات</button>
-      <button class="tab-btn" data-calc="rent">۶. رهن و اجاره</button>
-      <button class="tab-btn" data-calc="rentcom">۷. کمیسیون رهن و اجاره</button>
-    </div>
-
-    <div class="grid-2">
-      <div class="card no-print" id="input-panel"></div>
-
-      <div class="card" id="output-card">
-        <div class="print-header">
-          <div class="ph-row">
-            <img src="/assets/logo.webp" alt="لوگوی املاک پالادیوم" width="64" height="64" />
-            <div>
-              <strong class="ph-name">املاک پالادیوم</strong>
-              <div class="ph-sub">مشاور تخصصی معاملات ملکی منطقه ۱۰ شیراز</div>
-            </div>
-          </div>
-          <div class="ph-contact">
-            <span>تلفن مستقیم: ۰۹۹۹۹۹۵۹۳۶۹ و ۰۹۹۹۹۹۵۹۳۷۰</span>
-            <span>واتساپ و اینستاگرام: @amlakpalladium_ir</span>
-            <span>وب‌سایت: www.amlakpalladium.ir</span>
-            <span>نشانی: شیراز، شهرک شهید بهشتی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲</span>
-          </div>
+      <div class="hero-mark">
+        <div class="hero-logo-ring">
+          <img src="/assets/logo.webp" alt="لوگوی املاک پالادیوم PALLADIUM REAL ESTATE" width="260" height="260" />
         </div>
-        <h2 id="res-title" style="margin:0 0 12px;font-size:1.1rem;">نتیجه محاسبه</h2>
-        <div id="res-rows"></div>
-        <div id="print-inputs" class="print-only"></div>
-        <div id="res-total" class="result-total" aria-live="polite"></div>
-        <p class="hint">برآورد غیررسمی است. نرخ کمیسیون و مالیات را با اتحادیه و مقررات روز تطبیق دهید. املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹</p>
-        <div class="print-footer">
-          <p><strong>مبنای تفکیک مراحل ساخت (در صورت عدم ورود دستی):</strong> اسکلت ۴۰٪، سفت‌کاری/دیوارچینی ۱۵٪، تأسیسات ۲۰٪ و نازک‌کاری ۲۵٪ از هزینه ساخت برآورد می‌شود؛ متراژ پارکینگ و انبار اختصاصی نیز جزو بخش قابل‌انتقال/فروش است.</p>
-          <p><strong>کنترل استعلام‌ها:</strong> هزینه کنتورهای آب، فاضلاب، برق و گاز، جریمه‌های خلافی، سرپله و پیش‌آمدگی به گذر تابع استعلام رسمی و ضوابط پروانه/پایان‌کار است.</p>
-          <p><strong>توضیحات:</strong> این گزارش برآورد غیررسمی است و جای نرخ‌نامه اتحادیه، مشاوره وکیل یا کارشناس رسمی را نمی‌گیرد.</p>
-          <p>املاک پالادیوم • ۰۹۹۹۹۹۵۹۳۶۹ • ۰۹۹۹۹۹۵۹۳۷۰ • www.amlakpalladium.ir • <span class="pf-date"></span></p>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" data-print>چاپ گزارش یا ذخیره PDF</button>
-          <button type="button" class="btn btn-green" id="export-png-btn">ذخیره به‌صورت تصویر (PNG)</button>
-          <button type="button" class="btn btn-outline" id="reset-calc-btn">پاک‌سازی مقادیر</button>
-        </div>
-        <img id="png-preview" width="900" height="600" class="canvas-preview" alt="پیش‌نمایش گزارش تصویری املاک پالادیوم" />
-        <a id="png-download-link" style="display:none;margin-top:8px;font-weight:700;color:var(--green);" download="amlakpalladium-calculation.png">دانلود فایل تصویر PNG</a>
       </div>
     </div>
-  </main>
+  </section><section class="section" style="padding:0"><div class="container"><div class="finder"><h2>فایل مناسب خود را پیدا کنید</h2><form id="finder-form" aria-label="جستجوی فایل ملکی"><div class="finder-grid"><label>نوع معامله<select name="deal"><option value="">همه</option><option value="فروش">فروش</option><option value="اجاره">رهن و اجاره</option></select></label><label>نوع ملک<select name="type"><option value="">همه</option><option>آپارتمان</option><option>تجاری</option><option>زمین</option></select></label><label>تعداد خواب<select name="beds"><option value="">فرقی ندارد</option><option value="2">۲ خوابه</option><option value="3">۳ خوابه</option></select></label><label>جستجوی آزاد<input name="q" placeholder="مثلاً ۵۰۰ متر"></label><button class="btn btn-primary" type="submit">مشاهده فایل‌ها</button></div></form><form class="finder-search" id="home-site-search" role="search"><input name="q" type="search" placeholder="جستجو در همه مطالب سایت: سند، پایان کار، شهرک آرین، کمیسیون …" aria-label="جستجو در سایت"><button class="btn btn-dark" type="submit">جستجو در سایت</button></form></div></div></section><section class="section" aria-labelledby="featured-heading"><div class="container"><div class="section-head"><div class="kicker">فایل‌های موجود</div><h2 id="featured-heading">فایل‌های ویژه فروش و اجاره</h2><p>قیمت و جزئیات روز هر فایل را مستقیم از مشاور بپرسید؛ بازدید هماهنگ‌شده در ساعات کاری دفتر.</p></div><div class="list-grid" data-featured="6"><article class="l-card"><div class="l-top"><span class="badge green">فروش</span><span class="badge">آپارتمان</span><span class="badge" style="margin-inline-start:auto">کد S-A2</span></div><h3>فروش آپارتمان ۲ خوابه ۱۲۵ تا ۱۴۵ متر</h3><div class="l-price">قیمت: برای اطلاع تماس بگیرید</div><p class="l-note">آپارتمان دو خوابه در محدوده منطقه ۱۰؛ چند گزینه با متراژ و طبقه متفاوت.</p><div class="l-actions"><a class="btn btn-green" href="https://wa.me/989999959369?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85%20%28%DA%A9%D8%AF%20S-A2%29%3A%20%D9%81%D8%B1%D9%88%D8%B4%20%D8%A2%D9%BE%D8%A7%D8%B1%D8%AA%D9%85%D8%A7%D9%86%20%DB%B2%20%D8%AE%D9%88%D8%A7%D8%A8%D9%87%20%DB%B1%DB%B2%DB%B5%20%D8%AA%D8%A7%20%DB%B1%DB%B4%DB%B5%20%D9%85%D8%AA%D8%B1%20%D8%AF%D8%B1%20%D9%85%D9%86%D8%B7%D9%82%D9%87%20%DB%B1%DB%B0%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF." target="_blank" rel="noopener noreferrer">قیمت و جزئیات (واتساپ)</a><a class="btn btn-dark" href="tel:+989999959369">تماس</a></div></article><article class="l-card"><div class="l-top"><span class="badge green">فروش</span><span class="badge">آپارتمان</span><span class="badge" style="margin-inline-start:auto">کد S-A3</span></div><h3>فروش آپارتمان ۳ خوابه ۱۳۵ تا ۲۰۰ متر</h3><div class="l-price">قیمت: برای اطلاع تماس بگیرید</div><p class="l-note">آپارتمان سه خوابه برای خانواده؛ از متراژ متوسط تا واحدهای بزرگ‌تر.</p><div class="l-actions"><a class="btn btn-green" href="https://wa.me/989999959369?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85%20%28%DA%A9%D8%AF%20S-A3%29%3A%20%D9%81%D8%B1%D9%88%D8%B4%20%D8%A2%D9%BE%D8%A7%D8%B1%D8%AA%D9%85%D8%A7%D9%86%20%DB%B3%20%D8%AE%D9%88%D8%A7%D8%A8%D9%87%20%DB%B1%DB%B3%DB%B5%20%D8%AA%D8%A7%20%DB%B2%DB%B0%DB%B0%20%D9%85%D8%AA%D8%B1%20%D8%AF%D8%B1%20%D9%85%D9%86%D8%B7%D9%82%D9%87%20%DB%B1%DB%B0%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF." target="_blank" rel="noopener noreferrer">قیمت و جزئیات (واتساپ)</a><a class="btn btn-dark" href="tel:+989999959369">تماس</a></div></article><article class="l-card"><div class="l-top"><span class="badge green">فروش</span><span class="badge">تجاری</span><span class="badge" style="margin-inline-start:auto">کد S-T1</span></div><h3>فروش تجاری ۴۸ تا ۸۰ متر</h3><div class="l-price">قیمت: برای اطلاع تماس بگیرید</div><p class="l-note">مغازه تجاری کوچک؛ مناسب کسب‌وکار محلی و سرمایه‌گذاری با ورودی پایین.</p><div class="l-actions"><a class="btn btn-green" href="https://wa.me/989999959369?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85%20%28%DA%A9%D8%AF%20S-T1%29%3A%20%D9%81%D8%B1%D9%88%D8%B4%20%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C%20%DB%B4%DB%B8%20%D8%AA%D8%A7%20%DB%B8%DB%B0%20%D9%85%D8%AA%D8%B1%20%D8%AF%D8%B1%20%D9%85%D9%86%D8%B7%D9%82%D9%87%20%DB%B1%DB%B0%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF." target="_blank" rel="noopener noreferrer">قیمت و جزئیات (واتساپ)</a><a class="btn btn-dark" href="tel:+989999959369">تماس</a></div></article><article class="l-card"><div class="l-top"><span class="badge green">فروش</span><span class="badge">تجاری</span><span class="badge" style="margin-inline-start:auto">کد S-T3</span></div><h3>فروش تجاری ۱۲۰ تا ۲۰۰ متر</h3><div class="l-price">قیمت: برای اطلاع تماس بگیرید</div><p class="l-note">ملک تجاری بزرگ‌تر؛ مناسب فروشگاه، دفتر یا سرمایه‌گذاری تجاری.</p><div class="l-actions"><a class="btn btn-green" href="https://wa.me/989999959369?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85%20%28%DA%A9%D8%AF%20S-T3%29%3A%20%D9%81%D8%B1%D9%88%D8%B4%20%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C%20%DB%B1%DB%B2%DB%B0%20%D8%AA%D8%A7%20%DB%B2%DB%B0%DB%B0%20%D9%85%D8%AA%D8%B1%20%D8%AF%D8%B1%20%D9%85%D9%86%D8%B7%D9%82%D9%87%20%DB%B1%DB%B0%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF." target="_blank" rel="noopener noreferrer">قیمت و جزئیات (واتساپ)</a><a class="btn btn-dark" href="tel:+989999959369">تماس</a></div></article><article class="l-card"><div class="l-top"><span class="badge green">فروش</span><span class="badge">زمین</span><span class="badge" style="margin-inline-start:auto">کد S-L2</span></div><h3>فروش زمین ۴۰۰ تا ۵۵۰ متر</h3><div class="l-price">قیمت: برای اطلاع تماس بگیرید</div><p class="l-note">زمین مسکونی ۴۰۰ تا ۵۵۰ متری؛ چند قطعه با موقعیت متفاوت.</p><div class="l-actions"><a class="btn btn-green" href="https://wa.me/989999959369?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85%20%28%DA%A9%D8%AF%20S-L2%29%3A%20%D9%81%D8%B1%D9%88%D8%B4%20%D8%B2%D9%85%DB%8C%D9%86%20%DB%B4%DB%B0%DB%B0%20%D8%AA%D8%A7%20%DB%B5%DB%B5%DB%B0%20%D9%85%D8%AA%D8%B1%20%D8%AF%D8%B1%20%D9%85%D9%86%D8%B7%D9%82%D9%87%20%DB%B1%DB%B0%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF." target="_blank" rel="noopener noreferrer">قیمت و جزئیات (واتساپ)</a><a class="btn btn-dark" href="tel:+989999959369">تماس</a></div></article><article class="l-card"><div class="l-top"><span class="badge amber">اجاره</span><span class="badge">آپارتمان</span><span class="badge" style="margin-inline-start:auto">کد R-A3</span></div><h3>اجاره آپارتمان ۳ خوابه</h3><div class="l-price">قیمت: برای اطلاع تماس بگیرید</div><p class="l-note">آپارتمان سه خوابه برای رهن و اجاره؛ مناسب خانواده.</p><div class="l-actions"><a class="btn btn-green" href="https://wa.me/989999959369?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A7%DB%8C%D9%86%20%D9%81%D8%A7%DB%8C%D9%84%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85%20%28%DA%A9%D8%AF%20R-A3%29%3A%20%D8%A7%D8%AC%D8%A7%D8%B1%D9%87%20%D8%A2%D9%BE%D8%A7%D8%B1%D8%AA%D9%85%D8%A7%D9%86%20%DB%B3%20%D8%AE%D9%88%D8%A7%D8%A8%D9%87%20%D8%AF%D8%B1%20%D9%85%D9%86%D8%B7%D9%82%D9%87%20%DB%B1%DB%B0%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D9%88%20%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF." target="_blank" rel="noopener noreferrer">قیمت و جزئیات (واتساپ)</a><a class="btn btn-dark" href="tel:+989999959369">تماس</a></div></article></div><p style="margin-top:18px"><a class="btn btn-dark" href="/listings/" data-track-event="listings_click" data-track-label="home_all_listings">مشاهده همه فایل‌ها (فیلتر و علاقه‌مندی)</a> <a class="btn btn-outline" href="/maps/" data-track-event="maps_click" data-track-label="home_maps">نقشه شیراز و محله‌ها</a></p></div></section>
 
-  <style>.cg-wrap{max-width:860px;margin:32px auto;padding:0 16px;line-height:2}.cg{border-top:1px solid #cbd5e1;padding-top:12px}.cg h2{font-size:1.15rem}.cg-wrap a{color:#1d4ed8}#calc-desc{margin:8px 0 0;font-size:.92rem}</style>
-  <div class="cg-wrap" id="guide">
-    <h2>راهنمای استفاده از ماشین‌حساب آنلاین املاک</h2>
-    <p>این مجموعه هفت ماشین‌حساب برای خریدار، فروشنده، سازنده، مالک و مستأجر است؛ همه نرخ‌ها و تعرفه‌ها باید با ضوابط روز کنترل شوند.</p>
-    <section id="c-commission" class="cg"><h2>محاسبه کمیسیون خرید و فروش ملک</h2><p>حق‌الزحمه مشاور و مالیات را از مبلغ مبنا و درصد واردشده محاسبه می‌کند.</p></section>
-    <section id="c-builder" class="cg"><h2>ماشین‌حساب ساخت و ساز و سود سازنده</h2><p>زیربنای کل را خودکار حساب می‌کند، کاربری تجاری–مسکونی را تفکیک می‌کند، کنتورها و خلافی را لحاظ می‌کند و سرپله و پیش‌آمدگی به گذر را نمایش می‌دهد.</p></section>
-    <section id="c-seller" class="cg"><h2>محاسبه خالص دریافتی فروشنده</h2><p>پس از کسر وام، مالیات، عوارض، کمیسیون و نگهداری تعهدات، خالص نقدی را نشان می‌دهد.</p></section>
-    <section id="c-rawflip" class="cg"><h2>خرید واحد خام، تکمیل و فروش</h2><p>سود خالص و بازده نسبی خرید واحد خام و فروش پس از تکمیل را محاسبه می‌کند.</p></section>
-    <section id="c-installment" class="cg"><h2>زمان‌بندی اقساط و تعهدات قرارداد</h2><p>مبلغ هر مرحله پرداخت را از قرارداد تا تحویل و قسط نهایی تقسیم می‌کند.</p></section>
-    <section id="c-rent" class="cg"><h2>تبدیل رهن به اجاره و برعکس</h2><p>ودیعه و اجاره ماهانه را با نرخ توافقی تبدیل می‌کند.</p></section>
-    <section id="c-rentcom" class="cg"><h2>کمیسیون رهن و اجاره</h2><p>کمیسیون هر طرف و مالیات آن را برای قراردادهای اجاره و تمدید محاسبه می‌کند.</p></section>
-  </div>
-
-  <div class="no-print">
-    <footer class="site-footer">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="/">خانه</a><span>/</span><span>ماشین‌حساب آنلاین املاک</span></nav>
-        <div class="footer-grid">
-          <div>
-            <strong>املاک پالادیوم | PALLADIUM REAL ESTATE</strong>
-            <p>مشاوره تخصصی خرید و فروش آپارتمان، املاک تجاری و زمین در شیراز؛ با تمرکز محوری بر منطقه ۱۰ شهرداری شیراز و مناطق منتخب شهر.</p>
-            <p>نام رسمی مندرج در مجوز: <strong>املاک پالادیم</strong></p>
+  <section class="section section-white" aria-labelledby="region-overview-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">تمرکز جغرافیایی و سئوی منطقه‌ای</div>
+        <h2 id="region-overview-heading">بازار اصلی: منطقه ۱۰ شهرداری شیراز و محدوده‌های منتخب</h2>
+        <p>شناخت دقیق بافت شهری، دسترسی‌ها، ضوابط ساخت و قیمت‌های واقعی معاملات در شمال‌غرب و منطقه ۱۰ شیراز، در کنار پوشش مناطق توسعه‌ای منتخب.</p>
+      </div>
+      <div class="split">
+        <div class="surface-panel">
+          <h3 id="h-fdedc7">محدوده‌های محوری در منطقه ۱۰ شیراز</h3>
+          <p class="muted">استقرار فیزیکی دفتر در شهرک شهید بهشتی (خیابان شهید خسرو آزادی) امکان ارزیابی میدانی سریع و دقیق فایل‌ها را در سراسر منطقه ۱۰ فراهم کرده است:</p>
+          <div class="area-chips">
+            <span class="area-chip highlight">شهرک شهید بهشتی</span>
+            <span class="area-chip highlight">بزرگراه آیت‌الله رئیسی</span>
+            <span class="area-chip">برنامه و بودجه</span>
+            <span class="area-chip">استانداری</span>
+            <span class="area-chip">شیمی‌گیاه</span>
+            <span class="area-chip">آفرینش</span>
+            <span class="area-chip">کوی بهاران</span>
+            <span class="area-chip">گلدشت حافظ</span>
+            <span class="area-chip">بزن</span>
+            <span class="area-chip">استقلال</span>
+            <span class="area-chip">آرین</span>
+            <span class="area-chip">نفت ۲</span>
+            <span class="area-chip">دادگستری</span>
+            <span class="area-chip">گلستان و گلستان شمالی</span>
           </div>
+          <a class="card-link" href="/region-10/">مشاهده راهنمای کامل منطقه ۱۰ شیراز ←</a>
+          <a class="card-link" href="/maps/">نقشه شیراز و منطقه ۱۰ با شهرک‌ها ←</a>
+          <a class="card-link" href="/contact/#gallery">مشاهده تصاویر تابلو و فضای داخلی دفتر ←</a>
+        </div>
+        <div class="dark-panel">
           <div>
-            <strong>صفحات و راهنماها</strong>
-            <p><a href="/">صفحه اصلی</a></p>
-            <p><a href="/region-10/">محدوده فعالیت منطقه ۱۰ شیراز</a></p>
-            <p><a href="/maps/">نقشه شیراز و منطقه ۱۰</a></p>
-            <p><a href="/services/">خدمات معاملاتی و مشاوره</a></p>
-            <p><a href="/guides/">راهنماهای ملکی</a></p>
-            <p><a href="/inquiries/">استعلام‌های رسمی ملک</a></p>
-            <p><a href="/site-index/">فهرست کامل مطالب سایت</a></p>
+            <h3 id="h-8ee353">محدوده‌های توسعه‌ای و مناطق منتخب شیراز</h3>
+            <p>علاوه بر منطقه ۱۰، بر اساس فایل‌های کارشناسی‌شده و ظرفیت اجرایی دفتر، خدمات خرید و فروش در <strong>گویم، معالی‌آباد، قصرالدشت، تاچارا، مدرس، امیرکبیر</strong> و سایر نقاط منتخب شیراز نیز ارائه می‌شود.</p>
           </div>
-          <div>
-            <strong>فایل‌ها و ابزارها</strong>
-            <p><a href="/listings/?deal=فروش">فایل‌های فروش</a></p>
-            <p><a href="/listings/?deal=اجاره">فایل‌های رهن و اجاره</a></p>
-            <p><a href="/request/">ثبت درخواست خرید، فروش، اجاره</a></p>
-            <p><a href="/valuation/">برآورد ارزش ملک</a></p>
-            <p><a href="/calculators/">ماشین‌حساب‌ها</a></p>
-            <p><a href="/contact/">نشانی دفتر، ساعت کاری و نقشه‌ها</a></p>
-            <p><a href="#" data-search-open="">جستجو در سایت</a></p>
-          </div>
-          <div>
-            <strong>ارتباط مستقیم و آگهی‌ها</strong>
-            <p>خط اول: <a href="tel:+989999959369" data-track-event="phone_click" data-track-label="footer_call_1">09999959369</a> (<a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_1">واتساپ</a>)</p>
-            <p>خط دوم: <a href="tel:+989999959370" data-track-event="phone_click" data-track-label="footer_call_2">09999959370</a> (<a href="https://wa.me/989999959370" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_2">واتساپ</a>)</p>
-            <p><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="divar_click" data-track-label="footer_divar">مشاهده آگهی‌ها در دیوار</a></p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="/contact/">نشانی، ساعت کاری و نقشه‌ها</a>
           </div>
         </div>
-        <div class="footer-bottom">
-          <span>شیراز، بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف • کد پستی: ۷۱۸۸۳۴۳۷۲۵</span>
-          <span>© <span id="legacy-year">2026</span> املاک پالادیوم. تمامی حقوق محفوظ است.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-overview-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">حوزه تخصصی فعالیت</div>
+        <h2 id="services-overview-heading">خدمات معاملاتی و مشاوره ملکی املاک پالادیوم</h2>
+        <p>تمرکز اصلی دفتر بر معاملات خرید و فروش و بررسی دقیق مدارک است؛ خدمات رهن و اجاره نیز به‌عنوان فعالیت فرعی انجام می‌شود.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3 id="h-a83906">خرید و فروش آپارتمان مسکونی</h3>
+          <p>معرفی واحدهای متناسب با بودجه و هدف خریدار، ارزیابی وضعیت ساخت، مشاعات، پارکینگ و انباری و همراهی در مذاکره تا انتقال.</p>
+          <a class="card-link" href="/services/#apartments">جزئیات معاملات آپارتمان ←</a>
+        </article>
+        <article class="card">
+          <h3 id="h-b1b8e5">خرید و فروش املاک تجاری</h3>
+          <p>بررسی کاربری، پاخور، موقعیت دسترسی و تطابق وضعیت ثبتی و شهرداری مغازه‌ها و واحدهای تجاری در محدوده فعالیت دفتر.</p>
+          <a class="card-link" href="/services/#commercial">جزئیات املاک تجاری ←</a>
+        </article>
+        <article class="card">
+          <h3 id="h-997fa8">خرید و فروش زمین</h3>
+          <p>بررسی اسناد مالکیتی، کاربری، ضوابط ساخت‌وساز و موقعیت زمین‌های مسکونی و مستعد سرمایه‌گذاری در منطقه ۱۰ و اطراف.</p>
+          <a class="card-link" href="/services/#land">جزئیات معاملات زمین ←</a>
+        </article>
+      </div>
+      <div style="margin-top: 20px;">
+        <a class="btn btn-dark" href="/services/">مشاهده صفحه کامل خدمات و چک‌لیست بررسی مدارک</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">استاندارد کاری دفتر</div>
+        <h2 id="process-heading">شفافیت حقوقی و گزینش هدفمند پیش از هرگونه تعهد</h2>
+        <p>پرهیز از اتلاف وقت با فایل‌های نامرتبط و تمرکز بر راستی‌آزمایی اسناد و شرایط ملک پیش از ورود به مراحل پرداخت وجه.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3 id="h-d70863">۱. تعریف دقیق نیاز و بودجه</h3>
+          <p>مشخص کردن نوع ملک، محدوده مطلوب در منطقه ۱۰ یا مناطق منتخب، بودجه واقعی و زمان‌بندی انجام معامله.</p>
+        </article>
+        <article class="card">
+          <h3 id="h-ff2161">۲. غربالگری فایل و بررسی اولیه مدارک</h3>
+          <p>بررسی اصالت مدارک مالکیتی، وضعیت پایان کار یا عدم خلاف، استعلام‌های لازم و تطابق مشخصات ملک با اسناد.</p>
+        </article>
+        <article class="card">
+          <h3 id="h-ec82c1">۳. بازدید هدفمند و تنظیم قرارداد</h3>
+          <p>هماهنگی بازدید حضوری در ساعات کاری دفتر (۰۹:۳۰ تا ۱۳ و ۱۶ تا ۲۱) و همراهی شفاف تا مرحله نهایی انتقال.</p>
+        </article>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><strong>منطقه ۱۰ شیراز</strong><span>اولویت محوری و استقرار دفتر</span></div>
+        <div class="stat"><strong>خرید و فروش</strong><span>تمرکز اصلی (رهن و اجاره فرعی)</span></div>
+        <div class="stat"><strong>۲ خط فعال</strong><span>تماس و واتساپ مستقیم</span></div>
+      </div>
+    </div>
+  </section><section class="section section-white" aria-labelledby="hooks-heading"><div class="container"><div class="section-head"><div class="kicker">از اولین پیام تا قرارداد</div><h2 id="hooks-heading">چهار راه ساده برای شروع</h2></div><div class="hook-grid"><article class="card"><h3>برآورد ارزش ملک</h3><p>مشخصات ملک را بفرستید و محدوده قیمتی منطقی را پیش از فروش یا خرید بدانید.</p><a class="card-link" href="/valuation/" data-track-event="valuation_click" data-track-label="home_hook">درخواست برآورد ←</a></article><article class="card"><h3>ثبت درخواست خرید یا اجاره</h3><p>نیازتان را بنویسید تا فایل‌های مرتبط، با مدارک بررسی‌شده، برایتان فرستاده شود.</p><a class="card-link" href="/request/" data-track-event="request_click" data-track-label="home_hook">ثبت درخواست ←</a></article><article class="card"><h3>رزرو بازدید</h3><p>روی هر فایل «رزرو بازدید» را بزنید؛ زمان مناسب را انتخاب کنید و پیام آماده در واتساپ ارسال می‌شود.</p><a class="card-link" href="/listings/" data-track-event="listings_click" data-track-label="home_hook_visit">دیدن فایل‌ها ←</a></article><article class="card"><h3>اطلاع از فایل‌های جدید</h3><p>در کانال تلگرام، ایتا و بله، فایل‌های تازه را زودتر ببینید.</p><a class="card-link" href="https://t.me/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="home_hook_channel">عضویت در کانال ←</a></article></div></div></section><section class="section" aria-labelledby="faq-heading"><div class="container"><div class="section-head"><div class="kicker">پرسش‌های پرتکرار</div><h2 id="faq-heading">پاسخ کوتاه به پرسش‌های رایج</h2></div><div class="faq" style="max-width:820px"><details class="acc" data-acc="املاک پالادیوم بیشتر در کدام محدوده فعالیت می‌کند؟" data-cat="home-faq"><summary>املاک پالادیوم بیشتر در کدام محدوده فعالیت می‌کند؟</summary><div class="acc-body"><p>تمرکز اصلی دفتر منطقه ۱۰ شهرداری شیراز است: شهرک شهید بهشتی، خیابان شهید خسرو آزادی، بزرگراه آیت‌الله رئیسی، گلدشت حافظ، گلستان، آرین، استقلال و محله‌های هم‌جوار. در صورت وجود فایل کارشناسی‌شده، مناطق منتخب دیگر شیراز هم پیگیری می‌شود.</p></div></details><details class="acc" data-acc="قیمت فایل‌ها چرا روی سایت نیست؟" data-cat="home-faq"><summary>قیمت فایل‌ها چرا روی سایت نیست؟</summary><div class="acc-body"><p>قیمت ملک سریع تغییر می‌کند. برای اینکه عدد قدیمی گمراه‌کننده نباشد، قیمت و جزئیات روز هر فایل هنگام تماس یا پیام اعلام می‌شود.</p></div></details><details class="acc" data-acc="پیش از خرید چه مدارکی باید بررسی شود؟" data-cat="home-faq"><summary>پیش از خرید چه مدارکی باید بررسی شود؟</summary><div class="acc-body"><p>هویت و مالکیت فروشنده، نوع سند، پایان کار یا عدم خلاف، بدهی‌ها و تعهدات و شرایط تحویل. فهرست کامل در راهنمای «چک‌لیست استعلام سند» و صفحه «استعلام‌های رسمی» آمده است.</p></div></details><details class="acc" data-acc="برای فروش ملک چه کار کنم؟" data-cat="home-faq"><summary>برای فروش ملک چه کار کنم؟</summary><div class="acc-body"><p>مشخصات ملک را از صفحه «برآورد ارزش ملک» یا «ثبت درخواست» بفرستید. مشاور بازار محدوده را بررسی می‌کند و قیمت و روش فروش را پیشنهاد می‌دهد.</p></div></details><details class="acc" data-acc="از شهر یا استان دیگر هم می‌توانم خرید کنم؟" data-cat="home-faq"><summary>از شهر یا استان دیگر هم می‌توانم خرید کنم؟</summary><div class="acc-body"><p>بله. بازدید تصویری، بررسی مدارک و هماهنگی از راه دور انجام می‌شود. توصیه‌ها در راهنمای سرمایه‌گذاری برای متقاضیان برون‌شهری آمده است.</p></div></details><details class="acc" data-acc="ساعت کاری دفتر چیست؟" data-cat="home-faq"><summary>ساعت کاری دفتر چیست؟</summary><div class="acc-body"><p>شنبه تا پنجشنبه، ۹:۳۰ تا ۱۳ و ۱۶ تا ۲۱. در واتساپ هر زمان می‌توانید پیام بگذارید.</p></div></details></div></div></section>
+
+<section class="section" aria-labelledby="channels-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">شبکه ارتباطی و دایرکتوری‌ها</div>
+      <h2 id="channels-heading">کانال‌های رسمی، پیام‌رسان‌ها و پورتال‌های ثبت‌شده</h2>
+      <p>برای پیگیری فایل‌های روز، مسیریابی دقیق دفتر و ارتباط مستقیم در پیام‌رسان‌های داخلی و بین‌المللی از پیوندهای رسمی زیر استفاده کنید.</p>
+    </div>
+    <div class="channels-grid">
+      <a class="channel-link" href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="divar"><img class="ic" src="/assets/social/divar.webp" width="28" height="28" alt="لوگوی دیوار" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">دیوار (پنل رسمی آگهی‌ها) <span>Divar</span></a>
+      <a class="channel-link" href="https://www.instagram.com/amlakpalladium_ir/" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="instagram"><img class="ic" src="/assets/social/instagram.webp" width="28" height="28" alt="لوگوی اینستاگرام" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">اینستاگرام <span>Instagram</span></a>
+      <a class="channel-link" href="https://t.me/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="telegram_channel"><img class="ic" src="/assets/social/telegram.webp" width="28" height="28" alt="لوگوی تلگرام" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">کانال تلگرام <span>Telegram</span></a>
+      <a class="channel-link" href="https://t.me/amlakpalladium" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="telegram_group"><img class="ic" src="/assets/social/telegram.webp" width="28" height="28" alt="لوگوی تلگرام" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">گروه تلگرام <span>Group</span></a>
+      <a class="channel-link" href="https://ble.ir/amlakpalladium" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="bale"><img class="ic" src="/assets/social/bale.webp" width="28" height="28" alt="لوگوی بله" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">پیام‌رسان بله (تأییدشده) <span>Bale</span></a>
+      <a class="channel-link" href="https://eitaa.com/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="eitaa"><img class="ic" src="/assets/social/eitaa.webp" width="28" height="28" alt="لوگوی ایتا" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">پیام‌رسان ایتا <span>Eitaa</span></a>
+      <a class="channel-link" href="https://rubika.ir/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="rubika"><img class="ic" src="/assets/social/rubika.webp" width="28" height="28" alt="لوگوی روبیکا" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">پیام‌رسان روبیکا <span>Rubika</span></a>
+      <a class="channel-link" href="https://splus.ir/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="soroush_plus"><img class="ic" src="/assets/social/soroush_plus.webp" width="28" height="28" alt="لوگوی سروش‌پلاس" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">سروش‌پلاس <span>Soroush+</span></a>
+      <a class="channel-link" href="https://igap.net/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="igap"><img class="ic" src="/assets/social/igap.webp" width="28" height="28" alt="لوگوی آی‌گپ" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">آی‌گپ <span>iGap</span></a>
+      <a class="channel-link" href="https://www.linkedin.com/company/amlakpalladium" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="linkedin"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0a66c2"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">in</text></svg>لینکدین <span>LinkedIn</span></a>
+      <a class="channel-link" href="https://www.facebook.com/amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="facebook"><img class="ic" src="/assets/social/facebook.webp" width="28" height="28" alt="لوگوی فیسبوک" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">فیسبوک <span>Facebook</span></a>
+      <a class="channel-link" href="https://www.threads.net/@amlakpalladium_ir" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="threads"><img class="ic" src="/assets/social/threads.webp" width="28" height="28" alt="لوگوی تردز" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">تردز <span>Threads</span></a>
+      <a class="channel-link" href="https://maps.app.goo.gl/tf2D1c64py96We126" target="_blank" rel="noopener noreferrer" data-track-event="map_click" data-track-label="google_maps"><img class="ic" src="/assets/social/google_maps.webp" width="28" height="28" alt="لوگوی گوگل‌مپ" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">گوگل‌مپ <span>Google Maps</span></a>
+      <a class="channel-link" href="https://neshan.org/maps/places/3995bb5ef170cc02e0708ab1fdfa1d67#c29.717-52.432-15z-0p" target="_blank" rel="noopener noreferrer" data-track-event="map_click" data-track-label="neshan"><img class="ic" src="/assets/social/neshan.webp" width="28" height="28" alt="لوگوی نشان" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">مسیریاب نشان (تأییدشده) <span>Neshan</span></a>
+      <a class="channel-link" href="https://balad.ir/p/%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85-shiraz_estate-agency-POvU0VXIUqjbKO" target="_blank" rel="noopener noreferrer" data-track-event="map_click" data-track-label="balad"><img class="ic" src="/assets/social/balad.webp" width="28" height="28" alt="لوگوی بلد" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain">نقشه بلد <span>Balad</span></a>
+      <a class="channel-link" href="https://behtarino.com/p/rtqrrgwphi~%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="behtarino"><img class="ic" src="/assets/social/behtarino.webp" width="28" height="28" alt="لوگوی بهترینو" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">بهترینو <span>Behtarino</span></a>
+      <a class="channel-link" href="https://avval.ir/profile/gehgd/%D8%A2%DA%98%D8%A7%D9%86%D8%B3-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="ketab_avval"><img class="ic" src="/assets/social/ketab_avval.webp" width="28" height="28" alt="لوگوی کتاب اول" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">کتاب اول <span>Avval</span></a>
+      <a class="channel-link" href="https://bilbooard.ir/shiraz/b/palladium-real-estate" target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="bilbooard"><img class="ic" src="/assets/social/bilbooard.webp" width="28" height="28" alt="لوگوی بیلبورد" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain">بیلبورد شیراز <span>Bilbooard</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="legal-heading">
+  <div class="container">
+    <div class="notice">
+      <h3 id="legal-heading">اطلاعیه حریم خصوصی و حدود مسئولیت</h3>
+      <p>
+        این وب‌سایت جهت معرفی خدمات <strong>املاک پالادیوم</strong> (دارای مجوز رسمی تحت عنوان «املاک پالادیم»)، ارائه راه‌های ارتباطی مستقیم و راهنمای عمومی معاملات ملکی در منطقه ۱۰ شهرداری شیراز طراحی شده است و در نسخه فعلی فرم ثبت اطلاعات حساس یا جمع‌آوری اجباری داده‌های شخصی بازدیدکنندگان ندارد. کلیک بر روی دکمه‌های تماس، واتساپ، نقشه‌ها یا پیام‌رسان‌ها کاربر را به ابزار ارتباطی یا مسیریابی انتخابی منتقل می‌کند. مطالب راهنمای سایت جنبه اطلاع‌رسانی عمومی دارد و جایگزین استعلام رسمی ثبتی، شهرداری و بررسی حقوقی اختصاصی هر معامله نیست.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section class="section" style="padding-top:0"><div class="container"><form class="form-card" id="callback" data-wa-form="" data-wa-title="درخواست تماس سریع از صفحه اصلی" novalidate method="dialog"><h2 style="font-size:1.15rem">شماره‌تان را بگذارید، مشاور تماس می‌گیرد</h2><div class="form-grid"><label>نام<input name="name" data-key="نام" placeholder="نام" autocomplete="name"></label><label>شماره موبایل<input name="phone" data-key="شماره موبایل" placeholder="09123456789" inputmode="tel" autocomplete="tel"></label><label class="full">موضوع<select name="kind" data-key="موضوع"><option>خرید ملک</option><option>فروش ملک</option><option>رهن و اجاره</option><option>برآورد ارزش</option><option>مشاوره سند و قرارداد</option></select></label></div><div class="form-actions"><button class="btn btn-green" type="submit" data-mode="callback">با من تماس بگیرید</button><a class="btn btn-outline" href="/request/">فرم کامل درخواست</a></div><p class="form-status" aria-live="polite"></p></form></div></section><section class="section" style="padding-top:0"><div class="container"><div class="hook-band soft"><div><h2>از همکاری با دفتر راضی بودید؟</h2><p>نظر شما به بقیه کمک می‌کند. در گوگل‌مپ یا بلد نظر بنویسید.</p></div><div class="hero-actions"><a class="btn btn-light" href="https://maps.app.goo.gl/tf2D1c64py96We126" target="_blank" rel="noopener noreferrer" data-track-event="review_click" data-track-label="home_google">نظر در گوگل‌مپ</a><a class="btn btn-outline-light" href="https://balad.ir/p/%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D9%BE%D8%A7%D9%84%D8%A7%D8%AF%DB%8C%D9%88%D9%85-shiraz_estate-agency-POvU0VXIUqjbKO" target="_blank" rel="noopener noreferrer" data-track-event="review_click" data-track-label="home_balad">نظر در بلد</a></div></div></div></section><section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="h-9437cf">برای خرید، فروش یا مشاوره ملکی در منطقه ۱۰ شیراز آماده گفتگو هستیم</h2>
+          <p>از طریق تماس مستقیم یا پیام در واتساپ روی دو خط فعال دفتر با ما در ارتباط باشید.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="tel:+989999959369" data-track-event="phone_click" data-track-label="cta_call_1">09999959369</a>
+          <a class="btn btn-outline-light" href="tel:+989999959370" data-track-event="phone_click" data-track-label="cta_call_2">09999959370</a>
+          <a class="btn btn-green" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="cta_wa_1">پیام واتساپ</a>
         </div>
       </div>
-    </footer>
-    <div class="mobile-cta" aria-label="ارتباط سریع موبایل">
-      <a class="call" href="tel:+989999959369" data-track-event="phone_click" data-track-label="mobile_call">تماس</a>
-      <a class="wa" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="mobile_whatsapp">واتساپ</a>
-      <a class="req-cta" href="/request/" data-track-event="request_click" data-track-label="mobile_request">ثبت درخواست</a>
     </div>
-    <script src="/analytics.js?v=20261226" defer></script>
-    <script src="/app.js?v=20261226" defer></script>
-  </div>
-
-  <div id="mobile-sticky-summary" class="mobile-sticky-summary no-print" hidden></div>
-  <div id="cf-drawer" class="cf-drawer no-print" hidden>
-    <div class="cf-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>جدول جریان نقدی ماهانه پروژه</strong>
-        <button type="button" class="btn btn-outline" id="close-cf-btn">بستن</button>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong>املاک پالادیوم | PALLADIUM REAL ESTATE</strong>
+        <p>مشاوره تخصصی خرید و فروش آپارتمان، املاک تجاری و زمین در شیراز؛ با تمرکز محوری بر منطقه ۱۰ شهرداری شیراز و مناطق منتخب شهر.</p>
+        <p>نام رسمی مندرج در مجوز: <strong>املاک پالادیم</strong></p>
       </div>
-      <table class="cf-table">
-        <thead><tr><th>ماه</th><th>ورودی</th><th>خروجی</th><th>مانده تجمعی</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div>
+        <strong>صفحات و راهنماها</strong>
+        <p><a href="/">صفحه اصلی</a></p>
+        <p><a href="/region-10/">محدوده فعالیت منطقه ۱۰ شیراز</a></p>
+        <p><a href="/maps/">نقشه شیراز و منطقه ۱۰</a></p>
+        <p><a href="/services/">خدمات معاملاتی و مشاوره</a></p>
+        <p><a href="/guides/">راهنماهای ملکی</a></p>
+        <p><a href="/inquiries/">استعلام‌های رسمی ملک</a></p>
+        <p><a href="/site-index/">فهرست کامل مطالب سایت</a></p>
+      </div>
+      <div>
+        <strong>فایل‌ها و ابزارها</strong>
+        <p><a href="/listings/?deal=فروش">فایل‌های فروش</a></p>
+        <p><a href="/listings/?deal=اجاره">فایل‌های رهن و اجاره</a></p>
+        <p><a href="/request/">ثبت درخواست خرید، فروش، اجاره</a></p>
+        <p><a href="/valuation/">برآورد ارزش ملک</a></p>
+        <p><a href="/calculators/">ماشین‌حساب‌ها</a></p>
+        <p><a href="/contact/">نشانی دفتر، ساعت کاری و نقشه‌ها</a></p>
+        <p><a href="#" data-search-open="">جستجو در سایت</a></p>
+      </div>
+      <div>
+        <strong>ارتباط مستقیم و آگهی‌ها</strong>
+        <p>خط اول: <a href="tel:+989999959369" data-track-event="phone_click" data-track-label="footer_call_1">09999959369</a> (<a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_1">واتساپ</a>)</p>
+        <p>خط دوم: <a href="tel:+989999959370" data-track-event="phone_click" data-track-label="footer_call_2">09999959370</a> (<a href="https://wa.me/989999959370" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="footer_wa_2">واتساپ</a>)</p>
+        <p><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer" data-track-event="divar_click" data-track-label="footer_divar">مشاهده آگهی‌ها در دیوار</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>شیراز، بزرگراه آیت‌الله رئیسی، خیابان شهید خسرو آزادی، ساختمان هوم مهر ۲، طبقه همکف • کد پستی: ۷۱۸۸۳۴۳۷۲۵</span>
+      <span>© <span id="year">2026</span> املاک پالادیوم. تمامی حقوق محفوظ است.</span>
     </div>
   </div>
-
-  <script src="/listings/data.js?v=20261226"></script>
+<div class="container"><div class="social-row" aria-label="شبکه‌های اجتماعی املاک پالادیوم"><a href="https://www.instagram.com/amlakpalladium_ir/" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_instagram"><img class="ic" src="/assets/social/instagram.webp" width="28" height="28" alt="لوگوی اینستاگرام" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain"><span>اینستاگرام</span></a><a href="https://t.me/amlakpalladium_ir" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_telegram"><img class="ic" src="/assets/social/telegram.webp" width="28" height="28" alt="لوگوی تلگرام" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>تلگرام</span></a><a href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_whatsapp"><img class="ic" src="/assets/social/whatsapp.webp" width="28" height="28" alt="لوگوی واتساپ" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>واتساپ</span></a><a href="https://ble.ir/amlakpalladium" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_bale"><img class="ic" src="/assets/social/bale.webp" width="28" height="28" alt="لوگوی بله" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>بله</span></a><a href="https://eitaa.com/amlakpalladium_ir" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_eitaa"><img class="ic" src="/assets/social/eitaa.webp" width="28" height="28" alt="لوگوی ایتا" loading="lazy" style="border-radius:50%;background:#fff;object-fit:contain"><span>ایتا</span></a><a href="https://divar.ir/pro/LlNQEiuJ" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_divar"><img class="ic" src="/assets/social/divar.webp" width="28" height="28" alt="لوگوی دیوار" loading="lazy" style="border-radius:8px;background:#fff;object-fit:contain"><span>دیوار</span></a><a href="https://www.linkedin.com/company/amlakpalladium" target="_blank" rel="noopener noreferrer me" data-track-event="social_click" data-track-label="footer_linkedin"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0a66c2"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">in</text></svg><span>لینکدین</span></a><a href="tel:+989999959369" data-track-event="social_click" data-track-label="footer_phone"><svg class="ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#0f172a"/><path d="M11 9h3l1.5 4-2 1.3a9 9 0 0 0 4.2 4.2L19 16.5l4 1.5v3c0 1-1 2-2 2C14 23 9 18 9 11c0-1 1-2 2-2z" fill="#fff"/></svg><span>تماس</span></a></div></div>
+</footer>
+<div class="mobile-cta" aria-label="ارتباط سریع موبایل">
+  <a class="call" href="tel:+989999959369" data-track-event="phone_click" data-track-label="mobile_call">تماس</a>
+  <a class="wa" href="https://wa.me/989999959369" target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-label="mobile_whatsapp">واتساپ</a>
+  <a class="req-cta" href="/request/" data-track-event="request_click" data-track-label="mobile_request">ثبت درخواست</a>
+</div>
+<script src="/listings/data.js?v=20261226"></script>
+<script src="/analytics.js?v=20261226" defer></script>
+<script src="/app.js?v=20261226" defer></script>
 </body>
 </html>
