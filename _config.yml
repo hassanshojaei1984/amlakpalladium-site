@@ -1,0 +1,11 @@
+exclude:
+  - zonkan
+  - tools
+  - README.txt
+  - PROJECT_PROGRESS.md
+  - _headers
+  - assets/areas/README.txt
+  - assets/audio/README.txt
+  - assets/listings/README.txt
+  - assets/office/README.txt
+  - assets/social/README.txt
