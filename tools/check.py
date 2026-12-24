@@ -52,10 +52,18 @@ for f in pages:
         x=urlparse(urljoin(B+f,u))
         if x.scheme not in('http','https') or x.netloc!='www.amlakpalladium.ir': continue
         path=unquote(x.path).lstrip('/')
-        if not path or path.endswith('/'): path+='index.html'
-        if not os.path.isfile(path): (W if opt else E).append(f'{f}: missing {u}')
+        if not path or path.endswith('/'):
+            path=path+'index.html'
+        elif os.path.isfile(path+'.html'):
+            path=path+'.html'
+        elif os.path.isfile(path):
+            pass
+        else:
+            (W if opt else E).append(f'{f}: missing {u}')
 for u in re.findall('<loc>(.*?)</loc>',open('sitemap.xml').read()):
-    path=u[len(B):]; path+='index.html' if not path or path.endswith('/') else ''
+    path=u[len(B):]
+    if not path or path.endswith('/'): path+='index.html'
+    elif os.path.isfile(path+'.html'): path=path+'.html'
     if not os.path.isfile(path): E.append(f'sitemap: missing {u}')
 for x in W: print('WARN',x)
 for x in E: print('ERROR',x)

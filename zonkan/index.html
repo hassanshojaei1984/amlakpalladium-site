@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193b35">
+  <link rel="canonical" href="https://www.amlakpalladium.ir/zonkan/">
+  <title>زونکن فایل‌های ملکی | املاک پالادیوم</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/zonkan/zonkan.css">
+</head>
+<body class="zonkan-page">
+  <header class="z-header">
+    <a class="z-brand" href="/" aria-label="بازگشت به املاک پالادیوم">
+      <span class="z-brand-mark" aria-hidden="true">پ</span>
+      <span><strong>املاک پالادیوم</strong><small>زونکن فایل‌های ملکی</small></span>
+    </a>
+    <div class="z-header-actions">
+      <label class="z-active-user">نمایش دسترسی
+        <select id="active-user" aria-label="انتخاب نقش نمایشی"></select>
+      </label>
+      <button class="z-button z-button-primary" id="print-file" type="button">چاپ یک‌برگ A4</button>
+    </div>
+  </header>
+
+  <main class="z-main">
+    <div class="z-title-row">
+      <div>
+        <p class="z-eyebrow">مدیریت داخلی · نسخه آزمایشی</p>
+        <h1>زونکن فایل‌ها</h1>
+      </div>
+      <span id="save-status" class="z-status" role="status" aria-live="polite">ذخیره‌سازی محلی مرورگر</span>
+    </div>
+
+    <aside class="z-security-note" role="alert">
+      <strong>نکته امنیتی:</strong> این نمونه روی GitHub Pages و فقط در مرورگر کار می‌کند. کنترل نقش‌ها و اطلاعات ذخیره‌شده در این نسخه امن نیست؛ اطلاعات واقعی مشتری، مالک یا شماره تماس وارد نکنید. برای استفاده عملی، API احراز هویت‌شده لازم است.
+    </aside>
+
+    <section class="z-panel" aria-labelledby="file-heading">
+      <div class="z-panel-heading">
+        <div><p class="z-eyebrow">ثبت و برآورد</p><h2 id="file-heading">فایل جدید</h2></div>
+        <span class="z-tag">علامت ! در یادداشت حفظ می‌شود</span>
+      </div>
+      <form id="file-form">
+        <div class="z-form-grid">
+          <label>نوع معامله
+            <select name="transaction" id="transaction" required>
+              <option value="sale">فروش</option>
+              <option value="rent">اجاره</option>
+              <option value="partnership">مشارکت در ساخت</option>
+              <option value="presale">پیش‌فروش</option>
+            </select>
+          </label>
+          <label>نوع ملک
+            <select name="propertyType" id="property-type" required></select>
+          </label>
+          <label>عنوان کوتاه فایل
+            <input name="title" maxlength="100" required placeholder="مثلاً آپارتمان دوخوابه">
+          </label>
+          <label>محله / نشانی کلی
+            <input name="location" maxlength="120" placeholder="بدون درج نشانی خصوصی">
+          </label>
+          <label>برآورد کل هزینه ساخت (تومان)
+            <input name="buildTotal" id="build-total" type="number" min="0" step="1000000" inputmode="numeric" placeholder="اختیاری">
+          </label>
+          <fieldset class="z-build-box">
+            <legend>برآورد هزینه تا پایان اسکلت</legend>
+            <div class="z-inline-options">
+              <label class="z-option"><input type="radio" name="buildMode" value="auto" checked> اتوماتیک (۴۰٪)</label>
+              <label class="z-option"><input type="radio" name="buildMode" value="manual"> دستی</label>
+            </div>
+            <label id="manual-build-wrap" class="z-manual-build" hidden>مبلغ دستی (تومان)
+              <input name="manualBuild" id="manual-build" type="number" min="0" step="1000000" inputmode="numeric" disabled>
+            </label>
+            <output id="build-estimate" class="z-estimate" aria-live="polite">برای محاسبه، کل هزینه را وارد کنید.</output>
+          </fieldset>
+          <label>منبع فایل همکار
+            <select name="collaboratorType">
+              <option value="direct">فایل مستقیم</option>
+              <option value="official">دفتر رسمی</option>
+              <option value="mobile">کارشناس سیار غیررسمی</option>
+            </select>
+          </label>
+          <label>نام مستعار همکار
+            <input name="collaborator" maxlength="60" placeholder="فقط داده آزمایشی">
+          </label>
+          <label class="z-contact-field">اطلاعات تماس آزمایشی
+            <input name="contact" maxlength="80" autocomplete="off" placeholder="شماره واقعی وارد نکنید">
+          </label>
+          <label>یادداشت و هشدارهای مهم
+            <textarea name="note" rows="3" maxlength="500" placeholder="متن علامت‌گذاری‌شده با ! در خلاصه و چاپ حفظ خواهد شد."></textarea>
+          </label>
+        </div>
+        <div class="z-form-actions">
+          <button class="z-button z-button-primary" type="submit">ثبت فایل در این مرورگر</button>
+          <button class="z-button z-button-quiet" id="clear-form" type="reset">پاک‌کردن فرم</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="z-panel" aria-labelledby="records-heading">
+      <div class="z-panel-heading">
+        <div><p class="z-eyebrow">زونکن جاری</p><h2 id="records-heading">فایل‌های ثبت‌شده</h2></div>
+        <span id="record-count" class="z-count">۰ فایل</span>
+      </div>
+      <div id="records-list" class="z-records" aria-live="polite"></div>
+    </section>
+
+    <section class="z-panel" aria-labelledby="rbac-heading">
+      <div class="z-panel-heading">
+        <div><p class="z-eyebrow">تنظیمات نمایشی</p><h2 id="rbac-heading">دسترسی گروهی و فردی</h2></div>
+        <span class="z-tag">RBAC نمایشی؛ بدون احراز هویت</span>
+      </div>
+      <div class="z-rbac-grid">
+        <form id="group-form" class="z-subpanel">
+          <h3>مجوز گروه</h3>
+          <label>گروه
+            <select id="group-select" name="groupId"></select>
+          </label>
+          <div class="z-check-list">
+            <label><input type="checkbox" name="canEdit"> ثبت و ویرایش فایل</label>
+            <label><input type="checkbox" name="canSeePrice"> مشاهده برآورد قیمت</label>
+            <label><input type="checkbox" name="canSeeContact"> مشاهده اطلاعات تماس</label>
+          </div>
+          <fieldset class="z-check-list">
+            <legend>پروفایل مخفی‌سازی فیلد</legend>
+            <label><input type="checkbox" name="hidePrice"> مخفی‌کردن قیمت</label>
+            <label><input type="checkbox" name="hideContact"> مخفی‌کردن تماس</label>
+          </fieldset>
+          <button class="z-button z-button-primary" type="submit">ذخیره مجوز گروه</button>
+        </form>
+
+        <form id="member-form" class="z-subpanel">
+          <h3>همکار و استثنای فردی</h3>
+          <label>نام مستعار همکار
+            <input name="memberName" maxlength="60" required placeholder="مثلاً همکار الف">
+          </label>
+          <label>عضویت در گروه
+            <select name="memberGroup" id="member-group"></select>
+          </label>
+          <fieldset class="z-check-list">
+            <legend>استثناهای این همکار</legend>
+            <label><input type="checkbox" name="allowPrice"> اجازه مشاهده قیمت</label>
+            <label><input type="checkbox" name="allowContact"> اجازه مشاهده تماس</label>
+            <label><input type="checkbox" name="allowEdit"> اجازه ثبت و ویرایش</label>
+          </fieldset>
+          <button class="z-button z-button-primary" type="submit">افزودن / به‌روزرسانی همکار</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="z-panel" aria-labelledby="audit-heading">
+      <div class="z-panel-heading">
+        <div><p class="z-eyebrow">ردیابی تغییرات محلی</p><h2 id="audit-heading">گزارش رویدادها</h2></div>
+      </div>
+      <ol id="audit-log" class="z-audit"></ol>
+    </section>
+  </main>
+
+  <section id="print-area" class="z-print-area" aria-label="خلاصه فایل برای چاپ" hidden>
+    <header class="z-print-header">املاک پالادیوم</header>
+    <div id="print-content" class="z-print-content"></div>
+  </section>
+  <script src="/zonkan/zonkan.js"></script>
+</body>
+</html>
