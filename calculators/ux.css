@@ -1,0 +1,9 @@
+.calculator-main input,.calculator-main select,.calculator-main textarea{font-size:max(16px,1em)}
+.calculator-main button,.calculator-main .btn,.calculator-main input:not([type=checkbox]):not([type=radio]),.calculator-main select{min-height:46px}
+.calculator-main input:not([type=checkbox]),.calculator-main select{scroll-margin:120px 0}
+.words{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.stepnav{display:flex;gap:10px;margin:16px 0}.stepnav .btn{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips .btn[aria-pressed=true]{background:var(--navy);color:#fff}
+.tool{max-width:640px;margin:0 auto 20px}.tool .field{margin-bottom:14px}
+.res{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;border-top:1px solid var(--line);padding:10px 0}.res strong{font-size:1.15rem}
+@media(max-width:800px){.calculator-main aside{order:2!important}.toolbar{display:grid;grid-template-columns:1fr 1fr}.calculator-main .fields{grid-template-columns:1fr}}
