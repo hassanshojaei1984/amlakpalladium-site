@@ -27,12 +27,17 @@ class PageParser(HTMLParser):
         self.assets = []
         self.ids = set()
         self.duplicate_ids = set()
+        self.duplicate_attrs = set()
         self.images_without_alt = 0
         self.jsonld = []
         self._jsonld_active = False
         self._jsonld_text = []
 
     def handle_starttag(self, tag, attrs):
+        attr_names = [name for name, _ in attrs]
+        duplicates = {name for name in attr_names if attr_names.count(name) > 1}
+        if duplicates:
+            self.duplicate_attrs.update(duplicates)
         a = dict(attrs)
         if a.get("id"):
             if a["id"] in self.ids:
@@ -167,6 +172,8 @@ def main():
             warnings.append(f"{parser.images_without_alt} image(s) without alt attribute: {file.relative_to(ROOT)}")
         if parser.duplicate_ids:
             warnings.append(f"Duplicate IDs {sorted(parser.duplicate_ids)}: {file.relative_to(ROOT)}")
+        if parser.duplicate_attrs:
+            warnings.append(f"Duplicate HTML attributes {sorted(parser.duplicate_attrs)}: {file.relative_to(ROOT)}")
 
         for raw in parser.jsonld:
             jsonld_blocks += 1
