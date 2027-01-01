@@ -54,12 +54,10 @@ class PageParser(HTMLParser):
             self.h1_count += 1
         elif tag in ("a", "area") and a.get("href"):
             self.links.append((a["href"], a))
-        if tag in ("img", "script", "iframe", "source", "video", "audio", "input"):
-            attr = "src"
-            if tag == "input":
-                attr = "src"
-            if a.get(attr):
-                self.assets.append(a[attr])
+        if tag in ("img", "script", "iframe", "source", "video", "audio", "input") and a.get("src"):
+            self.assets.append(a["src"])
+        if tag == "link" and a.get("href") and set((a.get("rel") or "").lower().split()) & {"stylesheet", "icon", "manifest", "preload"}:
+            self.assets.append(a["href"])
         if tag == "img" and "alt" not in a:
             self.images_without_alt += 1
         if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
