@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="rent-endpoints"><div><small>معادل رهن کامل</small><strong id="full-deposit-value">—</strong><small id="full-deposit-words" class="amount-words"></small></div><div><small>معادل اجاره کامل</small><strong id="full-rent-value">—</strong><small id="full-rent-words" class="amount-words"></small></div></div>
     <label for="deposit-range">تغییر ترکیب توافقی از اجاره کامل تا رهن کامل</label>
     <div class="rent-range-row"><input id="deposit-range" type="range" min="0" max="1000" step="1" value="150" dir="rtl" aria-label="جابجایی ترکیب رهن و اجاره"><strong id="deposit-label">—</strong><small id="deposit-words" class="amount-words"></small></div>
+    <label for="rent-range">تغییر اجاره ماهانه (با رهن هماهنگ است)</label>
+    <div class="rent-range-row"><input id="rent-range" type="range" min="0" max="1" step="any" value="0" dir="rtl" aria-label="تغییر اجاره ماهانه (با رهن هماهنگ است)"><strong id="rent-range-label">—</strong><small id="rent-range-words" class="amount-words"></small></div>
     <div class="rent-manual-grid">
      <div><label for="chosen-deposit">رهن توافق‌شده (تومان، قابل ویرایش)</label><input id="chosen-deposit" inputmode="numeric" type="text" value="150000000"><small class="amount-words" data-words-for="chosen-deposit"></small></div>
      <div><label for="chosen-rent">اجاره توافق‌شده (تومان در ماه، قابل ویرایش)</label><input id="chosen-rent" inputmode="numeric" type="text" value="25000000"><small class="amount-words" data-words-for="chosen-rent"></small></div>
@@ -58,6 +60,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="rent-endpoints"><div><small>معادل رهن کامل دوره آینده</small><strong id="next-full-deposit">—</strong><small id="next-full-deposit-words" class="amount-words"></small></div><div><small>معادل اجاره کامل دوره آینده</small><strong id="next-full-rent">—</strong><small id="next-full-rent-words" class="amount-words"></small></div></div>
     <label for="mix-range">تبدیل ترکیب توافقی دوره آینده از اجاره کامل تا رهن کامل</label>
     <div class="rent-range-row"><input id="mix-range" type="range" min="0" max="1000" step="1" value="500" dir="rtl" aria-label="تبدیل رهن و اجاره دوره آینده"><strong id="mix-label">—</strong><small id="mix-words" class="amount-words"></small></div>
+    <label for="next-rent-range">تغییر اجاره ماهانه دوره آینده (با رهن هماهنگ است)</label>
+    <div class="rent-range-row"><input id="next-rent-range" type="range" min="0" max="1" step="any" value="0" dir="rtl" aria-label="تغییر اجاره ماهانه دوره آینده (با رهن هماهنگ است)"><strong id="next-rent-range-label">—</strong><small id="next-rent-range-words" class="amount-words"></small></div>
     <div class="rent-manual-grid">
      <div><label for="next-deposit">رهن پیشنهادی سال آینده (تومان، قابل ویرایش)</label><input id="next-deposit" inputmode="numeric" type="text" value=""><small class="amount-words" data-words-for="next-deposit"></small></div>
      <div><label for="next-rent">اجاره پیشنهادی سال آینده (تومان در ماه، قابل ویرایش)</label><input id="next-rent" inputmode="numeric" type="text" value=""><small class="amount-words" data-words-for="next-rent"></small></div>
@@ -76,6 +80,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   const setSlider=(el,amount,full)=>{const m=rangeMax(el,full);el.value=String(amount>=full?m:Math.max(0,Math.min(m-1,Math.round(amount/1000000))))};
   const amountRow=(label,value,suffix='تومان')=>`<div class="pp-kpi"><small>${esc(label)}</small><strong>${esc(fmt(value)+' '+suffix)}</strong><small class="amount-words">${esc(words(value)+' '+suffix)}</small></div>`;
   const rentOutput=(rows)=>{document.getElementById('pp-results').innerHTML=rows.map(x=>x.amount?amountRow(x.label,x.value,x.suffix||'تومان'):x.combo?`<div class="pp-kpi"><small>${esc(x.label)}</small><strong>${esc(fmt(x.deposit)+' تومان رهن + '+fmt(x.rent)+' تومان اجاره در ماه')}</strong><small class="amount-words">${esc(words(x.deposit)+' تومان رهن + '+words(x.rent)+' تومان اجاره در ماه')}</small></div>`:`<div class="pp-kpi"><small>${esc(x.label)}</small><strong>${esc(x.value)}</strong></div>`).join('')};
+  const rr=app.querySelector('#rent-range'),nrr=app.querySelector('#next-rent-range');
+  const showRent=(el,value,full)=>{el.max=String(Math.max(1,full));el.value=String(Math.min(full,Math.max(0,value)));app.querySelector(`#${el.id}-label`).textContent=fmt(value)+' تومان اجاره';app.querySelector(`#${el.id}-words`).textContent=words(value)+' تومان در ماه'};
+  let limits;
   let lock=false, editingRent=false, manualFuture=false, percentChanged=true;
   const mixRent=(deposit,anchorD,anchorR,fullD,fullR)=>deposit<=anchorD?(anchorD>0?fullR-(fullR-anchorR)*(deposit/anchorD):fullR):(fullD>anchorD?anchorR*(1-(deposit-anchorD)/(fullD-anchorD)):0);
   const mixDeposit=(wantedRent,anchorD,anchorR,fullD,fullR)=>wantedRent>=anchorR?(fullR>anchorR?anchorD*(fullR-wantedRent)/(fullR-anchorR):anchorD):(anchorR>0?anchorD+(fullD-anchorD)*(1-wantedRent/anchorR):fullD);
@@ -104,6 +111,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    setSlider(mix,proposedD,nextFullD);percentChanged=false;
    app.querySelector('#mix-label').textContent=fmt(proposedD)+' تومان رهن';app.querySelector('#mix-words').textContent=words(proposedD)+' تومان رهن';
    wordsFor('next-deposit',proposedD);wordsFor('next-rent',proposedR,'تومان در ماه');
+   limits={d,r,fullD,fullR,anchorD,anchorR,nextFullD,nextFullR};
+   showRent(rr,selectedR,fullR);showRent(nrr,proposedR,nextFullR);
    rentOutput([
     {label:'رهن کامل معادل فعلی',value:fullD,amount:true},{label:'اجاره کامل معادل فعلی',value:fullR,amount:true,suffix:'تومان در ماه'},
     {label:'ترکیب انتخابی فعلی',combo:true,deposit:selectedD,rent:selectedR},
@@ -118,6 +127,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   chosenD.addEventListener('input',()=>{lock=true;const d=num(dep.value),r=num(rent.value),fullD=dynamicFullDeposit(),fullR=r+(d/1000000)*num(rate.value);put(chosenR,mixRent(Math.min(fullD,Math.max(0,num(chosenD.value))),d,r,fullD,fullR));setSlider(dr,num(chosenD.value),fullD);calculate();lock=false});
   chosenR.addEventListener('input',()=>{editingRent=true;const d=num(dep.value),r=num(rent.value),fullD=dynamicFullDeposit(),fullR=r+(d/1000000)*num(rate.value),wanted=Math.min(fullR,Math.max(0,num(chosenR.value))),implied=mixDeposit(wanted,d,r,fullD,fullR);put(chosenD,implied);setSlider(dr,implied,fullD);calculate();editingRent=false});
   mix.addEventListener('input',()=>{manualFuture=false;calculate()});
+  // اسلایدر اجاره فقط اسلایدر رهن را جابه‌جا می‌کند؛ محاسبه همان محاسبه‌ی قبلی است.
+  const moveByRent=(slider,wanted,anchorD,anchorR,fullD,fullR)=>{setSlider(slider,mixDeposit(wanted,anchorD,anchorR,fullD,fullR),fullD);slider.dispatchEvent(new Event('input'))};
+  rr.addEventListener('input',()=>moveByRent(dr,Number(rr.value),limits.d,limits.r,limits.fullD,limits.fullR));
+  nrr.addEventListener('input',()=>moveByRent(mix,Number(nrr.value),limits.anchorD,limits.anchorR,limits.nextFullD,limits.nextFullR));
   nextD.addEventListener('input',()=>{manualFuture=true;refreshPercentFromFuture();calculate()});
   nextR.addEventListener('input',()=>{manualFuture=true;refreshPercentFromFuture();calculate()});
   increase.addEventListener('input',()=>{manualFuture=false;percentChanged=true;calculate()});
