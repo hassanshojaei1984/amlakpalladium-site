@@ -1,0 +1,214 @@
+{
+  "about": "فهرست صفحات دانشنامه محلی املاک پالادیوم درباره شهر شیراز؛ این فایل فهرست رسمی محلات یا مرزبندی مصوب شهرداری نیست.",
+  "updated": "2027-01-01",
+  "areas": [
+    {
+      "slug": "afarinesh",
+      "title": "راهنمای جامع بلوار آفرینش شیراز؛ شریان مدرن منطقه ۱۰",
+      "url": "/region-10/afarinesh",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "arian",
+      "title": "بررسی خرید ملک و سکونت در شهرک آرین شیراز",
+      "url": "/region-10/arian",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "bahonar",
+      "title": "بررسی شهرک باهنر شیراز؛ موقعیت و دسترسی‌ها",
+      "url": "/region-10/bahonar",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "barf-foroushan",
+      "title": "راهنمای شناخت محدوده برف فروشان شیراز",
+      "url": "/region-10/barf-foroushan",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "barnameh-o-budjeh",
+      "title": "راهنمای جامع شهرک برنامه و بودجه شیراز؛ خرید، فروش، رهن و اجاره در منطقه ۱۰",
+      "url": "/region-10/barnameh-o-budjeh",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "beheshti",
+      "title": "راهنمای جامع خرید، فروش و سرمایه‌گذاری در شهرک شهید بهشتی شیراز",
+      "url": "/region-10/beheshti",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "bezin",
+      "title": "شهرک بزین و خیابان علوی شیراز؛ راهنمای جامع خرید، فروش، رهن و اجاره",
+      "url": "/region-10/bezin",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "dadgostari-phase-1",
+      "title": "راهنمای خرید ملک و سکونت در شهرک دادگستری فاز ۱ شیراز",
+      "url": "/region-10/dadgostari-phase-1",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "dadgostari-phase-2",
+      "title": "سرمایه‌گذاری در شهرک دادگستری فاز ۲ شیراز (اراضی تعاونی)",
+      "url": "/region-10/dadgostari-phase-2",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "doukuhak",
+      "title": "معرفی شهرک دوکوهک شیراز؛ بافت و نکات خرید",
+      "url": "/region-10/doukuhak",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "esteghlal",
+      "title": "راهنمای خرید ملک در شهرک استقلال شیراز",
+      "url": "/region-10/esteghlal",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "ghasr-ghamsheh",
+      "title": "معرفی شهرک قصر قمشه شیراز؛ بافت و بازار ملک",
+      "url": "/region-10/ghasr-ghamsheh",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "goldasht-hafez",
+      "title": "آشنایی با شهرک گلدشت حافظ شیراز (شهرک حافظ)",
+      "url": "/region-10/goldasht-hafez",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "goldasht-mohammadi-sanaye",
+      "title": "آشنایی با گلدشت محمدی و محدوده صنایع شیراز",
+      "url": "/region-10/goldasht-mohammadi-sanaye",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "golestan-shomali",
+      "title": "شهرک گلستان شمالی شیراز؛ راهنمای موقعیت، سکونت و خرید ملک",
+      "url": "/region-10/golestan-shomali",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "golestan",
+      "title": "خرید، فروش و اجاره ملک در شهرک گلستان شیراز",
+      "url": "/region-10/golestan",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "guyom",
+      "title": "خرید باغ‌شهر و ویلا در گویم (منطقه ۱۰ شیراز)",
+      "url": "/region-10/guyom",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "hosseini-al-hashemi",
+      "title": "معرفی بلوار حسینی الهاشمی شیراز؛ محور توسعه و دسترسی سریع",
+      "url": "/region-10/hosseini-al-hashemi",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "kuy-e-baharan",
+      "title": "کوی بهاران شیراز؛ راهنمای فاز ۲ دادگستری و استانداری",
+      "url": "/region-10/kuy-e-baharan",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "naft-2",
+      "title": "بررسی شهرک نفت ۲ شیراز؛ موقعیت و نکات خرید",
+      "url": "/region-10/naft-2",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "ostandari-phase-1",
+      "title": "آشنایی با شهرک استانداری فاز ۱ شیراز؛ دسترسی، معابر و نکات خرید",
+      "url": "/region-10/ostandari-phase-1",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "ostandari-phase-2",
+      "title": "معرفی شهرک استانداری فاز ۲ شیراز؛ بافت نو و نزدیک به معالی‌آباد",
+      "url": "/region-10/ostandari-phase-2",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "rah-o-shahrsazi",
+      "title": "سرمایه‌گذاری در اراضی تعاونی راه و شهرسازی شیراز (منطقه ۱۰)",
+      "url": "/region-10/rah-o-shahrsazi",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "samt",
+      "title": "بررسی اراضی و خرید سهام شهرک صمت شیراز",
+      "url": "/region-10/samt",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    },
+    {
+      "slug": "seda-o-sima",
+      "title": "آشنایی با شهرک صدا و سیما شیراز؛ آرامش و نظم شهری",
+      "url": "/region-10/seda-o-sima",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": null
+    },
+    {
+      "slug": "shimi-giah",
+      "title": "آشنایی با محدوده شیمی گیاه شیراز؛ موقعیت و معابر",
+      "url": "/region-10/shimi-giah",
+      "city": "شیراز",
+      "coverage_type": "صفحه مستقل دانشنامه محلی پالادیوم",
+      "official_boundary_verified": false
+    }
+  ]
+}
