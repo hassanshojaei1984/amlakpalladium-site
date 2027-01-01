@@ -52,8 +52,8 @@ def html_files():
 def route_file(url_path, source=None, redirects=None):
     path = unquote(url_path or "/")
     if not path.startswith("/"):
-        base = source.parent if source else Path(".")
-        path = "/" + str(base / path).replace("\\", "/")
+        base = source.parent.relative_to(ROOT) if source else Path(".")
+        path = "/" + (base / path).as_posix().lstrip("/")
     path = re.sub(r"/+", "/", path)
     for _ in range(5):
         rel = path.lstrip("/")
